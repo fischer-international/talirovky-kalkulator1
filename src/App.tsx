@@ -88,6 +88,7 @@ function protokol(v: Vstupy, r: ReturnType<typeof navrhni>): Protokol {
     doporuceni: r.doporuceni,
     neposouzene: r.vyrazene.filter((x) => x.chybiNrk).map((x) => x.rodina.nazev),
     pravni: PRAVNI,
+    obrazky: [],
   };
 }
 
@@ -145,8 +146,12 @@ export default function App() {
     try {
       const { vytvorPdf } = await import('./pdf');
       const pr = protokol(v, vysledek);
-      const url0 = vysledek.doporuceni[0] && obrazekKotvy(vysledek.doporuceni[0].rodina.id);
-      if (url0) pr.obrazek = await nactiObrazek(url0).catch(() => undefined);
+      pr.obrazky = await Promise.all(
+        vysledek.doporuceni.map((d) => {
+          const url = obrazekKotvy(d.rodina.id);
+          return url ? nactiObrazek(url).catch(() => undefined) : undefined;
+        }),
+      );
       const data = vytvorPdf(pr);
       const dnes = new Date().toISOString().slice(0, 10);
       const misto = v.obec ? '-' + normalizujNazev(v.obec.nazev) : '';

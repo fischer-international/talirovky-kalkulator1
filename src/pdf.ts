@@ -15,8 +15,14 @@ export interface Protokol {
   /** Kotvy, pro které chybí únosnost (nebyly posouzeny). */
   neposouzene: string[];
   pravni: string;
-  /** Obrázek doporučené kotvy (JPEG data URL). */
-  obrazek?: { data: string; w: number; h: number };
+  /** Obrázky kotev ve stejném pořadí jako doporuceni (JPEG data URL). */
+  obrazky: (Obrazek | undefined)[];
+}
+
+export interface Obrazek {
+  data: string;
+  w: number;
+  h: number;
 }
 
 const CERVENA: [number, number, number] = [228, 6, 21];
@@ -109,34 +115,30 @@ export function vytvorPdf(p: Protokol, datum = new Date()): Blob {
   nadpis('Zatížení větrem (ČSN EN 1991-1-4)');
   tabulka(p.vitr);
 
-  const [hlavni, ...alternativy] = p.doporuceni;
-  nadpis('Doporučená kotva');
-  if (!hlavni) {
-    odstavec('Pro zadané vstupy nevyhovuje žádná kotva s doplněnými údaji.', 10, 'bold', CERVENA);
-  } else {
+  const kotva = (d: Doporuceni, obr?: Obrazek, vyskaMax = 45) => {
     misto(30);
     pismo(13, 'bold');
-    doc.text(hlavni.varianta.nazev, L, y);
+    doc.text(d.varianta.nazev, L, y);
     pismo(9.5, 'normal', SEDA);
-    doc.text(`obj. č. ${hlavni.varianta.cislo}`, P, y, { align: 'right' });
+    doc.text(`obj. č. ${d.varianta.cislo}`, P, y, { align: 'right' });
     y += 5;
-    odstavec(hlavni.rodina.popis, 9, 'normal', SEDA);
+    odstavec(d.rodina.popis, 9, 'normal', SEDA);
     y += 2;
-    if (p.obrazek) {
+    if (obr) {
       const sirka = 80;
-      const vyska = Math.min(45, (sirka * p.obrazek.h) / p.obrazek.w);
-      const w2 = (vyska * p.obrazek.w) / p.obrazek.h;
+      const vyska = Math.min(vyskaMax, (sirka * obr.h) / obr.w);
+      const w2 = (vyska * obr.w) / obr.h;
       misto(vyska + 3);
-      doc.addImage(p.obrazek.data, 'JPEG', L + (SIRKA - w2) / 2, y, w2, vyska);
+      doc.addImage(obr.data, 'JPEG', L + (SIRKA - w2) / 2, y, w2, vyska);
       y += vyska + 3;
     }
 
     // Rámeček s počty a cenami
     const boxy: [string, string][] = [
-      ['Plocha', `${hlavni.nPlocha} ks/m²`],
-      ['Okraj', `${hlavni.nOkraj} ks/m²`],
-      ['Cena plocha', `${kc(hlavni.cenaM2Plocha)}/m²`],
-      ['Cena okraj', `${kc(hlavni.cenaM2Okraj)}/m²`],
+      ['Plocha', `${d.nPlocha} ks/m²`],
+      ['Okraj', `${d.nOkraj} ks/m²`],
+      ['Cena plocha', `${kc(d.cenaM2Plocha)}/m²`],
+      ['Cena okraj', `${kc(d.cenaM2Okraj)}/m²`],
     ];
     misto(16);
     const w = SIRKA / 4;
@@ -151,7 +153,6 @@ export function vytvorPdf(p: Protokol, datum = new Date()): Blob {
     });
     y += 19;
 
-    const d = hlavni;
     const zdroj = d.nrkZdroj === 'zkouska' ? 'výtažná zkouška' : d.nrkZdroj === 'rucne' ? 'zadáno ručně' : d.rodina.eta;
     odstavec(
       `NRk ${num(d.nrk)} kN (${zdroj}) → NRd ${num(d.nrd)} kN; rozhoduje ${
@@ -178,30 +179,20 @@ export function vytvorPdf(p: Protokol, datum = new Date()): Blob {
       y += 1;
       odstavec(`! ${u}`, 9, 'normal', CERVENA);
     }
-  }
+  };
 
-  if (alternativy.length > 0) {
-    nadpis('Alternativy');
-    const sl = [L, L + 82, L + 106, L + 124, L + 142];
-    pismo(8.5, 'bold', SEDA);
-    misto(6);
-    ['Kotva', 'Obj. č.', 'Plocha', 'Okraj', 'Cena plocha/m²'].forEach((t, i) => doc.text(t, sl[i], y));
-    y += 4.5;
-    for (const a of alternativy) {
-      pismo(9, 'normal');
-      const nazev: string[] = doc.splitTextToSize(a.varianta.nazev, 80);
-      misto(nazev.length * 4 + 1);
-      doc.text(nazev, sl[0], y);
-      doc.text(String(a.varianta.cislo), sl[1], y);
-      doc.text(`${a.nPlocha} ks/m²`, sl[2], y);
-      doc.text(`${a.nOkraj} ks/m²`, sl[3], y);
-      doc.text(kc(a.cenaM2Plocha), sl[4], y);
-      y += nazev.length * 4 + 1;
-      doc.setDrawColor(225, 225, 225);
-      doc.setLineWidth(0.2);
-      doc.line(L, y - 3, P, y - 3);
-    }
+  const [hlavni, ...alternativy] = p.doporuceni;
+  nadpis('Doporučená kotva');
+  if (!hlavni) {
+    odstavec('Pro zadané vstupy nevyhovuje žádná kotva s doplněnými údaji.', 10, 'bold', CERVENA);
+  } else {
+    kotva(hlavni, p.obrazky[0]);
   }
+  alternativy.forEach((d, i) => {
+    misto(90);
+    nadpis(alternativy.length > 1 ? `Alternativa ${i + 1}` : 'Alternativa');
+    kotva(d, p.obrazky[i + 1], 32);
+  });
 
   if (p.neposouzene.length > 0) {
     nadpis('Neposouzené kotvy');
