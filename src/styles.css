@@ -73,6 +73,24 @@ details ul { padding-left: 18px; }
 .pole-nrk small { color: var(--seda); }
 .pole-nrk input { font: inherit; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--okraj); border-radius: 10px; width: 100%; }
 .karta .pole-nrk { margin-top: 10px; font-size: .85rem; }
+.obec-radek { display: flex; gap: 8px; }
+.hledani { position: relative; flex: 1; }
+.hledani input { font: inherit; font-size: 1rem; padding: 11px 12px; border: 1px solid var(--okraj); border-radius: 10px; width: 100%; background: #fff; }
+.navrhy { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px 0; list-style: none; background: #fff; border: 1px solid var(--okraj); border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.12); max-height: 320px; overflow-y: auto; }
+.navrhy li { padding: 10px 12px; cursor: pointer; font-size: .95rem; }
+.navrhy li:hover { background: var(--pozadi); }
+.navrhy li span { color: var(--seda); font-size: .8rem; }
+.navrhy li.nic { color: var(--seda); cursor: default; }
+.poloha { flex: none; padding: 0 14px; font: inherit; font-weight: 600; border: 1px solid var(--zluta); color: var(--zluta); background: #fff; border-radius: 10px; cursor: pointer; }
+.poloha:disabled { opacity: .6; }
+.vybrana { font-size: .9rem; }
+.vybrana small { color: var(--seda); }
+.chyba { color: #b42318 !important; }
+.teren { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.teren button { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 10px; border: 1px solid var(--okraj); border-radius: 10px; background: #fff; font: inherit; cursor: pointer; }
+.teren button span { font-size: .75rem; color: var(--seda); line-height: 1.3; }
+.teren button.on { border: 2px solid var(--zluta); padding: 9px; }
+.teren button.on b { color: var(--zluta); }
 @media (max-width: 480px) { .mrizka { grid-template-columns: 1fr 1fr; } }
 @media print {
   .kroky, .ovladani { display: none; }

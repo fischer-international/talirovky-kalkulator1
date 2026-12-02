@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { MATERIALY, materialPodleId } from './data/materialy';
 import { KOTVY, polozka } from './data/kotvy';
 import { klicNrk, navrhni } from './engine/navrh';
-import { TEREN, VB0 } from './engine/vitr';
+import { VB0 } from './engine/vitr';
+import { VyberObce } from './VyberObce';
 import logo from './assets/logo-fischer.png';
 import type { Doporuceni, Izolant, Teren, Vstupy } from './engine/typy';
 
@@ -40,6 +41,13 @@ const VLOZENO = (() => {
     return true;
   }
 })();
+
+/** Zjednodušené kategorie terénu podle ČSN EN 1991-1-4. */
+const TERENY: { id: Teren; nazev: string; popis: string }[] = [
+  { id: 'IV', nazev: 'Město', popis: 'souvislá zástavba, okolní budovy nad 15 m' },
+  { id: 'III', nazev: 'Vesnice, předměstí', popis: 'rodinné domy, stromy, les' },
+  { id: 'II', nazev: 'Volná krajina', popis: 'pole a louky, ojedinělé stromy a budovy' },
+];
 
 const KROKY = ['Podklad', 'Izolace', 'Budova', 'Výsledek'];
 const KLIC = 'talirovky-vstupy-v1';
@@ -161,6 +169,10 @@ export default function App() {
 
         {krok === 2 && (
           <section>
+            <VyberObce
+              obec={v.obec}
+              onVyber={(obec, oblast) => setV((p) => ({ ...p, obec, ...(oblast ? { vetrnaOblast: oblast } : {}) }))}
+            />
             <div className="tri">
               <Cislo kompakt label="Výška" jednotka="m" krok={0.5} value={v.vyska} onChange={(x) => set('vyska', x)} />
               <Cislo kompakt label="Délka" jednotka="m" value={v.delka} onChange={(x) => set('delka', x)} />
@@ -175,12 +187,15 @@ export default function App() {
                 ))}
               </select>
             </Pole>
-            <Pole label="Kategorie terénu">
-              <select value={v.teren} onChange={(e) => set('teren', e.target.value as Teren)}>
-                {(Object.keys(TEREN) as Teren[]).map((t) => (
-                  <option key={t} value={t}>{t} – {TEREN[t].popis}</option>
+            <Pole label="Okolí budovy">
+              <div className="teren">
+                {TERENY.map((t) => (
+                  <button key={t.id} type="button" className={v.teren === t.id ? 'on' : ''} onClick={() => set('teren', t.id)}>
+                    <b>{t.nazev}</b>
+                    <span>{t.popis}</span>
+                  </button>
                 ))}
-              </select>
+              </div>
             </Pole>
             <label className="check">
               <input type="checkbox" checked={v.ocelovyTrn} onChange={(e) => set('ocelovyTrn', e.target.checked)} />
@@ -228,6 +243,7 @@ function Vysledek({ v, r, setNrk }: { v: Vstupy; r: ReturnType<typeof navrhni>; 
   return (
     <section className="vysledek">
       <div className="souhrn">
+        {v.obec && <div>Místo stavby: <b>{v.obec.nazev}</b>, okres {v.obec.okres}</div>}
         <div><b>{materialPodleId(v.materialId)?.nazev}</b></div>
         <div>{IZOLANTY[v.izolant]} {v.tlIzolace} mm, lepidlo {v.tlLepidla} mm{v.tlOmitky ? `, omítka ${v.tlOmitky} mm` : ''}, {v.montaz === 'povrchova' ? 'povrchová' : 'zápustná'} montáž</div>
         <div>

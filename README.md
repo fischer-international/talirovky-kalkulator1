@@ -21,6 +21,11 @@ npm run build    # statický web do dist/
 | `src/data/cenik.json` | Ceník převedený skriptem `npm run cenik` |
 | `src/data/kotvy.ts` | Technické údaje kotev: ETA, hef, NRk podle podkladu, max. tloušťka souvrství |
 | `src/data/materialy.ts` | Seznam podkladů a kategorie A–E |
+| `data/obce-souradnice-2018.csv` | Obce s PSČ a GPS ([33bcdd/souradnice-mest](https://github.com/33bcdd/souradnice-mest), stav 1. 1. 2018, „volně k použití“) |
+| `public/obce.json` | Obce převedené skriptem `npm run obce`, načítají se až při hledání |
+| `src/data/vetrne-oblasti.json` | Větrná oblast podle kódu obce ČSÚ; zatím prázdné, doplní se po získání povolení |
+
+Větrné oblasti: do `src/data/vetrne-oblasti.json` doplňte `"kód obce": oblast` (1–5). Po výběru obce se oblast nastaví sama, jinak ji uživatel vybere ručně.
 
 Nový ceník: nahraďte xlsx a spusťte `npm run cenik`. Nová kotva nebo oprava
 hodnot: upravte `src/data/kotvy.ts`. Hodnota `null` u NRk znamená „chybí“;
