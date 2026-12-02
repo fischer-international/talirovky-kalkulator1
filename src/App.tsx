@@ -77,9 +77,11 @@ export default function App() {
   return (
     <div className="app">
       <header>
+        <div>
+          <h1>Návrh talířových hmoždinek</h1>
+          <p className="sub">ETICS s EPS nebo minerální vatou</p>
+        </div>
         <img className="logo" src={logo} alt="fischer innovative solutions" />
-        <h1>Návrh talířových hmoždinek</h1>
-        <p className="sub">ETICS s EPS nebo minerální vatou</p>
       </header>
 
       <nav className="kroky">
