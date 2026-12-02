@@ -164,7 +164,7 @@ export const KOTVY: RodinaKotvy[] = [
     popis: 'Šroubovací hmoždinka s prostorově tvarovaným talířem 110 mm, zápustná montáž do MW',
     eta: 'ETA-14/0372',
     trn: 'ocel',
-    izolanty: ['mw-deska', 'mw-lamela', 'eps'],
+    izolanty: ['mw-deska', 'mw-lamela'],
     montaze: ['zapustna'],
     prumerTalire: 110,
     hef: 25,
