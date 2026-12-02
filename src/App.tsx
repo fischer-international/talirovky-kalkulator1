@@ -186,6 +186,11 @@ export default function App() {
                   </option>
                 ))}
               </select>
+              {v.vetrnaOblast === 5 && (
+                <small className="pozor">
+                  Oblast V: charakteristickou hodnotu rychlosti větru určí příslušná pobočka ČHMÚ. Výpočet počítá s 36 m/s.
+                </small>
+              )}
             </Pole>
             <Pole label="Okolí budovy">
               <div className="teren">

@@ -9,11 +9,28 @@ import json
 import sys
 
 
+MALA = {"nad", "pod", "u", "v", "ve", "na", "při", "and"}
+
+
+def jmeno(n: str) -> str:
+    """Některé (hlavně větší) obce jsou ve zdroji VELKÝMI písmeny: převede je na běžný zápis."""
+    if not n.isupper():
+        return n
+    slova = n.lower().split(" ")
+    out = []
+    for i, w in enumerate(slova):
+        if i > 0 and w in MALA:
+            out.append(w)
+        else:
+            out.append("-".join(c[:1].upper() + c[1:] for c in w.split("-")))
+    return " ".join(out)
+
+
 def main(src: str, dst: str) -> None:
     rows = []
     with open(src, encoding="utf-8") as f:
         for r in csv.DictReader(f):
-            rows.append([int(r["Kód obce"]), r["Obec"], r["Okres"], r["PSČ"].replace(" ", ""),
+            rows.append([int(r["Kód obce"]), jmeno(r["Obec"]), r["Okres"], r["PSČ"].replace(" ", ""),
                          round(float(r["Latitude"]), 4), round(float(r["Longitude"]), 4)])
     rows.sort(key=lambda x: x[1])
     with open(dst, "w", encoding="utf-8") as f:

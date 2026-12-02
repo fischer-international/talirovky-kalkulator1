@@ -62,8 +62,14 @@ export function nejblizsi(obce: Obec[], lat: number, lon: number): { obec: Obec;
   return best;
 }
 
-/** Větrná oblast obce z tabulky, pokud je doplněná. */
-export function oblastObce(kod: number): 1 | 2 | 3 | 4 | 5 | undefined {
-  const x = (oblasti.obce as Record<string, number>)[String(kod)];
-  return x >= 1 && x <= 5 ? (x as 1 | 2 | 3 | 4 | 5) : undefined;
-}
+type Oblast = 1 | 2 | 3 | 4 | 5;
+const platna = (x: number | undefined): Oblast | undefined => (x && x >= 1 && x <= 5 ? (x as Oblast) : undefined);
+
+/** Větrná oblast obce podle mapy ČSN EN 1991-1-4. */
+export const oblastObce = (kod: number) => platna((oblasti.obce as Record<string, number>)[String(kod)]);
+
+/** Vyšší oblast, která začíná do ~3 km od obce (pokud nějaká). */
+export const vyssiOblastVOkoli = (kod: number) =>
+  platna(((oblasti as { hranice?: Record<string, number> }).hranice ?? {})[String(kod)]);
+
+export const RIMSKE = ['I', 'II', 'III', 'IV', 'V'];

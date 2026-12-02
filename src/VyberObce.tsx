@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { hledej, nactiObce, nejblizsi, oblastObce, type Obec } from './data/obce';
+import { hledej, nactiObce, nejblizsi, oblastObce, RIMSKE, vyssiOblastVOkoli, type Obec } from './data/obce';
 import type { Vstupy } from './engine/typy';
 
 type Vybrana = NonNullable<Vstupy['obec']>;
@@ -69,6 +69,7 @@ export function VyberObce(p: {
 
   const navrhy = obce && otevreno ? hledej(obce, dotaz) : [];
   const oblast = p.obec ? oblastObce(p.obec.kod) : undefined;
+  const vyssi = p.obec ? vyssiOblastVOkoli(p.obec.kod) : undefined;
 
   return (
     <div className="pole obec">
@@ -113,9 +114,15 @@ export function VyberObce(p: {
           <b>{p.obec.nazev}</b>, okres {p.obec.okres}
           <small>
             {oblast
-              ? ` · větrná oblast ${['I', 'II', 'III', 'IV', 'V'][oblast - 1]} doplněna podle obce`
-              : ' · větrnou oblast pro obce zatím nemáme, vyberte ji níže'}
+              ? ` · větrná oblast ${RIMSKE[oblast - 1]} podle mapy ČSN EN 1991-1-4`
+              : ' · větrnou oblast pro tuto obec neznáme, vyberte ji níže'}
           </small>
+          {vyssi && (
+            <small className="pozor">
+              Do 3 km od obce začíná oblast {RIMSKE[vyssi - 1]}. U budovy na kopci, na okraji obce nebo v exponované poloze
+              zvolte vyšší oblast.
+            </small>
+          )}
         </div>
       )}
       {info && <small>{info}</small>}

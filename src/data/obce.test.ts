@@ -22,3 +22,19 @@ describe('obce', () => {
     expect(nejblizsi(obce, 49.1951, 16.6068)!.obec.nazev).toBe('Brno');
   });
 });
+
+import { oblastObce, vyssiOblastVOkoli } from './obce';
+describe('větrné oblasti podle mapy', () => {
+  const kod = (n: string, okres?: string) => obce.find((o) => o.nazev === n && (!okres || o.okres === okres))!.kod;
+  it('kontrolní místa', () => {
+    expect(oblastObce(kod('Praha'))).toBe(2);
+    expect(oblastObce(kod('Olomouc'))).toBe(1);
+    expect(oblastObce(kod('Hlinsko', 'Chrudim'))).toBe(4);
+    expect(oblastObce(kod('Jeseník'))).toBe(3);
+    expect(vyssiOblastVOkoli(kod('Jeseník'))).toBe(4);
+    expect(oblastObce(kod('Boží Dar'))).toBe(5);
+  });
+  it('každá obec má oblast', () => {
+    expect(obce.every((o) => oblastObce(o.kod))).toBe(true);
+  });
+});

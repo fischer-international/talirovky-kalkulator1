@@ -86,6 +86,7 @@ details ul { padding-left: 18px; }
 .vybrana { font-size: .9rem; }
 .vybrana small { color: var(--seda); }
 .chyba { color: #b42318 !important; }
+.pozor { display: block; margin-top: 4px; color: #8a5300 !important; background: #fff4dc; padding: 6px 8px; border-radius: 6px; font-size: .8rem; }
 .teren { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .teren button { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 10px; border: 1px solid var(--okraj); border-radius: 10px; background: #fff; font: inherit; cursor: pointer; }
 .teren button span { font-size: .75rem; color: var(--seda); line-height: 1.3; }
