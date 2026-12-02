@@ -59,11 +59,19 @@ select, input[type=number] { font: inherit; font-size: 1rem; padding: 11px 12px;
 details { background: #fff; border: 1px solid var(--okraj); border-radius: 12px; padding: 10px 14px; font-size: .88rem; }
 details ul { padding-left: 18px; }
 .pravni { font-size: .75rem; color: var(--seda); }
+.bez-nrk { background: #fff; border: 1px solid var(--okraj); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+.bez-nrk h2 { margin: 0; }
+.bez-nrk p { margin: 0; font-size: .85rem; color: var(--seda); }
+.pole-nrk { display: grid; grid-template-columns: 1fr 160px; gap: 10px; align-items: center; }
+.pole-nrk small { color: var(--seda); }
+.pole-nrk input { font: inherit; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--okraj); border-radius: 10px; width: 100%; }
+.karta .pole-nrk { margin-top: 10px; font-size: .85rem; }
 @media (max-width: 480px) { .mrizka { grid-template-columns: 1fr 1fr; } }
 @media print {
   .kroky, .ovladani { display: none; }
   header { background: none; color: #000; padding: 0 0 8px; }
   details { display: block; }
   details > * { display: block; }
+  .bez-nrk input { border: 0; }
   .karta { break-inside: avoid; }
 }

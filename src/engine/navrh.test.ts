@@ -99,3 +99,18 @@ describe('návrh', () => {
     expect(r.doporuceni.map((d) => d.rodina.id)).toEqual(['termoz-6h']);
   });
 });
+
+describe('ručně zadaná únosnost', () => {
+  it('kotva bez NRk je označena jako doplnitelná', () => {
+    const r = navrhni(zaklad, katalog);
+    expect(r.vyrazene.find((x) => x.rodina.id === 'fif-cn')?.chybiNrk).toBe(true);
+    expect(r.vyrazene.find((x) => x.rodina.id === 'termoz-6h')?.chybiNrk).toBeUndefined();
+  });
+  it('ručně zadané NRk / FRk zahrne kotvu do výpočtu jen pro daný podklad', () => {
+    const v = { ...zaklad, nrkRucne: { 'fif-cn:beton': 0.9 } };
+    const fif = navrhni(v, katalog).doporuceni.find((d) => d.rodina.id === 'fif-cn')!;
+    expect(fif.nrkZdroj).toBe('rucne');
+    expect(fif.nrd).toBeCloseTo(0.45);
+    expect(navrhni({ ...v, materialId: 'hlz' }, katalog).doporuceni.some((d) => d.rodina.id === 'fif-cn')).toBe(false);
+  });
+});

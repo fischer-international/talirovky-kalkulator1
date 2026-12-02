@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { MATERIALY, materialPodleId } from './data/materialy';
 import { KOTVY, polozka } from './data/kotvy';
-import { navrhni } from './engine/navrh';
+import { klicNrk, navrhni } from './engine/navrh';
 import { TEREN, VB0 } from './engine/vitr';
 import type { Doporuceni, Izolant, Teren, Vstupy } from './engine/typy';
 
@@ -176,7 +176,21 @@ export default function App() {
           </section>
         )}
 
-        {krok === 3 && <Vysledek v={v} r={vysledek} />}
+        {krok === 3 && (
+          <Vysledek
+            v={v}
+            r={vysledek}
+            setNrk={(id, x) =>
+              setV((p) => {
+                const nrkRucne = { ...p.nrkRucne };
+                const k = klicNrk(id, p.materialId);
+                if (x && x > 0) nrkRucne[k] = x;
+                else delete nrkRucne[k];
+                return { ...p, nrkRucne };
+              })
+            }
+          />
+        )}
       </main>
 
       <footer className="ovladani">
@@ -191,8 +205,12 @@ export default function App() {
   );
 }
 
-function Vysledek({ v, r }: { v: Vstupy; r: ReturnType<typeof navrhni> }) {
+type SetNrk = (idKotvy: string, x: number | undefined) => void;
+
+function Vysledek({ v, r, setNrk }: { v: Vstupy; r: ReturnType<typeof navrhni>; setNrk: SetNrk }) {
   const [hlavni, ...alternativy] = r.doporuceni;
+  const bezNrk = r.vyrazene.filter((x) => x.chybiNrk);
+  const ostatni = r.vyrazene.filter((x) => !x.chybiNrk);
   return (
     <section className="vysledek">
       <div className="souhrn">
@@ -206,19 +224,32 @@ function Vysledek({ v, r }: { v: Vstupy; r: ReturnType<typeof navrhni> }) {
       {hlavni ? (
         <>
           <h2>Doporučená kotva</h2>
-          <Karta d={hlavni} hlavni />
+          <Karta d={hlavni} hlavni setNrk={setNrk} />
           {alternativy.length > 0 && <h2>Alternativy</h2>}
-          {alternativy.slice(0, 3).map((d) => <Karta key={d.rodina.id} d={d} />)}
+          {alternativy.map((d) => <Karta key={d.rodina.id} d={d} setNrk={setNrk} />)}
         </>
       ) : (
         <div className="prazdne">Pro zadané vstupy nevyhovuje žádná kotva s doplněnými údaji. Důvody jsou níže.</div>
       )}
 
-      {r.vyrazene.length > 0 && (
+      {bezNrk.length > 0 && (
+        <div className="bez-nrk">
+          <h2>Kotvy bez únosnosti pro tento podklad</h2>
+          <p>
+            Zadejte charakteristickou únosnost NRk (z ETA) nebo FRk (z výtažné zkoušky). Kotva se pak zahrne do
+            výpočtu.
+          </p>
+          {bezNrk.map((x) => (
+            <PoleNrk key={x.rodina.id} nazev={x.rodina.nazev} eta={x.rodina.eta} onChange={(n) => setNrk(x.rodina.id, n)} />
+          ))}
+        </div>
+      )}
+
+      {ostatni.length > 0 && (
         <details>
-          <summary>Nevyhovující kotvy ({r.vyrazene.length})</summary>
+          <summary>Nevyhovující kotvy ({ostatni.length})</summary>
           <ul>
-            {r.vyrazene.map((x) => (
+            {ostatni.map((x) => (
               <li key={x.rodina.id}><b>{x.rodina.nazev}</b>: {x.duvod}</li>
             ))}
           </ul>
@@ -233,7 +264,7 @@ function Vysledek({ v, r }: { v: Vstupy; r: ReturnType<typeof navrhni> }) {
   );
 }
 
-function Karta({ d, hlavni }: { d: Doporuceni; hlavni?: boolean }) {
+function Karta({ d, hlavni, setNrk }: { d: Doporuceni; hlavni?: boolean; setNrk: SetNrk }) {
   return (
     <article className={hlavni ? 'karta hlavni' : 'karta'}>
       <div className="hlava">
@@ -248,7 +279,7 @@ function Karta({ d, hlavni }: { d: Doporuceni; hlavni?: boolean }) {
         <Udaj n="Cena okraj" h={kc(d.cenaM2Okraj) + '/m²'} />
       </div>
       <p className="detail">
-        NRk {num(d.nrk)} kN ({d.nrkZdroj === 'zkouska' ? 'zkouška' : d.rodina.eta}) → NRd {num(d.nrd)} kN; rozhoduje{' '}
+        NRk {num(d.nrk)} kN ({d.nrkZdroj === 'zkouska' ? 'zkouška' : d.nrkZdroj === 'rucne' ? 'zadáno ručně' : d.rodina.eta}) → NRd {num(d.nrd)} kN; rozhoduje{' '}
         {d.rozhoduje === 'kotva' ? 'únosnost kotvy' : 'protlačení izolantu'} ({num(d.rd)} kN/ks). Talíř Ø {d.rodina.prumerTalire} mm.
         {d.polozka?.cenaBezDph != null && ` Cena ${kc(d.polozka.cenaBezDph)}/ks, balení ${d.polozka.baleni} ks.`}
       </p>
@@ -262,8 +293,40 @@ function Karta({ d, hlavni }: { d: Doporuceni; hlavni?: boolean }) {
           ))}
         </ul>
       )}
+      {d.nrkZdroj === 'rucne' && (
+        <PoleNrk nazev="Ručně zadaná únosnost" hodnota={d.nrk} onChange={(n) => setNrk(d.rodina.id, n)} />
+      )}
       {d.upozorneni.map((u) => <p key={u} className="varovani">{u}</p>)}
     </article>
+  );
+}
+
+/** Políčko pro NRk / FRk; hodnotu potvrdí až opuštění pole nebo Enter, aby se karty nepřeskupovaly při psaní. */
+function PoleNrk(p: { nazev: string; eta?: string; hodnota?: number; onChange: (x: number | undefined) => void }) {
+  const [text, setText] = useState(p.hodnota ? String(p.hodnota).replace('.', ',') : '');
+  const potvrd = () => {
+    const x = Number(text.replace(',', '.'));
+    p.onChange(text.trim() === '' || !(x > 0) ? undefined : x);
+  };
+  return (
+    <label className="pole-nrk">
+      <span>
+        <b>{p.nazev}</b>
+        {p.eta && <small> {p.eta}</small>}
+      </span>
+      <span className="vstup">
+        <input
+          type="text"
+          inputMode="decimal"
+          placeholder="NRk / FRk"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          onBlur={potvrd}
+          onKeyDown={(e) => e.key === 'Enter' && (e.target as HTMLInputElement).blur()}
+        />
+        <span>kN</span>
+      </span>
+    </label>
   );
 }
 

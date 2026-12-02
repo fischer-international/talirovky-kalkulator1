@@ -17,6 +17,8 @@ type Katalog = {
   polozka: (cislo: number) => Doporuceni['polozka'];
 };
 
+export const klicNrk = (idKotvy: string, idMaterialu: string) => `${idKotvy}:${idMaterialu}`;
+
 /** Tloušťka souvrství, které kotva prochází nad nosným podkladem (mm). */
 export const potrebnaTfix = (v: Pick<Vstupy, 'tlIzolace' | 'tlLepidla' | 'tlOmitky'>) =>
   v.tlIzolace + v.tlLepidla + v.tlOmitky;
@@ -81,7 +83,8 @@ export function navrhni(v: Vstupy, katalog: Katalog): VysledekNavrhu {
   const vitr = navrhoveSani(v.vyska, v.delka, v.sirka, v.vetrnaOblast, v.teren);
   const doporuceni: Doporuceni[] = [];
   const vyrazene: Vyrazena[] = [];
-  const vyrad = (rodina: RodinaKotvy, duvod: string) => vyrazene.push({ rodina, duvod });
+  const vyrad = (rodina: RodinaKotvy, duvod: string, chybiNrk = false) =>
+    vyrazene.push({ rodina, duvod, ...(chybiNrk ? { chybiNrk } : {}) });
 
   for (const rodina of katalog.kotvy) {
     if (!(v.materialId in rodina.nrk)) {
@@ -100,10 +103,12 @@ export function navrhni(v: Vstupy, katalog: Katalog): VysledekNavrhu {
       vyrad(rodina, 'má plastový trn, požadován ocelový');
       continue;
     }
-    const nrkEta = rodina.nrk[v.materialId];
-    const nrk = v.nrkZkouska ?? nrkEta;
-    if (nrk === null || nrk === undefined) {
-      vyrad(rodina, 'chybí únosnost NRk pro tento podklad (doplnit z ETA)');
+    const nrkRucne = v.nrkRucne?.[klicNrk(rodina.id, v.materialId)];
+    const zdroj: Doporuceni['nrkZdroj'] =
+      v.nrkZkouska !== undefined ? 'zkouska' : nrkRucne ? 'rucne' : 'eta';
+    const nrk = zdroj === 'zkouska' ? v.nrkZkouska : zdroj === 'rucne' ? nrkRucne : rodina.nrk[v.materialId];
+    if (nrk === null || nrk === undefined || !(nrk > 0)) {
+      vyrad(rodina, 'chybí únosnost NRk / FRk pro tento podklad', true);
       continue;
     }
     const { varianta, duvod } = vyberVariantu(rodina, v);
@@ -125,13 +130,14 @@ export function navrhni(v: Vstupy, katalog: Katalog): VysledekNavrhu {
         .reduce((s, x) => s + (('cenaBezDph' in x.polozka && x.polozka.cenaBezDph) || 0), 0);
     const upozorneni: string[] = [];
     if (!rodina.overeno) upozorneni.push('Technické údaje kotvy zatím nebyly ověřeny.');
-    if (v.nrkZkouska !== undefined) upozorneni.push('Použita únosnost z výtažné zkoušky.');
+    if (zdroj === 'zkouska') upozorneni.push('Použita únosnost z výtažné zkoušky.');
+    if (zdroj === 'rucne') upozorneni.push('Použita ručně zadaná únosnost NRk / FRk.');
     doporuceni.push({
       rodina,
       varianta,
       polozka: pol,
       nrk,
-      nrkZdroj: v.nrkZkouska !== undefined ? 'zkouska' : 'eta',
+      nrkZdroj: zdroj,
       nrd,
       rd,
       rozhoduje: nrd <= v.rdIzolace ? 'kotva' : 'izolant',

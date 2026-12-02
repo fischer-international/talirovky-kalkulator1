@@ -67,6 +67,11 @@ export interface Vstupy {
   materialId: string;
   /** NRk z výtažné zkoušky na stavbě (kN); přepíše hodnotu z ETA. */
   nrkZkouska?: number;
+  /**
+   * Ručně zadaná únosnost NRk / FRk (kN) pro kotvy, u kterých chybí hodnota z ETA.
+   * Klíč = `${idKotvy}:${idMaterialu}`.
+   */
+  nrkRucne?: Record<string, number>;
   izolant: Izolant;
   tlIzolace: number;
   tlLepidla: number;
@@ -105,7 +110,7 @@ export interface Doporuceni {
   varianta: VariantaKotvy;
   polozka?: Polozka;
   nrk: number;
-  nrkZdroj: 'eta' | 'zkouska';
+  nrkZdroj: 'eta' | 'zkouska' | 'rucne';
   nrd: number;
   rd: number;
   rozhoduje: 'kotva' | 'izolant';
@@ -120,6 +125,8 @@ export interface Doporuceni {
 export interface Vyrazena {
   rodina: RodinaKotvy;
   duvod: string;
+  /** true = kotva je pro podklad určena, jen chybí NRk; lze ji zadat ručně. */
+  chybiNrk?: boolean;
 }
 
 export interface VysledekNavrhu {
