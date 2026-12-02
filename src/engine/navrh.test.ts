@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { dynamickyTlak, navrhoveSani } from './vitr';
-import { navrhni, vyberVariantu } from './navrh';
+import { navrhni, sudyPocet, vyberVariantu } from './navrh';
 import { KOTVY, polozka } from '../data/kotvy';
 import type { Vstupy } from './typy';
 
@@ -20,7 +20,7 @@ const zaklad: Vstupy = {
   teren: 'III',
   ocelovyTrn: false,
   rdIzolace: 0.4,
-  nMin: 4,
+  nMin: 6,
 };
 const rodina = (id: string) => KOTVY.find((k) => k.id === id)!;
 
@@ -63,12 +63,12 @@ describe('výběr délky', () => {
 });
 
 describe('návrh', () => {
-  it('beton, EPS 160, 10 m: rozhoduje izolant, 4 ks/m² v ploše i okraji', () => {
+  it('beton, EPS 160, 10 m: rozhoduje izolant, normové minimum 6 ks/m² v ploše i okraji', () => {
     const r = navrhni(zaklad, katalog);
     const cs = r.doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!;
     expect(cs.rozhoduje).toBe('izolant');
-    expect(cs.nPlocha).toBe(4);
-    expect(cs.nOkraj).toBe(4);
+    expect(cs.nPlocha).toBe(6);
+    expect(cs.nOkraj).toBe(6);
   });
   it('kotvy bez NRk se vyřadí s důvodem', () => {
     const r = navrhni(zaklad, katalog);
@@ -112,5 +112,25 @@ describe('ručně zadaná únosnost', () => {
     expect(fif.nrkZdroj).toBe('rucne');
     expect(fif.nrd).toBeCloseTo(0.45);
     expect(navrhni({ ...v, materialId: 'hlz' }, katalog).doporuceni.some((d) => d.rodina.id === 'fif-cn')).toBe(false);
+  });
+});
+
+describe('počet kotev', () => {
+  it('zaokrouhluje nahoru na sudé číslo, nejméně 6', () => {
+    expect([0.5, 3, 6, 6.01, 7, 8, 9.2, 13, 15.5].map((n) => sudyPocet(n))).toEqual([6, 6, 6, 8, 8, 8, 10, 14, 16]);
+  });
+  it('minimum pod 6 nejde nastavit, liché se zvedne na sudé', () => {
+    expect(sudyPocet(2, 4)).toBe(6);
+    expect(sudyPocet(2, 9)).toBe(10);
+  });
+  it('výsledky jsou vždy sudé a aspoň 6, nad 16 ks/m² se kotva vyřadí', () => {
+    const r = navrhni({ ...zaklad, vyska: 60, vetrnaOblast: 5, teren: 'II', materialId: 'hlz', nMin: 4 }, katalog);
+    for (const d of r.doporuceni) {
+      expect(d.nPlocha % 2).toBe(0);
+      expect(d.nOkraj % 2).toBe(0);
+      expect(d.nPlocha).toBeGreaterThanOrEqual(6);
+      expect(d.nOkraj).toBeLessThanOrEqual(16);
+    }
+    expect(r.vyrazene.some((x) => /víc než 16/.test(x.duvod))).toBe(true);
   });
 });

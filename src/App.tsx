@@ -30,7 +30,7 @@ const VYCHOZI: Vstupy = {
   teren: 'III',
   ocelovyTrn: false,
   rdIzolace: RD_IZOLACE.eps,
-  nMin: 4,
+  nMin: 6,
 };
 
 /** Stránka běží vložená v jiné stránce (náhled), kde tisk nefunguje. */
@@ -193,7 +193,13 @@ export default function App() {
               <input type="checkbox" checked={v.ocelovyTrn} onChange={(e) => set('ocelovyTrn', e.target.checked)} />
               Požárně nebezpečný prostor nebo požadavek na kovový trn
             </label>
-            <Cislo label="Minimální počet kotev" jednotka="ks/m²" value={v.nMin} onChange={(x) => set('nMin', x)} />
+            <Pole label="Minimální počet kotev">
+              <select value={Math.max(6, v.nMin)} onChange={(e) => set('nMin', Number(e.target.value))}>
+                {[6, 8, 10, 12, 14, 16].map((n) => (
+                  <option key={n} value={n}>{n} ks/m²{n === 6 ? ' (minimum podle normy)' : ''}</option>
+                ))}
+              </select>
+            </Pole>
           </section>
         )}
 

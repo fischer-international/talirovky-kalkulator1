@@ -9,6 +9,16 @@ import type {
 } from './typy';
 import { navrhoveSani } from './vitr';
 
+/** Normové minimum a největší prakticky použitelný počet kotev (ks/m²). */
+export const N_MIN_NORMA = 6;
+export const N_MAX = 16;
+
+/** Zaokrouhlí počet kotev nahoru na sudé číslo a nejméně na normové minimum. */
+export const sudyPocet = (n: number, nMin = N_MIN_NORMA) => {
+  const x = Math.max(N_MIN_NORMA, nMin, Math.ceil(n - 1e-9));
+  return x % 2 === 0 ? x : x + 1;
+};
+
 /** Dílčí součinitel spolehlivosti plastových kotev (EAD 330196). */
 export const GAMMA_M = 2.0;
 
@@ -118,9 +128,13 @@ export function navrhni(v: Vstupy, katalog: Katalog): VysledekNavrhu {
     }
     const nrd = nrk / GAMMA_M;
     const rd = Math.min(nrd, v.rdIzolace);
-    const pocet = (w: number) => Math.max(v.nMin, Math.ceil(w / rd));
+    const pocet = (w: number) => sudyPocet(w / rd, v.nMin);
     const nPlocha = pocet(vitr.wEdPlocha);
     const nOkraj = pocet(vitr.wEdOkraj);
+    if (nOkraj > N_MAX) {
+      vyrad(rodina, `potřebuje ${nOkraj} ks/m² v okraji, víc než ${N_MAX} ks/m²`);
+      continue;
+    }
     const pol = katalog.polozka(varianta.cislo);
     const pris = prislusenstvi(rodina, v, katalog);
     const cenaKs =
