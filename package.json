@@ -12,6 +12,7 @@
     "obce": "python3 -I scripts/import_obce.py data/obce-souradnice-2018.csv public/obce.json"
   },
   "dependencies": {
+    "jspdf": "^4.2.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },

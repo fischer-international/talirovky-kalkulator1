@@ -6,6 +6,7 @@ import { VyberObce } from './VyberObce';
 import { KartaOblasti } from './KartaOblasti';
 import logo from './assets/logo-fischer.png';
 import type { Doporuceni, Izolant, Teren, Vstupy } from './engine/typy';
+import type { Protokol } from './pdf';
 
 /** Výchozí návrhová odolnost proti protlačení talíře (kN/kotvu). Odhad, upravit podle ETA systému ETICS. */
 const RD_IZOLACE: Record<Izolant, number> = { eps: 0.4, 'mw-deska': 0.3, 'mw-lamela': 0.2 };
@@ -49,10 +50,56 @@ const TERENY: { id: Teren; nazev: string; popis: string }[] = [
   { id: 'II', nazev: 'Volná krajina', popis: 'pole a louky, ojedinělé stromy a budovy' },
 ];
 
+type Stahovani = { save: (r: { filename: string; data: Blob }) => Promise<unknown> };
+type ClaudeOkno = { claude?: { use: (n: string) => Promise<unknown> } };
+
+/** Ve vložené stránce Claude umí soubor nabídnout ke stažení jen schopnost „downloads“. */
+const stahovani: Promise<Stahovani | null> = (() => {
+  const c = (window as unknown as ClaudeOkno).claude;
+  if (!VLOZENO || !c?.use) return Promise.resolve(null);
+  return c.use('downloads').then((d) => (d as Stahovani | null) ?? null, () => null);
+})();
+
+function protokol(v: Vstupy, r: ReturnType<typeof navrhni>): Protokol {
+  const teren = TERENY.find((t) => t.id === v.teren);
+  const zadani: [string, string][] = [];
+  if (v.obec) zadani.push(['Místo stavby', `${v.obec.nazev}, okres ${v.obec.okres}, PSČ ${v.obec.psc}`]);
+  zadani.push(
+    ['Nosný podklad', materialPodleId(v.materialId)?.nazev ?? v.materialId],
+    ['Izolant', `${IZOLANTY[v.izolant]}${v.izolant === 'eps' ? (v.barvaEps === 'seda' ? ', šedý' : ', bílý') : ''}, ${v.tlIzolace} mm`],
+    ['Lepidlo / stará omítka', `${v.tlLepidla} mm / ${v.tlOmitky} mm`],
+    ['Montáž', v.montaz === 'povrchova' ? 'povrchová' : 'zápustná'],
+    ['Budova (výška × délka × šířka)', `${num(v.vyska, 1)} × ${num(v.delka, 1)} × ${num(v.sirka, 1)} m`],
+    ['Větrná oblast', `${['I', 'II', 'III', 'IV', 'V'][v.vetrnaOblast - 1]} (vb,0 = ${num(r.vitr.vb, 1)} m/s)`],
+    ['Kategorie terénu', teren ? `${teren.id} – ${teren.nazev}` : v.teren],
+    ['Minimální počet kotev', `${Math.max(6, v.nMin)} ks/m²`],
+  );
+  if (v.ocelovyTrn) zadani.push(['Trn', 'požadován ocelový']);
+  return {
+    zadani,
+    vitr: [
+      ['Maximální dynamický tlak qp', `${num(r.vitr.qp)} kN/m²`],
+      ['Návrhové sání – plocha', `${num(r.vitr.wEdPlocha)} kN/m²`],
+      ['Návrhové sání – okraj', `${num(r.vitr.wEdOkraj)} kN/m²`],
+      ['Šířka okrajové oblasti', `${num(r.vitr.sirkaOkraje, 1)} m`],
+      ['Upevňovaná tloušťka', `${r.tfixPotrebna} mm`],
+    ],
+    doporuceni: r.doporuceni,
+    neposouzene: r.vyrazene.filter((x) => x.chybiNrk).map((x) => x.rodina.nazev),
+    pravni: PRAVNI,
+  };
+}
+
+const PRAVNI =
+  'Orientační návrh podle ČSN 73 2902, ČSN EN 1991-1-4 a údajů výrobce. Nenahrazuje projekt kotvení ani výtažné ' +
+  'zkoušky. Ceny jsou doporučené ceny bez DPH z ceníku 11/2026.';
+
 const KROKY = ['Podklad', 'Izolace', 'Budova', 'Výsledek'];
 const KLIC = 'talirovky-vstupy-v1';
 const kc = (x?: number) =>
   x === undefined ? '–' : x.toLocaleString('cs-CZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Kč';
+const normalizujNazev = (t: string) =>
+  t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const num = (x: number, d = 2) => x.toLocaleString('cs-CZ', { maximumFractionDigits: d });
 
 function nacti(): Vstupy {
@@ -68,6 +115,41 @@ export default function App() {
   const [v, setV] = useState<Vstupy>(nacti);
   const [krok, setKrok] = useState(() => Math.min(3, Number(new URLSearchParams(location.hash.slice(1)).get('krok')) || 0));
   const [zkouska, setZkouska] = useState(v.nrkZkouska !== undefined);
+  const [pdf, setPdf] = useState<{ moznost: boolean; zprava?: string; pracuje?: boolean }>({ moznost: !VLOZENO });
+  useEffect(() => {
+    stahovani.then((d) => d && setPdf((p) => ({ ...p, moznost: true })));
+  }, []);
+  const ulozPdf = async () => {
+    setPdf((p) => ({ ...p, pracuje: true, zprava: undefined }));
+    try {
+      const { vytvorPdf } = await import('./pdf');
+      const data = vytvorPdf(protokol(v, vysledek));
+      const dnes = new Date().toISOString().slice(0, 10);
+      const misto = v.obec ? '-' + normalizujNazev(v.obec.nazev) : '';
+      const filename = `navrh-kotveni${misto}-${dnes}.pdf`;
+      const d = await stahovani;
+      if (d) {
+        await d.save({ filename, data });
+      } else {
+        const url = URL.createObjectURL(data);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+      }
+      setPdf((p) => ({ ...p, pracuje: false }));
+    } catch (e) {
+      const kod = (e as { code?: string })?.code;
+      setPdf((p) => ({
+        ...p,
+        pracuje: false,
+        zprava: kod === 'declined' ? undefined : kod === 'host_unavailable' ? 'V této aplikaci nelze soubor uložit, otevřete stránku v prohlížeči.' : 'PDF se nepodařilo uložit.',
+      }));
+    }
+  };
   const set = <K extends keyof Vstupy>(k: K, x: Vstupy[K]) => setV((p) => ({ ...p, [k]: x }));
 
   useEffect(() => {
@@ -225,9 +307,17 @@ export default function App() {
         {krok < 3 ? (
           <button className="hlavni" onClick={() => setKrok(krok + 1)}>Dál</button>
         ) : (
-          VLOZENO ? null : <button className="hlavni" onClick={() => window.print()}>Uložit PDF</button>
+          <>
+            {!VLOZENO && <button onClick={() => window.print()}>Tisk</button>}
+            {pdf.moznost && (
+              <button className="hlavni" disabled={pdf.pracuje} onClick={ulozPdf}>
+                {pdf.pracuje ? 'Připravuji PDF…' : 'Stáhnout PDF'}
+              </button>
+            )}
+          </>
         )}
       </footer>
+      {pdf.zprava && <p className="zprava-pdf">{pdf.zprava}</p>}
     </div>
   );
 }
@@ -284,10 +374,7 @@ function Vysledek({ v, r, setNrk }: { v: Vstupy; r: ReturnType<typeof navrhni>; 
         </details>
       )}
 
-      <p className="pravni">
-        Orientační návrh podle ČSN 73 2902, ČSN EN 1991-1-4 a údajů výrobce. Nenahrazuje projekt kotvení ani výtažné
-        zkoušky. Ceny jsou doporučené ceny bez DPH z ceníku 11/2026.
-      </p>
+      <p className="pravni">{PRAVNI}</p>
     </section>
   );
 }
