@@ -70,7 +70,10 @@ export default function App() {
     }
   }, [v]);
   const vysledek = useMemo(
-    () => navrhni({ ...v, nrkZkouska: zkouska ? v.nrkZkouska : undefined }, { kotvy: KOTVY, polozka }),
+    () => navrhni(
+      { ...v, rdIzolace: RD_IZOLACE[v.izolant], nrkZkouska: zkouska ? v.nrkZkouska : undefined },
+      { kotvy: KOTVY, polozka },
+    ),
     [v, zkouska],
   );
 
@@ -129,7 +132,7 @@ export default function App() {
                 value={v.izolant}
                 onChange={(e) => {
                   const iz = e.target.value as Izolant;
-                  setV((p) => ({ ...p, izolant: iz, rdIzolace: RD_IZOLACE[iz] }));
+                  set('izolant', iz);
                 }}
               >
                 {Object.entries(IZOLANTY).map(([k, n]) => (
@@ -153,14 +156,6 @@ export default function App() {
                 </div>
               </Pole>
             )}
-            <Cislo
-              label="Návrhová odolnost izolantu proti protlačení talíře"
-              jednotka="kN/ks"
-              krok={0.05}
-              value={v.rdIzolace}
-              onChange={(x) => set('rdIzolace', x)}
-              napoveda="Výchozí hodnota je odhad. Upravte podle ETA použitého systému ETICS."
-            />
           </section>
         )}
 
