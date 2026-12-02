@@ -1,0 +1,69 @@
+:root {
+  --modra: #1f3a5f;
+  --zluta: #f2b134;
+  --pozadi: #f4f6f9;
+  --karta: #fff;
+  --text: #1c2430;
+  --seda: #667085;
+  --okraj: #d8dee8;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--pozadi);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.app { max-width: 720px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
+header { background: var(--modra); color: #fff; padding: 20px 16px 14px; padding-top: max(20px, env(safe-area-inset-top)); }
+header h1 { margin: 0; font-size: 1.3rem; }
+.sub { margin: 4px 0 0; opacity: .8; font-size: .9rem; }
+.kroky { display: flex; background: #fff; border-bottom: 1px solid var(--okraj); position: sticky; top: 0; z-index: 2; }
+.kroky button { flex: 1; border: 0; background: none; padding: 12px 4px; font-size: .85rem; color: var(--seda); border-bottom: 3px solid transparent; cursor: pointer; }
+.kroky button span { display: inline-block; width: 1.4em; height: 1.4em; line-height: 1.4em; border-radius: 50%; background: var(--okraj); color: var(--text); font-size: .75rem; margin-right: 2px; }
+.kroky button.aktivni { color: var(--modra); font-weight: 600; border-bottom-color: var(--zluta); }
+.kroky button.aktivni span { background: var(--modra); color: #fff; }
+main { flex: 1; padding: 16px; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.pole { display: flex; flex-direction: column; gap: 6px; }
+.label { font-size: .85rem; font-weight: 600; }
+.pole small { color: var(--seda); font-size: .78rem; }
+select, input[type=number] { font: inherit; font-size: 1rem; padding: 11px 12px; border: 1px solid var(--okraj); border-radius: 10px; background: #fff; width: 100%; }
+.vstup { display: flex; align-items: center; gap: 8px; }
+.vstup span { color: var(--seda); min-width: 3.5em; }
+.dva { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.check { display: flex; gap: 10px; align-items: center; font-size: .95rem; }
+.check input { width: 20px; height: 20px; }
+.prepinac { display: flex; border: 1px solid var(--okraj); border-radius: 10px; overflow: hidden; }
+.prepinac button { flex: 1; padding: 11px; border: 0; background: #fff; font: inherit; cursor: pointer; }
+.prepinac button.on { background: var(--modra); color: #fff; }
+.ovladani { position: sticky; bottom: 0; display: flex; gap: 12px; padding: 12px 16px; padding-bottom: max(12px, env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--okraj); }
+.ovladani button { flex: 1; padding: 13px; font: inherit; font-weight: 600; border-radius: 10px; border: 1px solid var(--okraj); background: #fff; cursor: pointer; }
+.ovladani button.hlavni { background: var(--zluta); border-color: var(--zluta); }
+.ovladani button:disabled { opacity: .4; }
+.souhrn { background: #fff; border: 1px solid var(--okraj); border-radius: 12px; padding: 12px 14px; font-size: .9rem; display: flex; flex-direction: column; gap: 4px; }
+.vysledek h2 { font-size: 1rem; margin: 8px 0 0; }
+.karta { background: var(--karta); border: 1px solid var(--okraj); border-radius: 12px; padding: 14px; }
+.karta.hlavni { border: 2px solid var(--zluta); }
+.hlava { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.hlava h3 { margin: 0; font-size: 1.1rem; }
+.cislo { color: var(--seda); font-size: .8rem; }
+.popis { margin: 4px 0 10px; color: var(--seda); font-size: .85rem; }
+.mrizka { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.udaj { background: var(--pozadi); border-radius: 8px; padding: 8px; display: flex; flex-direction: column; }
+.udaj span { font-size: .72rem; color: var(--seda); }
+.udaj b { font-size: .95rem; }
+.detail { font-size: .8rem; color: var(--seda); margin: 10px 0 0; }
+.pris { margin: 8px 0 0; padding: 0; list-style: none; font-size: .85rem; }
+.pris em { color: var(--seda); }
+.varovani { margin: 8px 0 0; font-size: .8rem; color: #9a5b00; background: #fff6e0; padding: 6px 8px; border-radius: 6px; }
+.prazdne { background: #fff6e0; padding: 14px; border-radius: 12px; }
+details { background: #fff; border: 1px solid var(--okraj); border-radius: 12px; padding: 10px 14px; font-size: .88rem; }
+details ul { padding-left: 18px; }
+.pravni { font-size: .75rem; color: var(--seda); }
+@media (max-width: 480px) { .mrizka { grid-template-columns: 1fr 1fr; } }
+@media print {
+  .kroky, .ovladani { display: none; }
+  header { background: none; color: #000; padding: 0 0 8px; }
+  details { display: block; }
+  details > * { display: block; }
+  .karta { break-inside: avoid; }
+}

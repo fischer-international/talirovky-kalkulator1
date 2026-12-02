@@ -1,0 +1,1522 @@
+[
+ {
+  "cislo": 562502,
+  "nazev": "TermoFix PN 8/95",
+  "baleni": 100,
+  "cenaBezDph": 3.86,
+  "cenaSDph": 4.67,
+  "ean": "4048962441604",
+  "skupina": "TermoFix PN",
+  "popis": "Talířová hmoždinka TermoFix PN s plastovým zatloukacím trnem"
+ },
+ {
+  "cislo": 562503,
+  "nazev": "TermoFix PN 8/115",
+  "baleni": 100,
+  "cenaBezDph": 4.08,
+  "cenaSDph": 4.93,
+  "ean": "4048962441611",
+  "skupina": "TermoFix PN",
+  "popis": "Talířová hmoždinka TermoFix PN s plastovým zatloukacím trnem"
+ },
+ {
+  "cislo": 562504,
+  "nazev": "TermoFix PN 8/135",
+  "baleni": 100,
+  "cenaBezDph": 4.32,
+  "cenaSDph": 5.22,
+  "ean": "4048962441628",
+  "skupina": "TermoFix PN",
+  "popis": "Talířová hmoždinka TermoFix PN s plastovým zatloukacím trnem"
+ },
+ {
+  "cislo": 562505,
+  "nazev": "TermoFix PN 8/155",
+  "baleni": 100,
+  "cenaBezDph": 4.58,
+  "cenaSDph": 5.54,
+  "ean": "4048962441635",
+  "skupina": "TermoFix PN",
+  "popis": "Talířová hmoždinka TermoFix PN s plastovým zatloukacím trnem"
+ },
+ {
+  "cislo": 562506,
+  "nazev": "TermoFix PN 8/175",
+  "baleni": 100,
+  "cenaBezDph": 4.93,
+  "cenaSDph": 5.96,
+  "ean": "4048962441642",
+  "skupina": "TermoFix PN",
+  "popis": "Talířová hmoždinka TermoFix PN s plastovým zatloukacím trnem"
+ },
+ {
+  "cislo": 562507,
+  "nazev": "TermoFix PN 8/195",
+  "baleni": 100,
+  "cenaBezDph": 5.19,
+  "cenaSDph": 6.28,
+  "ean": "4048962441659",
+  "skupina": "TermoFix PN",
+  "popis": "Talířová hmoždinka TermoFix PN s plastovým zatloukacím trnem"
+ },
+ {
+  "cislo": 562508,
+  "nazev": "TermoFix PN 8/215",
+  "baleni": 100,
+  "cenaBezDph": 5.46,
+  "cenaSDph": 6.6,
+  "ean": "4048962441666",
+  "skupina": "TermoFix PN",
+  "popis": "Talířová hmoždinka TermoFix PN s plastovým zatloukacím trnem"
+ },
+ {
+  "cislo": 562509,
+  "nazev": "TermoFix CN 8/95",
+  "baleni": 100,
+  "cenaBezDph": 5.4,
+  "cenaSDph": 6.53,
+  "ean": "4048962441673",
+  "skupina": "TermoFix CN",
+  "popis": "Talířová hmoždinka TermoFix CN s ocelovým zatloukacím trnem"
+ },
+ {
+  "cislo": 562510,
+  "nazev": "TermoFix CN 8/115",
+  "baleni": 100,
+  "cenaBezDph": 5.76,
+  "cenaSDph": 6.96,
+  "ean": "4048962441680",
+  "skupina": "TermoFix CN",
+  "popis": "Talířová hmoždinka TermoFix CN s ocelovým zatloukacím trnem"
+ },
+ {
+  "cislo": 562511,
+  "nazev": "TermoFix CN 8/135",
+  "baleni": 100,
+  "cenaBezDph": 6.27,
+  "cenaSDph": 7.59,
+  "ean": "4048962441697",
+  "skupina": "TermoFix CN",
+  "popis": "Talířová hmoždinka TermoFix CN s ocelovým zatloukacím trnem"
+ },
+ {
+  "cislo": 562512,
+  "nazev": "TermoFix CN 8/155",
+  "baleni": 100,
+  "cenaBezDph": 6.67,
+  "cenaSDph": 8.07,
+  "ean": "4048962441703",
+  "skupina": "TermoFix CN",
+  "popis": "Talířová hmoždinka TermoFix CN s ocelovým zatloukacím trnem"
+ },
+ {
+  "cislo": 562513,
+  "nazev": "TermoFix CN 8/175",
+  "baleni": 100,
+  "cenaBezDph": 7.45,
+  "cenaSDph": 9.0,
+  "ean": "4048962441710",
+  "skupina": "TermoFix CN",
+  "popis": "Talířová hmoždinka TermoFix CN s ocelovým zatloukacím trnem"
+ },
+ {
+  "cislo": 562514,
+  "nazev": "TermoFix CN 8/195",
+  "baleni": 100,
+  "cenaBezDph": 8.05,
+  "cenaSDph": 9.73,
+  "ean": "4048962441727",
+  "skupina": "TermoFix CN",
+  "popis": "Talířová hmoždinka TermoFix CN s ocelovým zatloukacím trnem"
+ },
+ {
+  "cislo": 562515,
+  "nazev": "TermoFix CN 8/215",
+  "baleni": 100,
+  "cenaBezDph": 8.68,
+  "cenaSDph": 10.5,
+  "ean": "4048962441734",
+  "skupina": "TermoFix CN",
+  "popis": "Talířová hmoždinka TermoFix CN s ocelovým zatloukacím trnem"
+ },
+ {
+  "cislo": 562516,
+  "nazev": "TermoFix CN 8/235",
+  "baleni": 100,
+  "cenaBezDph": 9.64,
+  "cenaSDph": 11.65,
+  "ean": "4048962441741",
+  "skupina": "TermoFix CN",
+  "popis": "Talířová hmoždinka TermoFix CN s ocelovým zatloukacím trnem"
+ },
+ {
+  "cislo": 546803,
+  "nazev": "FIF-PN 8/60/110",
+  "baleni": 100,
+  "cenaBezDph": 6.55,
+  "cenaSDph": 7.92,
+  "ean": "4048962332438",
+  "skupina": "FIF-PN II",
+  "popis": "Talířová hmoždinka FIF-PN II s plastovým zatloukacím trnem"
+ },
+ {
+  "cislo": 546804,
+  "nazev": "FIF-PN 8/80/130",
+  "baleni": 100,
+  "cenaBezDph": 6.78,
+  "cenaSDph": 8.2,
+  "ean": "4048962332445",
+  "skupina": "FIF-PN II",
+  "popis": "Talířová hmoždinka FIF-PN II s plastovým zatloukacím trnem"
+ },
+ {
+  "cislo": 546805,
+  "nazev": "FIF-PN 8/100/150",
+  "baleni": 100,
+  "cenaBezDph": 7.07,
+  "cenaSDph": 8.55,
+  "ean": "4048962332452",
+  "skupina": "FIF-PN II",
+  "popis": "Talířová hmoždinka FIF-PN II s plastovým zatloukacím trnem"
+ },
+ {
+  "cislo": 546806,
+  "nazev": "FIF-PN 8/120/170",
+  "baleni": 100,
+  "cenaBezDph": 7.61,
+  "cenaSDph": 9.21,
+  "ean": "4048962332469",
+  "skupina": "FIF-PN II",
+  "popis": "Talířová hmoždinka FIF-PN II s plastovým zatloukacím trnem"
+ },
+ {
+  "cislo": 546807,
+  "nazev": "FIF-PN 8/140/190",
+  "baleni": 100,
+  "cenaBezDph": 7.87,
+  "cenaSDph": 9.52,
+  "ean": "4048962332476",
+  "skupina": "FIF-PN II",
+  "popis": "Talířová hmoždinka FIF-PN II s plastovým zatloukacím trnem"
+ },
+ {
+  "cislo": 546808,
+  "nazev": "FIF-PN 8/160/210",
+  "baleni": 100,
+  "cenaBezDph": 9.48,
+  "cenaSDph": 11.47,
+  "ean": "4048962332483",
+  "skupina": "FIF-PN II",
+  "popis": "Talířová hmoždinka FIF-PN II s plastovým zatloukacím trnem"
+ },
+ {
+  "cislo": 546809,
+  "nazev": "FIF-PN 8/180/230",
+  "baleni": 100,
+  "cenaBezDph": 10.04,
+  "cenaSDph": 12.14,
+  "ean": "4048962332490",
+  "skupina": "FIF-PN II",
+  "popis": "Talířová hmoždinka FIF-PN II s plastovým zatloukacím trnem"
+ },
+ {
+  "cislo": 546443,
+  "nazev": "FIF-CN II 8/60/110",
+  "baleni": 100,
+  "cenaBezDph": 9.45,
+  "cenaSDph": 11.42,
+  "ean": "4048962329919",
+  "skupina": "FIF-CN II",
+  "popis": "Talířová hmoždinka FIF-CN II s plastokovovým zatloukacím trnem"
+ },
+ {
+  "cislo": 546444,
+  "nazev": "FIF-CN II 8/80/130",
+  "baleni": 100,
+  "cenaBezDph": 9.73,
+  "cenaSDph": 11.76,
+  "ean": "4048962329926",
+  "skupina": "FIF-CN II",
+  "popis": "Talířová hmoždinka FIF-CN II s plastokovovým zatloukacím trnem"
+ },
+ {
+  "cislo": 546445,
+  "nazev": "FIF-CN II 8/100/150",
+  "baleni": 100,
+  "cenaBezDph": 10.06,
+  "cenaSDph": 12.16,
+  "ean": "4048962329933",
+  "skupina": "FIF-CN II",
+  "popis": "Talířová hmoždinka FIF-CN II s plastokovovým zatloukacím trnem"
+ },
+ {
+  "cislo": 546446,
+  "nazev": "FIF-CN II 8/120/170",
+  "baleni": 100,
+  "cenaBezDph": 10.66,
+  "cenaSDph": 12.9,
+  "ean": "4048962329940",
+  "skupina": "FIF-CN II",
+  "popis": "Talířová hmoždinka FIF-CN II s plastokovovým zatloukacím trnem"
+ },
+ {
+  "cislo": 546447,
+  "nazev": "FIF-CN II 8/140/190",
+  "baleni": 100,
+  "cenaBezDph": 10.97,
+  "cenaSDph": 13.27,
+  "ean": "4048962329957",
+  "skupina": "FIF-CN II",
+  "popis": "Talířová hmoždinka FIF-CN II s plastokovovým zatloukacím trnem"
+ },
+ {
+  "cislo": 546448,
+  "nazev": "FIF-CN II 8/160/210",
+  "baleni": 100,
+  "cenaBezDph": 12.69,
+  "cenaSDph": 15.35,
+  "ean": "4048962329964",
+  "skupina": "FIF-CN II",
+  "popis": "Talířová hmoždinka FIF-CN II s plastokovovým zatloukacím trnem"
+ },
+ {
+  "cislo": 546449,
+  "nazev": "FIF-CN II 8/180/230",
+  "baleni": 100,
+  "cenaBezDph": 13.23,
+  "cenaSDph": 16.01,
+  "ean": "4048962329971",
+  "skupina": "FIF-CN II",
+  "popis": "Talířová hmoždinka FIF-CN II s plastokovovým zatloukacím trnem"
+ },
+ {
+  "cislo": 546450,
+  "nazev": "FIF-CN II 8/200/250",
+  "baleni": 100,
+  "cenaBezDph": 18.0,
+  "cenaSDph": 21.77,
+  "ean": "4048962329988",
+  "skupina": "FIF-CN II",
+  "popis": "Talířová hmoždinka FIF-CN II s děleným plastokovovým zatloukacím trnem - prodloužená verze"
+ },
+ {
+  "cislo": 546451,
+  "nazev": "FIF-CN II 8/220/270",
+  "baleni": 100,
+  "cenaBezDph": 18.54,
+  "cenaSDph": 22.43,
+  "ean": "4048962329995",
+  "skupina": "FIF-CN II",
+  "popis": "Talířová hmoždinka FIF-CN II s děleným plastokovovým zatloukacím trnem - prodloužená verze"
+ },
+ {
+  "cislo": 546452,
+  "nazev": "FIF-CN II 8/240/290",
+  "baleni": 100,
+  "cenaBezDph": 23.98,
+  "cenaSDph": 29.01,
+  "ean": "4048962330007",
+  "skupina": "FIF-CN II",
+  "popis": "Talířová hmoždinka FIF-CN II s děleným plastokovovým zatloukacím trnem - prodloužená verze"
+ },
+ {
+  "cislo": 546453,
+  "nazev": "FIF-CN II 8/260/310",
+  "baleni": 100,
+  "cenaBezDph": 26.64,
+  "cenaSDph": 32.23,
+  "ean": "4048962330014",
+  "skupina": "FIF-CN II",
+  "popis": "Talířová hmoždinka FIF-CN II s děleným plastokovovým zatloukacím trnem - prodloužená verze"
+ },
+ {
+  "cislo": 546454,
+  "nazev": "FIF-CN II 8/280/330",
+  "baleni": 100,
+  "cenaBezDph": 29.77,
+  "cenaSDph": 36.02,
+  "ean": "4048962330021",
+  "skupina": "FIF-CN II",
+  "popis": "Talířová hmoždinka FIF-CN II s děleným plastokovovým zatloukacím trnem - prodloužená verze"
+ },
+ {
+  "cislo": 546455,
+  "nazev": "FIF-CN II 8/300/350",
+  "baleni": 100,
+  "cenaBezDph": 30.9,
+  "cenaSDph": 37.39,
+  "ean": "4048962330038",
+  "skupina": "FIF-CN II",
+  "popis": "Talířová hmoždinka FIF-CN II s děleným plastokovovým zatloukacím trnem - prodloužená verze"
+ },
+ {
+  "cislo": 546456,
+  "nazev": "FIF-CN II 8/320/370",
+  "baleni": 100,
+  "cenaBezDph": 31.73,
+  "cenaSDph": 38.39,
+  "ean": "4048962330045",
+  "skupina": "FIF-CN II",
+  "popis": "Talířová hmoždinka FIF-CN II s děleným plastokovovým zatloukacím trnem - prodloužená verze"
+ },
+ {
+  "cislo": 546457,
+  "nazev": "FIF-CN II 8/340/390",
+  "baleni": 100,
+  "cenaBezDph": 33.59,
+  "cenaSDph": 40.64,
+  "ean": "4048962330052",
+  "skupina": "FIF-CN II",
+  "popis": "Talířová hmoždinka FIF-CN II s děleným plastokovovým zatloukacím trnem - prodloužená verze"
+ },
+ {
+  "cislo": 534157,
+  "nazev": "FIF-CS 8/60/110",
+  "baleni": 100,
+  "cenaBezDph": 10.79,
+  "cenaSDph": 13.05,
+  "ean": "4048962231175",
+  "skupina": "FIF-CS",
+  "popis": "Šroubovací talířová hmoždinka FIF-CS 8 pro povrchovou montáž s ocelovým šroubem"
+ },
+ {
+  "cislo": 534158,
+  "nazev": "FIF-CS 8/80/130",
+  "baleni": 100,
+  "cenaBezDph": 11.99,
+  "cenaSDph": 14.5,
+  "ean": "4048962231182",
+  "skupina": "FIF-CS",
+  "popis": "Šroubovací talířová hmoždinka FIF-CS 8 pro povrchovou montáž s ocelovým šroubem"
+ },
+ {
+  "cislo": 534159,
+  "nazev": "FIF-CS 8/100/150",
+  "baleni": 100,
+  "cenaBezDph": 12.53,
+  "cenaSDph": 15.15,
+  "ean": "4048962231199",
+  "skupina": "FIF-CS",
+  "popis": "Šroubovací talířová hmoždinka FIF-CS 8 pro povrchovou montáž s ocelovým šroubem"
+ },
+ {
+  "cislo": 534160,
+  "nazev": "FIF-CS 8/120/170",
+  "baleni": 100,
+  "cenaBezDph": 13.74,
+  "cenaSDph": 16.63,
+  "ean": "4048962231205",
+  "skupina": "FIF-CS",
+  "popis": "Šroubovací talířová hmoždinka FIF-CS 8 pro povrchovou montáž s ocelovým šroubem"
+ },
+ {
+  "cislo": 534161,
+  "nazev": "FIF-CS 8/140/190",
+  "baleni": 100,
+  "cenaBezDph": 14.36,
+  "cenaSDph": 17.37,
+  "ean": "4048962231212",
+  "skupina": "FIF-CS",
+  "popis": "Šroubovací talířová hmoždinka FIF-CS 8 pro povrchovou montáž s ocelovým šroubem"
+ },
+ {
+  "cislo": 534162,
+  "nazev": "FIF-CS 8/160/210",
+  "baleni": 100,
+  "cenaBezDph": 16.49,
+  "cenaSDph": 19.95,
+  "ean": "4048962231229",
+  "skupina": "FIF-CS",
+  "popis": "Šroubovací talířová hmoždinka FIF-CS 8 pro povrchovou montáž s ocelovým šroubem"
+ },
+ {
+  "cislo": 534163,
+  "nazev": "FIF-CS 8/180/230",
+  "baleni": 100,
+  "cenaBezDph": 17.35,
+  "cenaSDph": 20.99,
+  "ean": "4048962231236",
+  "skupina": "FIF-CS",
+  "popis": "Šroubovací talířová hmoždinka FIF-CS 8 pro povrchovou montáž s ocelovým šroubem"
+ },
+ {
+  "cislo": 534164,
+  "nazev": "FIF-CS 8/200/250",
+  "baleni": 100,
+  "cenaBezDph": 18.81,
+  "cenaSDph": 22.76,
+  "ean": "4048962231243",
+  "skupina": "FIF-CS",
+  "popis": "Šroubovací talířová hmoždinka FIF-CS 8 pro povrchovou montáž s ocelovým šroubem"
+ },
+ {
+  "cislo": 534165,
+  "nazev": "FIF-CS 8/220/270",
+  "baleni": 100,
+  "cenaBezDph": 21.47,
+  "cenaSDph": 25.97,
+  "ean": "4048962231250",
+  "skupina": "FIF-CS",
+  "popis": "Šroubovací talířová hmoždinka FIF-CS 8 pro povrchovou montáž s ocelovým šroubem"
+ },
+ {
+  "cislo": 534166,
+  "nazev": "FIF-CS 8/240/290",
+  "baleni": 100,
+  "cenaBezDph": 25.98,
+  "cenaSDph": 31.43,
+  "ean": "4048962231267",
+  "skupina": "FIF-CS",
+  "popis": "Šroubovací talířová hmoždinka FIF-CS 8 pro povrchovou montáž s ocelovým šroubem"
+ },
+ {
+  "cislo": 534167,
+  "nazev": "FIF-CS 8/260/310",
+  "baleni": 100,
+  "cenaBezDph": 29.71,
+  "cenaSDph": 35.94,
+  "ean": "4048962231274",
+  "skupina": "FIF-CS",
+  "popis": "Šroubovací talířová hmoždinka FIF-CS 8 pro povrchovou montáž s ocelovým šroubem"
+ },
+ {
+  "cislo": 534168,
+  "nazev": "FIF-CS 8/280/330",
+  "baleni": 100,
+  "cenaBezDph": 31.95,
+  "cenaSDph": 38.65,
+  "ean": "4048962231281",
+  "skupina": "FIF-CS",
+  "popis": "Šroubovací talířová hmoždinka FIF-CS 8 pro povrchovou montáž s ocelovým šroubem"
+ },
+ {
+  "cislo": 534169,
+  "nazev": "FIF-CS 8/300/350",
+  "baleni": 100,
+  "cenaBezDph": 32.69,
+  "cenaSDph": 39.55,
+  "ean": "4048962231298",
+  "skupina": "FIF-CS",
+  "popis": "Šroubovací talířová hmoždinka FIF-CS 8 pro povrchovou montáž s ocelovým šroubem"
+ },
+ {
+  "cislo": 534170,
+  "nazev": "FIF-CS 8/320/370",
+  "baleni": 100,
+  "cenaBezDph": 33.18,
+  "cenaSDph": 40.15,
+  "ean": "4048962231304",
+  "skupina": "FIF-CS",
+  "popis": "Šroubovací talířová hmoždinka FIF-CS 8 pro povrchovou montáž s ocelovým šroubem"
+ },
+ {
+  "cislo": 534171,
+  "nazev": "FIF-CS 8/340/390",
+  "baleni": 100,
+  "cenaBezDph": 38.25,
+  "cenaSDph": 46.27,
+  "ean": "4048962231311",
+  "skupina": "FIF-CS",
+  "popis": "Šroubovací talířová hmoždinka FIF-CS 8 pro povrchovou montáž s ocelovým šroubem"
+ },
+ {
+  "cislo": 564146,
+  "nazev": "TermoZ CS II 8/95",
+  "baleni": 100,
+  "cenaBezDph": 13.8,
+  "cenaSDph": 16.69,
+  "ean": "4048962459272",
+  "skupina": "TermoZ CS II 8",
+  "popis": "Šroubovací talířová hmoždinka TermoZ CS II 8 pro povrch. a záp. montáž - ocelový šroub, TX 30"
+ },
+ {
+  "cislo": 564147,
+  "nazev": "TermoZ CS II 8/115",
+  "baleni": 100,
+  "cenaBezDph": 15.83,
+  "cenaSDph": 19.15,
+  "ean": "4048962459289",
+  "skupina": "TermoZ CS II 8",
+  "popis": "Šroubovací talířová hmoždinka TermoZ CS II 8 pro povrch. a záp. montáž - ocelový šroub, TX 30"
+ },
+ {
+  "cislo": 559107,
+  "nazev": "TermoZ CS II 8/135",
+  "baleni": 100,
+  "cenaBezDph": 17.32,
+  "cenaSDph": 20.95,
+  "ean": "4048962417234",
+  "skupina": "TermoZ CS II 8",
+  "popis": "Šroubovací talířová hmoždinka TermoZ CS II 8 pro povrch. a záp. montáž - ocelový šroub, TX 30"
+ },
+ {
+  "cislo": 559108,
+  "nazev": "TermoZ CS II 8/155",
+  "baleni": 100,
+  "cenaBezDph": 20.44,
+  "cenaSDph": 24.73,
+  "ean": "4048962417241",
+  "skupina": "TermoZ CS II 8",
+  "popis": "Šroubovací talířová hmoždinka TermoZ CS II 8 pro povrch. a záp. montáž - ocelový šroub, TX 30"
+ },
+ {
+  "cislo": 559109,
+  "nazev": "TermoZ CS II 8/175",
+  "baleni": 100,
+  "cenaBezDph": 22.39,
+  "cenaSDph": 27.09,
+  "ean": "4048962417258",
+  "skupina": "TermoZ CS II 8",
+  "popis": "Šroubovací talířová hmoždinka TermoZ CS II 8 pro povrch. a záp. montáž - ocelový šroub, TX 30"
+ },
+ {
+  "cislo": 559110,
+  "nazev": "TermoZ CS II 8/195",
+  "baleni": 100,
+  "cenaBezDph": 26.27,
+  "cenaSDph": 31.78,
+  "ean": "4048962417265",
+  "skupina": "TermoZ CS II 8",
+  "popis": "Šroubovací talířová hmoždinka TermoZ CS II 8 pro povrch. a záp. montáž - ocelový šroub, TX 30"
+ },
+ {
+  "cislo": 559111,
+  "nazev": "TermoZ CS II 8/215",
+  "baleni": 100,
+  "cenaBezDph": 32.1,
+  "cenaSDph": 38.84,
+  "ean": "4048962417272",
+  "skupina": "TermoZ CS II 8",
+  "popis": "Šroubovací talířová hmoždinka TermoZ CS II 8 pro povrch. a záp. montáž - ocelový šroub, TX 30"
+ },
+ {
+  "cislo": 559112,
+  "nazev": "TermoZ CS II 8/235",
+  "baleni": 100,
+  "cenaBezDph": 38.36,
+  "cenaSDph": 46.41,
+  "ean": "4048962417289",
+  "skupina": "TermoZ CS II 8",
+  "popis": "Šroubovací talířová hmoždinka TermoZ CS II 8 pro povrch. a záp. montáž - ocelový šroub, TX 30"
+ },
+ {
+  "cislo": 559113,
+  "nazev": "TermoZ CS II 8/255",
+  "baleni": 100,
+  "cenaBezDph": 44.09,
+  "cenaSDph": 53.34,
+  "ean": "4048962417296",
+  "skupina": "TermoZ CS II 8",
+  "popis": "Šroubovací talířová hmoždinka TermoZ CS II 8 pro povrch. a záp. montáž - ocelový šroub, TX 30"
+ },
+ {
+  "cislo": 564148,
+  "nazev": "TermoZ CS II 8/275",
+  "baleni": 100,
+  "cenaBezDph": 51.28,
+  "cenaSDph": 62.04,
+  "ean": "4048962459296",
+  "skupina": "TermoZ CS II 8",
+  "popis": "Šroubovací talířová hmoždinka TermoZ CS II 8 pro povrch. a záp. montáž - ocelový šroub, TX 30 - prodloužená verze"
+ },
+ {
+  "cislo": 564149,
+  "nazev": "TermoZ CS II 8/295",
+  "baleni": 100,
+  "cenaBezDph": 57.03,
+  "cenaSDph": 69.0,
+  "ean": "4048962459302",
+  "skupina": "TermoZ CS II 8",
+  "popis": "Šroubovací talířová hmoždinka TermoZ CS II 8 pro povrch. a záp. montáž - ocelový šroub, TX 30 - prodloužená verze"
+ },
+ {
+  "cislo": 564150,
+  "nazev": "TermoZ CS II 8/315",
+  "baleni": 100,
+  "cenaBezDph": 68.88,
+  "cenaSDph": 83.34,
+  "ean": "4048962459319",
+  "skupina": "TermoZ CS II 8",
+  "popis": "Šroubovací talířová hmoždinka TermoZ CS II 8 pro povrch. a záp. montáž - ocelový šroub, TX 30 - prodloužená verze"
+ },
+ {
+  "cislo": 564151,
+  "nazev": "TermoZ CS II 8/335",
+  "baleni": 100,
+  "cenaBezDph": 77.47,
+  "cenaSDph": 93.73,
+  "ean": "4048962459326",
+  "skupina": "TermoZ CS II 8",
+  "popis": "Šroubovací talířová hmoždinka TermoZ CS II 8 pro povrch. a záp. montáž - ocelový šroub, TX 30 - prodloužená verze"
+ },
+ {
+  "cislo": 564152,
+  "nazev": "TermoZ CS II 8/355",
+  "baleni": 100,
+  "cenaBezDph": 86.08,
+  "cenaSDph": 104.15,
+  "ean": "4048962459333",
+  "skupina": "TermoZ CS II 8",
+  "popis": "Šroubovací talířová hmoždinka TermoZ CS II 8 pro povrch. a záp. montáž - ocelový šroub, TX 30 - prodloužená verze"
+ },
+ {
+  "cislo": 564153,
+  "nazev": "TermoZ CS II 8/375",
+  "baleni": 100,
+  "cenaBezDph": 93.63,
+  "cenaSDph": 113.29,
+  "ean": "4048962459340",
+  "skupina": "TermoZ CS II 8",
+  "popis": "Šroubovací talířová hmoždinka TermoZ CS II 8 pro povrch. a záp. montáž - ocelový šroub, TX 30 - prodloužená verze"
+ },
+ {
+  "cislo": 566425,
+  "nazev": "TermoZ CS II 8/395",
+  "baleni": 100,
+  "cenaBezDph": 178.0,
+  "cenaSDph": 215.38,
+  "ean": "4048962466195",
+  "skupina": "TermoZ CS II 8",
+  "popis": "Šroubovací talířová hmoždinka TermoZ CS II 8 pro povrch. a záp. montáž - ocelový šroub, TX 30 - prodloužená verze"
+ },
+ {
+  "cislo": 566426,
+  "nazev": "TermoZ CS II 8/415",
+  "baleni": 100,
+  "cenaBezDph": 182.0,
+  "cenaSDph": 220.22,
+  "ean": "4048962466201",
+  "skupina": "TermoZ CS II 8",
+  "popis": "Šroubovací talířová hmoždinka TermoZ CS II 8 pro povrch. a záp. montáž - ocelový šroub, TX 30 - prodloužená verze"
+ },
+ {
+  "cislo": 566427,
+  "nazev": "TermoZ CS II 8/435",
+  "baleni": 100,
+  "cenaBezDph": 185.0,
+  "cenaSDph": 223.85,
+  "ean": "4048962466218",
+  "skupina": "TermoZ CS II 8",
+  "popis": "Šroubovací talířová hmoždinka TermoZ CS II 8 pro povrch. a záp. montáž - ocelový šroub, TX 30 - prodloužená verze"
+ },
+ {
+  "cislo": 566428,
+  "nazev": "TermoZ CS II 8/455",
+  "baleni": 100,
+  "cenaBezDph": 195.0,
+  "cenaSDph": 235.95,
+  "ean": "4048962466225",
+  "skupina": "TermoZ CS II 8",
+  "popis": "Šroubovací talířová hmoždinka TermoZ CS II 8 pro povrch. a záp. montáž - ocelový šroub, TX 30 - prodloužená verze"
+ },
+ {
+  "cislo": 564155,
+  "nazev": "TermoZ CS II 8/115 DT 110 V",
+  "baleni": 100,
+  "cenaBezDph": 29.36,
+  "cenaSDph": 35.52,
+  "ean": "4048962459364",
+  "skupina": "TermoZ CS II 8 DT 110 V",
+  "popis": "Šroubová talířová hmoždinka TermoZ CS II 8 s prostorově tvarovaným rozšiřovacím talířem DT 110 V - ocelový šroub, TX 30"
+ },
+ {
+  "cislo": 559411,
+  "nazev": "TermoZ CS II 8/135 DT 110 V",
+  "baleni": 100,
+  "cenaBezDph": 30.4,
+  "cenaSDph": 36.78,
+  "ean": "4048962420371",
+  "skupina": "TermoZ CS II 8 DT 110 V",
+  "popis": "Šroubová talířová hmoždinka TermoZ CS II 8 s prostorově tvarovaným rozšiřovacím talířem DT 110 V - ocelový šroub, TX 30"
+ },
+ {
+  "cislo": 559412,
+  "nazev": "TermoZ CS II 8/155 DT 110 V",
+  "baleni": 100,
+  "cenaBezDph": 31.96,
+  "cenaSDph": 38.67,
+  "ean": "4048962420388",
+  "skupina": "TermoZ CS II 8 DT 110 V",
+  "popis": "Šroubová talířová hmoždinka TermoZ CS II 8 s prostorově tvarovaným rozšiřovacím talířem DT 110 V - ocelový šroub, TX 30"
+ },
+ {
+  "cislo": 559413,
+  "nazev": "TermoZ CS II 8/175 DT 110 V",
+  "baleni": 100,
+  "cenaBezDph": 34.44,
+  "cenaSDph": 41.67,
+  "ean": "4048962420395",
+  "skupina": "TermoZ CS II 8 DT 110 V",
+  "popis": "Šroubová talířová hmoždinka TermoZ CS II 8 s prostorově tvarovaným rozšiřovacím talířem DT 110 V - ocelový šroub, TX 30"
+ },
+ {
+  "cislo": 559414,
+  "nazev": "TermoZ CS II 8/195 DT 110 V",
+  "baleni": 50,
+  "cenaBezDph": 41.61,
+  "cenaSDph": 50.34,
+  "ean": "4048962420401",
+  "skupina": "TermoZ CS II 8 DT 110 V",
+  "popis": "Šroubová talířová hmoždinka TermoZ CS II 8 s prostorově tvarovaným rozšiřovacím talířem DT 110 V - ocelový šroub, TX 30"
+ },
+ {
+  "cislo": 559415,
+  "nazev": "TermoZ CS II 8/215 DT 110 V",
+  "baleni": 50,
+  "cenaBezDph": 42.44,
+  "cenaSDph": 51.35,
+  "ean": "4048962420418",
+  "skupina": "TermoZ CS II 8 DT 110 V",
+  "popis": "Šroubová talířová hmoždinka TermoZ CS II 8 s prostorově tvarovaným rozšiřovacím talířem DT 110 V - ocelový šroub, TX 30"
+ },
+ {
+  "cislo": 559416,
+  "nazev": "TermoZ CS II 8/235 DT 110 V",
+  "baleni": 50,
+  "cenaBezDph": 48.7,
+  "cenaSDph": 58.92,
+  "ean": "4048962420425",
+  "skupina": "TermoZ CS II 8 DT 110 V",
+  "popis": "Šroubová talířová hmoždinka TermoZ CS II 8 s prostorově tvarovaným rozšiřovacím talířem DT 110 V - ocelový šroub, TX 30"
+ },
+ {
+  "cislo": 559417,
+  "nazev": "TermoZ CS II 8/255 DT 110 V",
+  "baleni": 50,
+  "cenaBezDph": 53.74,
+  "cenaSDph": 65.02,
+  "ean": "4048962420432",
+  "skupina": "TermoZ CS II 8 DT 110 V",
+  "popis": "Šroubová talířová hmoždinka TermoZ CS II 8 s prostorově tvarovaným rozšiřovacím talířem DT 110 V - ocelový šroub, TX 30"
+ },
+ {
+  "cislo": 564156,
+  "nazev": "TermoZ CS II 8/275 DT 110 V",
+  "baleni": 50,
+  "cenaBezDph": 59.81,
+  "cenaSDph": 72.37,
+  "ean": "4048962459371",
+  "skupina": "TermoZ CS II 8 DT 110 V",
+  "popis": "Šroubová talířová hmoždinka TermoZ CS II 8 s prostorově tvarovaným rozšiřovacím talířem DT 110 V - ocelový šroub TX 30, prodloužená verze"
+ },
+ {
+  "cislo": 564157,
+  "nazev": "TermoZ CS II 8/295 DT 110 V",
+  "baleni": 50,
+  "cenaBezDph": 66.49,
+  "cenaSDph": 80.45,
+  "ean": "4048962459388",
+  "skupina": "TermoZ CS II 8 DT 110 V",
+  "popis": "Šroubová talířová hmoždinka TermoZ CS II 8 s prostorově tvarovaným rozšiřovacím talířem DT 110 V - ocelový šroub TX 30, prodloužená verze"
+ },
+ {
+  "cislo": 564158,
+  "nazev": "TermoZ CS II 8/315 DT 110 V",
+  "baleni": 50,
+  "cenaBezDph": 80.32,
+  "cenaSDph": 97.18,
+  "ean": "4048962459395",
+  "skupina": "TermoZ CS II 8 DT 110 V",
+  "popis": "Šroubová talířová hmoždinka TermoZ CS II 8 s prostorově tvarovaným rozšiřovacím talířem DT 110 V - ocelový šroub TX 30, prodloužená verze"
+ },
+ {
+  "cislo": 564159,
+  "nazev": "TermoZ CS II 8/335 DT 110 V",
+  "baleni": 50,
+  "cenaBezDph": 90.32,
+  "cenaSDph": 109.28,
+  "ean": "4048962459401",
+  "skupina": "TermoZ CS II 8 DT 110 V",
+  "popis": "Šroubová talířová hmoždinka TermoZ CS II 8 s prostorově tvarovaným rozšiřovacím talířem DT 110 V - ocelový šroub TX 30, prodloužená verze"
+ },
+ {
+  "cislo": 564160,
+  "nazev": "TermoZ CS II 8/355 DT 110 V",
+  "baleni": 50,
+  "cenaBezDph": 100.36,
+  "cenaSDph": 121.43,
+  "ean": "4048962459418",
+  "skupina": "TermoZ CS II 8 DT 110 V",
+  "popis": "Šroubová talířová hmoždinka TermoZ CS II 8 s prostorově tvarovaným rozšiřovacím talířem DT 110 V - ocelový šroub TX 30, prodloužená verze"
+ },
+ {
+  "cislo": 564161,
+  "nazev": "TermoZ CS II 8/375 DT 110 V",
+  "baleni": 50,
+  "cenaBezDph": 109.13,
+  "cenaSDph": 132.04,
+  "ean": "4048962459425",
+  "skupina": "TermoZ CS II 8 DT 110 V",
+  "popis": "Šroubová talířová hmoždinka TermoZ CS II 8 s prostorově tvarovaným rozšiřovacím talířem DT 110 V - ocelový šroub TX 30, prodloužená verze"
+ },
+ {
+  "cislo": 566429,
+  "nazev": "TermoZ CS II 8/395 DT 100 V",
+  "baleni": 50,
+  "cenaBezDph": 195.0,
+  "cenaSDph": 235.95,
+  "ean": "4048962466232",
+  "skupina": "TermoZ CS II 8 DT 110 V",
+  "popis": "Šroubová talířová hmoždinka TermoZ CS II 8 s prostorově tvarovaným rozšiřovacím talířem DT 110 V - ocelový šroub TX 30, prodloužená verze"
+ },
+ {
+  "cislo": 566430,
+  "nazev": "TermoZ CS II 8/415 DT 100 V",
+  "baleni": 50,
+  "cenaBezDph": 206.0,
+  "cenaSDph": 249.26,
+  "ean": "4048962466249",
+  "skupina": "TermoZ CS II 8 DT 110 V",
+  "popis": "Šroubová talířová hmoždinka TermoZ CS II 8 s prostorově tvarovaným rozšiřovacím talířem DT 110 V - ocelový šroub TX 30, prodloužená verze"
+ },
+ {
+  "cislo": 566431,
+  "nazev": "TermoZ CS II 8/435 DT 100 V",
+  "baleni": 50,
+  "cenaBezDph": 217.0,
+  "cenaSDph": 262.57,
+  "ean": "4048962466256",
+  "skupina": "TermoZ CS II 8 DT 110 V",
+  "popis": "Šroubová talířová hmoždinka TermoZ CS II 8 s prostorově tvarovaným rozšiřovacím talířem DT 110 V - ocelový šroub TX 30, prodloužená verze"
+ },
+ {
+  "cislo": 566432,
+  "nazev": "TermoZ CS II 8/455 DT 100 V",
+  "baleni": 50,
+  "cenaBezDph": 229.0,
+  "cenaSDph": 277.09,
+  "ean": "4048962466263",
+  "skupina": "TermoZ CS II 8 DT 110 V",
+  "popis": "Šroubová talířová hmoždinka TermoZ CS II 8 s prostorově tvarovaným rozšiřovacím talířem DT 110 V - ocelový šroub TX 30, prodloužená verze"
+ },
+ {
+  "cislo": 532618,
+  "nazev": "Montážní přípravek se 6-ti hrannou stopkou",
+  "baleni": 1,
+  "cenaBezDph": 4077.93,
+  "cenaSDph": 4934.29,
+  "ean": "4048962217513",
+  "skupina": "TermoZ CS II 8 DT 110 V",
+  "popis": "Montážní přípravek k TermoZ CS II 8 a CS II 8 DT 110 V"
+ },
+ {
+  "cislo": 532619,
+  "nazev": "Montážní přípravek SDS PLUS",
+  "baleni": 1,
+  "cenaBezDph": 4077.93,
+  "cenaSDph": 4934.29,
+  "ean": "4048962217520",
+  "skupina": "TermoZ CS II 8 DT 110 V",
+  "popis": "Montážní přípravek k TermoZ CS II 8 a CS II 8 DT 110 V"
+ },
+ {
+  "cislo": 533761,
+  "nazev": "Náhradní BIT T30 CS 26,0 mm",
+  "baleni": 1,
+  "cenaBezDph": 560.77,
+  "cenaSDph": 678.53,
+  "ean": "4048962225150",
+  "skupina": "Náhradní bity do montážních přípravků",
+  "popis": null
+ },
+ {
+  "cislo": 544484,
+  "nazev": "Přípravek demontážní pro TermoZ CS II 8 a FIF-CS 8",
+  "baleni": 1,
+  "cenaBezDph": 355.0,
+  "cenaSDph": 429.55,
+  "ean": "4048962315394",
+  "skupina": "Montážní přípravek k TermoZ Cnplus",
+  "popis": "Montážní přípravek pro povrchovou i zápustnou montáž"
+ },
+ {
+  "cislo": 548477,
+  "nazev": "Termoz 6H 60",
+  "baleni": 100,
+  "cenaBezDph": 19.34,
+  "cenaSDph": 23.4,
+  "ean": "4048962345476",
+  "skupina": "Termoz 6H",
+  "popis": "Šroubovací kotva pro povrchovou a zápustnou montáž k upevnění izolantů do dřeva a deskový materiálů"
+ },
+ {
+  "cislo": 548478,
+  "nazev": "Termoz 6H 80",
+  "baleni": 100,
+  "cenaBezDph": 20.02,
+  "cenaSDph": 24.22,
+  "ean": "4048962345483",
+  "skupina": "Termoz 6H",
+  "popis": "Šroubovací kotva pro povrchovou a zápustnou montáž k upevnění izolantů do dřeva a deskový materiálů"
+ },
+ {
+  "cislo": 548479,
+  "nazev": "Termoz 6H 100",
+  "baleni": 100,
+  "cenaBezDph": 20.94,
+  "cenaSDph": 25.33,
+  "ean": "4048962345490",
+  "skupina": "Termoz 6H",
+  "popis": "Šroubovací kotva pro povrchovou a zápustnou montáž k upevnění izolantů do dřeva a deskový materiálů"
+ },
+ {
+  "cislo": 548480,
+  "nazev": "Termoz 6H 120",
+  "baleni": 100,
+  "cenaBezDph": 22.48,
+  "cenaSDph": 27.2,
+  "ean": "4048962345506",
+  "skupina": "Termoz 6H",
+  "popis": "Šroubovací kotva pro povrchovou a zápustnou montáž k upevnění izolantů do dřeva a deskový materiálů"
+ },
+ {
+  "cislo": 548481,
+  "nazev": "Termoz 6H 140",
+  "baleni": 100,
+  "cenaBezDph": 23.97,
+  "cenaSDph": 29.0,
+  "ean": "4048962345513",
+  "skupina": "Termoz 6H",
+  "popis": "Šroubovací kotva pro povrchovou a zápustnou montáž k upevnění izolantů do dřeva a deskový materiálů"
+ },
+ {
+  "cislo": 548482,
+  "nazev": "Termoz 6H 160",
+  "baleni": 100,
+  "cenaBezDph": 26.34,
+  "cenaSDph": 31.87,
+  "ean": "4048962345520",
+  "skupina": "Termoz 6H",
+  "popis": "Šroubovací kotva pro povrchovou a zápustnou montáž k upevnění izolantů do dřeva a deskový materiálů"
+ },
+ {
+  "cislo": 548483,
+  "nazev": "Termoz 6H 180",
+  "baleni": 100,
+  "cenaBezDph": 28.49,
+  "cenaSDph": 34.47,
+  "ean": "4048962345537",
+  "skupina": "Termoz 6H",
+  "popis": "Šroubovací kotva pro povrchovou a zápustnou montáž k upevnění izolantů do dřeva a deskový materiálů"
+ },
+ {
+  "cislo": 548484,
+  "nazev": "Termoz 6H 200",
+  "baleni": 100,
+  "cenaBezDph": 32.98,
+  "cenaSDph": 39.9,
+  "ean": "4048962345544",
+  "skupina": "Termoz 6H",
+  "popis": "Šroubovací kotva pro povrchovou a zápustnou montáž k upevnění izolantů do dřeva a deskový materiálů"
+ },
+ {
+  "cislo": 548485,
+  "nazev": "Termoz 6H 220",
+  "baleni": 100,
+  "cenaBezDph": 36.21,
+  "cenaSDph": 43.81,
+  "ean": "4048962345551",
+  "skupina": "Termoz 6H",
+  "popis": "Šroubovací kotva pro povrchovou a zápustnou montáž k upevnění izolantů do dřeva a deskový materiálů"
+ },
+ {
+  "cislo": 548486,
+  "nazev": "Termoz 6H 240",
+  "baleni": 100,
+  "cenaBezDph": 41.17,
+  "cenaSDph": 49.81,
+  "ean": "4048962345568",
+  "skupina": "Termoz 6H",
+  "popis": "Šroubovací kotva pro povrchovou a zápustnou montáž k upevnění izolantů do dřeva a deskový materiálů"
+ },
+ {
+  "cislo": 548487,
+  "nazev": "Termoz 6H 260",
+  "baleni": 100,
+  "cenaBezDph": 44.41,
+  "cenaSDph": 53.73,
+  "ean": "4048962345575",
+  "skupina": "Termoz 6H",
+  "popis": "Šroubovací kotva pro povrchovou a zápustnou montáž k upevnění izolantů do dřeva a deskový materiálů"
+ },
+ {
+  "cislo": 548488,
+  "nazev": "Termoz 6H 280",
+  "baleni": 100,
+  "cenaBezDph": 48.55,
+  "cenaSDph": 58.74,
+  "ean": "4048962345582",
+  "skupina": "Termoz 6H",
+  "popis": "Šroubovací kotva pro povrchovou a zápustnou montáž k upevnění izolantů do dřeva a deskový materiálů"
+ },
+ {
+  "cislo": 548489,
+  "nazev": "Termoz 6H 300",
+  "baleni": 100,
+  "cenaBezDph": 56.49,
+  "cenaSDph": 68.35,
+  "ean": "4048962345599",
+  "skupina": "Termoz 6H",
+  "popis": "Šroubovací kotva pro povrchovou a zápustnou montáž k upevnění izolantů do dřeva a deskový materiálů"
+ },
+ {
+  "cislo": 548490,
+  "nazev": "Termoz 6H 320",
+  "baleni": 100,
+  "cenaBezDph": 64.78,
+  "cenaSDph": 78.38,
+  "ean": "4048962345605",
+  "skupina": "Termoz 6H",
+  "popis": "Šroubovací kotva pro povrchovou a zápustnou montáž k upevnění izolantů do dřeva a deskový materiálů"
+ },
+ {
+  "cislo": 551734,
+  "nazev": "Montážní přípravek 6H se 6-ti hrannou stopkou",
+  "baleni": 1,
+  "cenaBezDph": 4796.5,
+  "cenaSDph": 5803.76,
+  "ean": "4048962354874",
+  "skupina": "Termoz 6H",
+  "popis": "Montážní přípravek pro zápustnou montáž Termoz 6 H"
+ },
+ {
+  "cislo": 551735,
+  "nazev": "Bit T30 6H 43,5 mm",
+  "baleni": 1,
+  "cenaBezDph": 766.1,
+  "cenaSDph": 926.98,
+  "ean": "4048962354881",
+  "skupina": "Termoz 6H",
+  "popis": "Náhradní bit do montážního přípravku Termoz 6H"
+ },
+ {
+  "cislo": 541342,
+  "nazev": "Fasádní zátka bílý EPS pr. 62 mm, tloušťka 15 mm",
+  "baleni": 200,
+  "cenaBezDph": 2.94,
+  "cenaSDph": 3.55,
+  "ean": "4048962289213",
+  "skupina": "Fasádní zátky",
+  "popis": "Fasádní zátky z polystyrenu a minerální vlny"
+ },
+ {
+  "cislo": 643691,
+  "nazev": "Fasádní zátka šedý EPS pr.62 mm, tloušťka 15 mm",
+  "baleni": 200,
+  "cenaBezDph": 3.25,
+  "cenaSDph": 3.93,
+  "ean": "8592541001698",
+  "skupina": "Fasádní zátky",
+  "popis": "Fasádní zátky z polystyrenu a minerální vlny"
+ },
+ {
+  "cislo": 525654,
+  "nazev": "Fasádní zátka MW pr. 63,5 mm, tloušťka 15 mm",
+  "baleni": 100,
+  "cenaBezDph": 5.16,
+  "cenaSDph": 6.24,
+  "ean": "4048962264838",
+  "skupina": "Fasádní zátky",
+  "popis": "Fasádní zátky z polystyrenu a minerální vlny"
+ },
+ {
+  "cislo": 561347,
+  "nazev": "Fasádní zátka bílý EPS pr. 65 mm, tloušťka 15 mm",
+  "baleni": 200,
+  "cenaBezDph": 4.33,
+  "cenaSDph": 5.23,
+  "ean": "4048962433371",
+  "skupina": "Fasádní zátky",
+  "popis": "Fasádní zátky z polystyrenu a minerální vlny"
+ },
+ {
+  "cislo": 561349,
+  "nazev": "Fasádní zátka bílý EPS pr. 70 mm, tloušťka 15 mm",
+  "baleni": 200,
+  "cenaBezDph": 4.33,
+  "cenaSDph": 5.23,
+  "ean": "4048962433395",
+  "skupina": "Fasádní zátky",
+  "popis": "Fasádní zátky z polystyrenu a minerální vlny"
+ },
+ {
+  "cislo": 561348,
+  "nazev": "Fasádní zátka šedý EPS pr.65 mm, tloušťka 15 mm",
+  "baleni": 200,
+  "cenaBezDph": 4.69,
+  "cenaSDph": 5.67,
+  "ean": "4048962433388",
+  "skupina": "Fasádní zátky",
+  "popis": "Fasádní zátky z polystyrenu a minerální vlny"
+ },
+ {
+  "cislo": 561350,
+  "nazev": "Fasádní zátka šedý EPS pr.70 mm, tloušťka 15 mm",
+  "baleni": 200,
+  "cenaBezDph": 5.43,
+  "cenaSDph": 6.57,
+  "ean": "4048962433401",
+  "skupina": "Fasádní zátky",
+  "popis": "Fasádní zátky z polystyrenu a minerální vlny"
+ },
+ {
+  "cislo": 530353,
+  "nazev": "Termoz SV II ecotwist 0-10",
+  "baleni": 100,
+  "cenaBezDph": 31.6,
+  "cenaSDph": 38.23,
+  "ean": "4048962202649",
+  "skupina": "Termoz SV II ecotwist",
+  "popis": "Šroubovací hmoždinka Termoz SV II ecotwist pro speciální (zápustnou) montáž do EPS s ocelovým šroubem"
+ },
+ {
+  "cislo": 530354,
+  "nazev": "Termoz SV II ecotwist 10-30",
+  "baleni": 100,
+  "cenaBezDph": 33.44,
+  "cenaSDph": 40.46,
+  "ean": "4048962202656",
+  "skupina": "Termoz SV II ecotwist",
+  "popis": "Šroubovací hmoždinka Termoz SV II ecotwist pro speciální (zápustnou) montáž do EPS s ocelovým šroubem"
+ },
+ {
+  "cislo": 530355,
+  "nazev": "Termoz SV II ecotwist 30-60",
+  "baleni": 100,
+  "cenaBezDph": 42.06,
+  "cenaSDph": 50.89,
+  "ean": "4048962202663",
+  "skupina": "Termoz SV II ecotwist",
+  "popis": "Šroubovací hmoždinka Termoz SV II ecotwist pro speciální (zápustnou) montáž do EPS s ocelovým šroubem"
+ },
+ {
+  "cislo": 530356,
+  "nazev": "Termoz SV II montážní přípravek 260 mm",
+  "baleni": 1,
+  "cenaBezDph": 1522.59,
+  "cenaSDph": 1842.33,
+  "ean": "4048962202670",
+  "skupina": "Termoz SV II montážní přípravek",
+  "popis": null
+ },
+ {
+  "cislo": 530357,
+  "nazev": "Termoz SV II montážní přípravek 400 mm",
+  "baleni": 1,
+  "cenaBezDph": 2543.62,
+  "cenaSDph": 3077.78,
+  "ean": "4048962202687",
+  "skupina": "Termoz SV II montážní přípravek",
+  "popis": null
+ },
+ {
+  "cislo": 561346,
+  "nazev": "Termoz SV II záslepka z bílého EPS",
+  "baleni": 200,
+  "cenaBezDph": 3.3,
+  "cenaSDph": 3.99,
+  "ean": "4048962433364",
+  "skupina": "Záslepka pro Termoz SV II ecotwist",
+  "popis": null
+ },
+ {
+  "cislo": 530654,
+  "nazev": "Termoz SV II záslepka z šedého EPS",
+  "baleni": 200,
+  "cenaBezDph": 3.21,
+  "cenaSDph": 3.88,
+  "ean": "4048962204452",
+  "skupina": "Záslepka pro Termoz SV II ecotwist",
+  "popis": null
+ },
+ {
+  "cislo": 525570,
+  "nazev": "Fréza na EPS a minerální vatu kovová 65mm",
+  "baleni": 1,
+  "cenaBezDph": 3358.32,
+  "cenaSDph": 4063.56,
+  "ean": "8591502115993",
+  "skupina": "Fréza na EPS a minerální vatu",
+  "popis": null
+ },
+ {
+  "cislo": 8889,
+  "nazev": "DT 90 N",
+  "baleni": 100,
+  "cenaBezDph": 10.15,
+  "cenaSDph": 12.28,
+  "ean": "4002822017194",
+  "skupina": "Izolační talířky DT N pro ETICS",
+  "popis": null
+ },
+ {
+  "cislo": 90745,
+  "nazev": "DT 110 N",
+  "baleni": 100,
+  "cenaBezDph": 12.72,
+  "cenaSDph": 15.39,
+  "ean": "4006209907450",
+  "skupina": "Izolační talířky DT N pro ETICS",
+  "popis": null
+ },
+ {
+  "cislo": 8690,
+  "nazev": "DT 140 N",
+  "baleni": 100,
+  "cenaBezDph": 21.41,
+  "cenaSDph": 25.9,
+  "ean": "4002822017200",
+  "skupina": "Izolační talířky DT N pro ETICS",
+  "popis": null
+ },
+ {
+  "cislo": 553443,
+  "nazev": "Talířek DT 60",
+  "baleni": 100,
+  "cenaBezDph": 7.17,
+  "cenaSDph": 8.67,
+  "ean": "4048962366105",
+  "skupina": "Izolační talířky DT N pro ETICS",
+  "popis": "Izolační talířek DT (v kombinaci s rámovými hmoždinkami pr. 10 mm )"
+ },
+ {
+  "cislo": 561548,
+  "nazev": "Talířek DT 110 V prostorově tvarovaný",
+  "baleni": 100,
+  "cenaBezDph": 11.23,
+  "cenaSDph": 13.58,
+  "ean": "4048962435122",
+  "skupina": "Izolační talířky DT N pro ETICS",
+  "popis": "Izolační talířek DT (v kombinaci s rámovými hmoždinkami pr. 10 mm )"
+ },
+ {
+  "cislo": 44317,
+  "nazev": "DT 60/10",
+  "baleni": 50,
+  "cenaBezDph": 7.55,
+  "cenaSDph": 9.13,
+  "ean": "4006209443170",
+  "skupina": "Izolační talířky DT N pro ETICS",
+  "popis": "Izolační talířek DT pr. 60 pro vrut pr. 8 mm"
+ },
+ {
+  "cislo": 514288,
+  "nazev": "TermoFix H 10",
+  "baleni": 200,
+  "cenaBezDph": 13.88,
+  "cenaSDph": 16.79,
+  "ean": "4048962131833",
+  "skupina": "H 10",
+  "popis": "Izolační talířek TermoFix H10 pro použití s vruty PowerFast pr. 6 mm"
+ },
+ {
+  "cislo": 514289,
+  "nazev": "TermoFix H 50 talířek",
+  "baleni": 200,
+  "cenaBezDph": 20.41,
+  "cenaSDph": 24.69,
+  "ean": "4048962131840",
+  "skupina": "H 50",
+  "popis": "Izolační talířek TermoFix H50 pro použití s vruty PowerFast pr. 8 mm"
+ },
+ {
+  "cislo": 1680,
+  "nazev": "ISO-Disc 8/60",
+  "baleni": 100,
+  "cenaBezDph": 12.27,
+  "cenaSDph": 14.84,
+  "ean": "40006209016800",
+  "skupina": "Izolační talířek fischer ISO - podložka",
+  "popis": null
+ },
+ {
+  "cislo": 524128,
+  "nazev": "Montážní přípravek TSS se 6-ti hrannou stopkou",
+  "baleni": 1,
+  "cenaBezDph": 3269.37,
+  "cenaSDph": 3955.93,
+  "ean": "4048962194579",
+  "skupina": "TSS",
+  "popis": "Montážní přípravek TSS pro záp. montáž TermoFix H 10 s vrutem pr. 6 mm"
+ },
+ {
+  "cislo": 80937,
+  "nazev": "DHK 40",
+  "baleni": 250,
+  "cenaBezDph": 6.34,
+  "cenaSDph": 7.67,
+  "ean": "4006209809372",
+  "skupina": "DHK",
+  "popis": "Držák tepelné izolace DHK - černý / průměr talíře 90 mm"
+ },
+ {
+  "cislo": 80938,
+  "nazev": "DHK 60",
+  "baleni": 250,
+  "cenaBezDph": 6.64,
+  "cenaSDph": 8.03,
+  "ean": "4006209809389",
+  "skupina": "DHK",
+  "popis": "Držák tepelné izolace DHK - černý / průměr talíře 90 mm"
+ },
+ {
+  "cislo": 80939,
+  "nazev": "DHK 80",
+  "baleni": 250,
+  "cenaBezDph": 7.88,
+  "cenaSDph": 9.53,
+  "ean": "4006209809396",
+  "skupina": "DHK",
+  "popis": "Držák tepelné izolace DHK - černý / průměr talíře 90 mm"
+ },
+ {
+  "cislo": 80940,
+  "nazev": "DHK 100",
+  "baleni": 250,
+  "cenaBezDph": 8.0,
+  "cenaSDph": 9.68,
+  "ean": "4006209809402",
+  "skupina": "DHK",
+  "popis": "Držák tepelné izolace DHK - černý / průměr talíře 90 mm"
+ },
+ {
+  "cislo": 80941,
+  "nazev": "DHK 120",
+  "baleni": 200,
+  "cenaBezDph": 9.28,
+  "cenaSDph": 11.22,
+  "ean": "4006209809419",
+  "skupina": "DHK",
+  "popis": "Držák tepelné izolace DHK - černý / průměr talíře 90 mm"
+ },
+ {
+  "cislo": 80949,
+  "nazev": "DHK 140",
+  "baleni": 200,
+  "cenaBezDph": 12.44,
+  "cenaSDph": 15.05,
+  "ean": "4006209809495",
+  "skupina": "DHK",
+  "popis": "Držák tepelné izolace DHK - černý / průměr talíře 90 mm"
+ },
+ {
+  "cislo": 512150,
+  "nazev": "DHK 160",
+  "baleni": 100,
+  "cenaBezDph": 13.59,
+  "cenaSDph": 16.44,
+  "ean": "4048962112610",
+  "skupina": "DHK",
+  "popis": "Držák tepelné izolace DHK - černý / průměr talíře 90 mm"
+ },
+ {
+  "cislo": 512151,
+  "nazev": "DHK 180",
+  "baleni": 100,
+  "cenaBezDph": 15.01,
+  "cenaSDph": 18.16,
+  "ean": "4048962112627",
+  "skupina": "DHK",
+  "popis": "Držák tepelné izolace DHK - černý / průměr talíře 90 mm"
+ },
+ {
+  "cislo": 512153,
+  "nazev": "DHK 200",
+  "baleni": 100,
+  "cenaBezDph": 16.45,
+  "cenaSDph": 19.9,
+  "ean": "4048962112641",
+  "skupina": "DHK",
+  "popis": "Držák tepelné izolace DHK - černý / průměr talíře 90 mm"
+ },
+ {
+  "cislo": 512154,
+  "nazev": "DHK 220",
+  "baleni": 100,
+  "cenaBezDph": 18.9,
+  "cenaSDph": 22.86,
+  "ean": "4048962112726",
+  "skupina": "DHK",
+  "popis": "Držák tepelné izolace DHK - černý / průměr talíře 90 mm"
+ },
+ {
+  "cislo": 536253,
+  "nazev": "DHM 40",
+  "baleni": 250,
+  "cenaBezDph": 8.45,
+  "cenaSDph": 10.22,
+  "ean": "4048962246940",
+  "skupina": "DHM",
+  "popis": "Držák tepelné izolace DHM - pozinkovaná ocel"
+ },
+ {
+  "cislo": 536254,
+  "nazev": "DHM 70",
+  "baleni": 250,
+  "cenaBezDph": 9.05,
+  "cenaSDph": 10.95,
+  "ean": "4048962246957",
+  "skupina": "DHM",
+  "popis": "Držák tepelné izolace DHM - pozinkovaná ocel"
+ },
+ {
+  "cislo": 536256,
+  "nazev": "DHM 100",
+  "baleni": 250,
+  "cenaBezDph": 9.69,
+  "cenaSDph": 11.72,
+  "ean": "4048962246964",
+  "skupina": "DHM",
+  "popis": "Držák tepelné izolace DHM - pozinkovaná ocel"
+ },
+ {
+  "cislo": 536257,
+  "nazev": "DHM 130",
+  "baleni": 250,
+  "cenaBezDph": 10.51,
+  "cenaSDph": 12.71,
+  "ean": "4048962246971",
+  "skupina": "DHM",
+  "popis": "Držák tepelné izolace DHM - pozinkovaná ocel"
+ },
+ {
+  "cislo": 536258,
+  "nazev": "DHM 160",
+  "baleni": 250,
+  "cenaBezDph": 11.67,
+  "cenaSDph": 14.12,
+  "ean": "4048962246988",
+  "skupina": "DHM",
+  "popis": "Držák tepelné izolace DHM - pozinkovaná ocel"
+ },
+ {
+  "cislo": 536259,
+  "nazev": "DHM 210",
+  "baleni": 125,
+  "cenaBezDph": 15.83,
+  "cenaSDph": 19.15,
+  "ean": "4048962246995",
+  "skupina": "DHM",
+  "popis": "Držák tepelné izolace DHM - pozinkovaná ocel"
+ },
+ {
+  "cislo": 536260,
+  "nazev": "DHM 260",
+  "baleni": 125,
+  "cenaBezDph": 21.94,
+  "cenaSDph": 26.54,
+  "ean": "4048962247008",
+  "skupina": "DHM",
+  "popis": "Držák tepelné izolace DHM - pozinkovaná ocel"
+ },
+ {
+  "cislo": 536261,
+  "nazev": "DTM 80",
+  "baleni": 250,
+  "cenaBezDph": 6.24,
+  "cenaSDph": 7.55,
+  "ean": "4048962247015",
+  "skupina": "DTM",
+  "popis": "Roznášecí talířek DTM - pozinkovaná ocel"
+ }
+]

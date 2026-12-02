@@ -1,0 +1,101 @@
+import { describe, expect, it } from 'vitest';
+import { dynamickyTlak, navrhoveSani } from './vitr';
+import { navrhni, vyberVariantu } from './navrh';
+import { KOTVY, polozka } from '../data/kotvy';
+import type { Vstupy } from './typy';
+
+const katalog = { kotvy: KOTVY, polozka };
+const zaklad: Vstupy = {
+  materialId: 'beton',
+  izolant: 'eps',
+  tlIzolace: 160,
+  tlLepidla: 10,
+  tlOmitky: 0,
+  montaz: 'povrchova',
+  barvaEps: 'bila',
+  vyska: 10,
+  delka: 20,
+  sirka: 12,
+  vetrnaOblast: 2,
+  teren: 'III',
+  ocelovyTrn: false,
+  rdIzolace: 0.4,
+  nMin: 4,
+};
+const rodina = (id: string) => KOTVY.find((k) => k.id === id)!;
+
+describe('vítr', () => {
+  it('qp pro oblast II, terén III, 10 m odpovídá tabulkové hodnotě ≈ 0,67 kN/m²', () => {
+    expect(dynamickyTlak(10, 25, 'III')).toBeCloseTo(0.668, 2);
+  });
+  it('pod zmin se použije zmin', () => {
+    expect(dynamickyTlak(2, 25, 'IV')).toBeCloseTo(dynamickyTlak(10, 25, 'IV'), 6);
+  });
+  it('okrajová zóna je e/5', () => {
+    expect(navrhoveSani(10, 20, 12, 2, 'III').sirkaOkraje).toBe(4);
+    expect(navrhoveSani(30, 20, 12, 2, 'III').sirkaOkraje).toBe(4);
+    expect(navrhoveSani(5, 40, 12, 2, 'III').sirkaOkraje).toBe(2);
+  });
+});
+
+describe('výběr délky', () => {
+  it('TermoFix PN: 160 + 10 mm → 8/195 (tfix 170)', () => {
+    expect(vyberVariantu(rodina('termofix-pn'), zaklad).varianta?.nazev).toBe('TermoFix PN 8/195');
+  });
+  it('FIF-CN II: 160 + 10 mm → 8/160/210 (tfix 170)', () => {
+    expect(vyberVariantu(rodina('fif-cn'), zaklad).varianta?.nazev).toBe('FIF-CN II 8/160/210');
+  });
+  it('FIF-PN v pórobetonu má o 20 mm kratší tfix', () => {
+    const v = vyberVariantu(rodina('fif-pn'), { ...zaklad, materialId: 'aac', tlIzolace: 150, tlLepidla: 10 });
+    expect(v.varianta?.nazev).toBe('FIF-PN 8/180/230');
+  });
+  it('TermoZ CS II: délka 95 nejde zapustit', () => {
+    const v = vyberVariantu(rodina('termoz-cs-ii'), { ...zaklad, montaz: 'zapustna', tlIzolace: 50, tlLepidla: 10 });
+    expect(v.varianta?.nazev).toBe('TermoZ CS II 8/115');
+  });
+  it('SV II vybírá podle nenosných vrstev', () => {
+    expect(vyberVariantu(rodina('termoz-sv-ii'), { ...zaklad, tlLepidla: 10, tlOmitky: 15 }).varianta?.cislo).toBe(530354);
+    expect(vyberVariantu(rodina('termoz-sv-ii'), { ...zaklad, tlIzolace: 80 }).duvod).toMatch(/mimo rozsah/);
+  });
+  it('příliš tlustá izolace nemá variantu', () => {
+    expect(vyberVariantu(rodina('termofix-pn'), { ...zaklad, tlIzolace: 300 }).duvod).toMatch(/žádná délka/);
+  });
+});
+
+describe('návrh', () => {
+  it('beton, EPS 160, 10 m: rozhoduje izolant, 4 ks/m² v ploše i okraji', () => {
+    const r = navrhni(zaklad, katalog);
+    const cs = r.doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!;
+    expect(cs.rozhoduje).toBe('izolant');
+    expect(cs.nPlocha).toBe(4);
+    expect(cs.nOkraj).toBe(4);
+  });
+  it('kotvy bez NRk se vyřadí s důvodem', () => {
+    const r = navrhni(zaklad, katalog);
+    expect(r.vyrazene.find((x) => x.rodina.id === 'termofix-pn')?.duvod).toMatch(/NRk/);
+  });
+  it('výtažná zkouška přepíše NRk a zpřístupní kotvu', () => {
+    const r = navrhni({ ...zaklad, nrkZkouska: 0.6 }, katalog);
+    const pn = r.doporuceni.find((d) => d.rodina.id === 'termofix-pn')!;
+    expect(pn.nrkZdroj).toBe('zkouska');
+    expect(pn.nrd).toBeCloseTo(0.3);
+  });
+  it('požadavek na ocelový trn vyřadí plastové trny', () => {
+    const r = navrhni({ ...zaklad, ocelovyTrn: true, nrkZkouska: 0.6 }, katalog);
+    expect(r.doporuceni.some((d) => d.rodina.trn === 'plast')).toBe(false);
+  });
+  it('vysoká budova v oblasti V potřebuje víc kotev v okraji', () => {
+    const r = navrhni({ ...zaklad, vyska: 40, vetrnaOblast: 5, teren: 'II' }, katalog);
+    const cs = r.doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!;
+    expect(cs.nOkraj).toBeGreaterThan(cs.nPlocha);
+  });
+  it('zápustná montáž CS II přidá zátku a přípravek', () => {
+    const r = navrhni({ ...zaklad, montaz: 'zapustna', barvaEps: 'seda' }, katalog);
+    const cs = r.doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!;
+    expect(cs.prislusenstvi.map((p) => p.polozka.cislo)).toEqual([643691, 532618]);
+  });
+  it('dřevo nabídne jen Termoz 6H (po doplnění únosnosti)', () => {
+    const r = navrhni({ ...zaklad, materialId: 'drevo', nrkZkouska: 1 }, katalog);
+    expect(r.doporuceni.map((d) => d.rodina.id)).toEqual(['termoz-6h']);
+  });
+});

@@ -1,0 +1,10 @@
+{
+  "name": "Návrh talířových hmoždinek",
+  "short_name": "Hmoždinky",
+  "lang": "cs",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#1f3a5f",
+  "icons": [{ "src": "ikona.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

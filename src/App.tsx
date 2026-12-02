@@ -1,0 +1,308 @@
+import { useEffect, useMemo, useState } from 'react';
+import { MATERIALY, materialPodleId } from './data/materialy';
+import { KOTVY, polozka } from './data/kotvy';
+import { navrhni } from './engine/navrh';
+import { TEREN, VB0 } from './engine/vitr';
+import type { Doporuceni, Izolant, Teren, Vstupy } from './engine/typy';
+
+/** Výchozí návrhová odolnost proti protlačení talíře (kN/kotvu). Odhad, upravit podle ETA systému ETICS. */
+const RD_IZOLACE: Record<Izolant, number> = { eps: 0.4, 'mw-deska': 0.3, 'mw-lamela': 0.2 };
+const IZOLANTY: Record<Izolant, string> = {
+  eps: 'EPS (polystyren)',
+  'mw-deska': 'Minerální vata – desky',
+  'mw-lamela': 'Minerální vata – lamely',
+};
+
+const VYCHOZI: Vstupy = {
+  materialId: 'hlz',
+  izolant: 'eps',
+  tlIzolace: 160,
+  tlLepidla: 10,
+  tlOmitky: 0,
+  montaz: 'povrchova',
+  barvaEps: 'bila',
+  vyska: 10,
+  delka: 15,
+  sirka: 10,
+  vetrnaOblast: 2,
+  teren: 'III',
+  ocelovyTrn: false,
+  rdIzolace: RD_IZOLACE.eps,
+  nMin: 4,
+};
+
+const KROKY = ['Podklad', 'Izolace', 'Budova', 'Výsledek'];
+const KLIC = 'talirovky-vstupy-v1';
+const kc = (x?: number) =>
+  x === undefined ? '–' : x.toLocaleString('cs-CZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Kč';
+const num = (x: number, d = 2) => x.toLocaleString('cs-CZ', { maximumFractionDigits: d });
+
+function nacti(): Vstupy {
+  try {
+    const s = localStorage.getItem(KLIC);
+    return s ? { ...VYCHOZI, ...JSON.parse(s) } : VYCHOZI;
+  } catch {
+    return VYCHOZI;
+  }
+}
+
+export default function App() {
+  const [v, setV] = useState<Vstupy>(nacti);
+  const [krok, setKrok] = useState(() => Math.min(3, Number(new URLSearchParams(location.hash.slice(1)).get('krok')) || 0));
+  const [zkouska, setZkouska] = useState(v.nrkZkouska !== undefined);
+  const set = <K extends keyof Vstupy>(k: K, x: Vstupy[K]) => setV((p) => ({ ...p, [k]: x }));
+
+  useEffect(() => localStorage.setItem(KLIC, JSON.stringify(v)), [v]);
+  const vysledek = useMemo(
+    () => navrhni({ ...v, nrkZkouska: zkouska ? v.nrkZkouska : undefined }, { kotvy: KOTVY, polozka }),
+    [v, zkouska],
+  );
+
+  return (
+    <div className="app">
+      <header>
+        <h1>Návrh talířových hmoždinek</h1>
+        <p className="sub">ETICS s EPS nebo minerální vatou</p>
+      </header>
+
+      <nav className="kroky">
+        {KROKY.map((k, i) => (
+          <button key={k} className={i === krok ? 'aktivni' : ''} onClick={() => setKrok(i)}>
+            <span>{i + 1}</span> {k}
+          </button>
+        ))}
+      </nav>
+
+      <main>
+        {krok === 0 && (
+          <section>
+            <Pole label="Materiál nosného podkladu">
+              <select value={v.materialId} onChange={(e) => set('materialId', e.target.value)}>
+                {MATERIALY.map((m) => (
+                  <option key={m.id} value={m.id}>
+                    {m.kategorie === 'drevo' ? '' : `${m.kategorie} – `}
+                    {m.nazev}
+                  </option>
+                ))}
+              </select>
+            </Pole>
+            <Cislo label="Stará omítka a jiné nenosné vrstvy" jednotka="mm" value={v.tlOmitky} onChange={(x) => set('tlOmitky', x)} />
+            <label className="check">
+              <input type="checkbox" checked={zkouska} onChange={(e) => setZkouska(e.target.checked)} />
+              Mám výsledek výtažné zkoušky na stavbě
+            </label>
+            {zkouska && (
+              <Cislo
+                label="Charakteristická únosnost NRk ze zkoušky"
+                jednotka="kN"
+                krok={0.05}
+                value={v.nrkZkouska ?? 0.5}
+                onChange={(x) => set('nrkZkouska', x)}
+              />
+            )}
+          </section>
+        )}
+
+        {krok === 1 && (
+          <section>
+            <Pole label="Typ izolantu">
+              <select
+                value={v.izolant}
+                onChange={(e) => {
+                  const iz = e.target.value as Izolant;
+                  setV((p) => ({ ...p, izolant: iz, rdIzolace: RD_IZOLACE[iz] }));
+                }}
+              >
+                {Object.entries(IZOLANTY).map(([k, n]) => (
+                  <option key={k} value={k}>{n}</option>
+                ))}
+              </select>
+            </Pole>
+            <Cislo label="Tloušťka izolantu" jednotka="mm" value={v.tlIzolace} onChange={(x) => set('tlIzolace', x)} />
+            <Cislo label="Tloušťka lepicí hmoty" jednotka="mm" value={v.tlLepidla} onChange={(x) => set('tlLepidla', x)} />
+            <Pole label="Způsob montáže">
+              <div className="prepinac">
+                <button className={v.montaz === 'povrchova' ? 'on' : ''} onClick={() => set('montaz', 'povrchova')}>Povrchová</button>
+                <button className={v.montaz === 'zapustna' ? 'on' : ''} onClick={() => set('montaz', 'zapustna')}>Zápustná</button>
+              </div>
+            </Pole>
+            {v.montaz === 'zapustna' && v.izolant === 'eps' && (
+              <Pole label="Barva EPS (kvůli zátkám)">
+                <div className="prepinac">
+                  <button className={v.barvaEps === 'bila' ? 'on' : ''} onClick={() => set('barvaEps', 'bila')}>Bílý</button>
+                  <button className={v.barvaEps === 'seda' ? 'on' : ''} onClick={() => set('barvaEps', 'seda')}>Šedý</button>
+                </div>
+              </Pole>
+            )}
+            <Cislo
+              label="Návrhová odolnost izolantu proti protlačení talíře"
+              jednotka="kN/ks"
+              krok={0.05}
+              value={v.rdIzolace}
+              onChange={(x) => set('rdIzolace', x)}
+              napoveda="Výchozí hodnota je odhad. Upravte podle ETA použitého systému ETICS."
+            />
+          </section>
+        )}
+
+        {krok === 2 && (
+          <section>
+            <Cislo label="Výška budovy" jednotka="m" krok={0.5} value={v.vyska} onChange={(x) => set('vyska', x)} />
+            <div className="dva">
+              <Cislo label="Délka půdorysu" jednotka="m" value={v.delka} onChange={(x) => set('delka', x)} />
+              <Cislo label="Šířka půdorysu" jednotka="m" value={v.sirka} onChange={(x) => set('sirka', x)} />
+            </div>
+            <Pole label="Větrná oblast">
+              <select value={v.vetrnaOblast} onChange={(e) => set('vetrnaOblast', Number(e.target.value) as Vstupy['vetrnaOblast'])}>
+                {([1, 2, 3, 4, 5] as const).map((o) => (
+                  <option key={o} value={o}>
+                    {['I', 'II', 'III', 'IV', 'V'][o - 1]} – {num(VB0[o], 1)} m/s
+                  </option>
+                ))}
+              </select>
+            </Pole>
+            <Pole label="Kategorie terénu">
+              <select value={v.teren} onChange={(e) => set('teren', e.target.value as Teren)}>
+                {(Object.keys(TEREN) as Teren[]).map((t) => (
+                  <option key={t} value={t}>{t} – {TEREN[t].popis}</option>
+                ))}
+              </select>
+            </Pole>
+            <label className="check">
+              <input type="checkbox" checked={v.ocelovyTrn} onChange={(e) => set('ocelovyTrn', e.target.checked)} />
+              Požárně nebezpečný prostor nebo požadavek na kovový trn
+            </label>
+            <Cislo label="Minimální počet kotev" jednotka="ks/m²" value={v.nMin} onChange={(x) => set('nMin', x)} />
+          </section>
+        )}
+
+        {krok === 3 && <Vysledek v={v} r={vysledek} />}
+      </main>
+
+      <footer className="ovladani">
+        <button disabled={krok === 0} onClick={() => setKrok(krok - 1)}>Zpět</button>
+        {krok < 3 ? (
+          <button className="hlavni" onClick={() => setKrok(krok + 1)}>Dál</button>
+        ) : (
+          <button className="hlavni" onClick={() => window.print()}>Uložit PDF</button>
+        )}
+      </footer>
+    </div>
+  );
+}
+
+function Vysledek({ v, r }: { v: Vstupy; r: ReturnType<typeof navrhni> }) {
+  const [hlavni, ...alternativy] = r.doporuceni;
+  return (
+    <section className="vysledek">
+      <div className="souhrn">
+        <div><b>{materialPodleId(v.materialId)?.nazev}</b></div>
+        <div>{IZOLANTY[v.izolant]} {v.tlIzolace} mm, lepidlo {v.tlLepidla} mm{v.tlOmitky ? `, omítka ${v.tlOmitky} mm` : ''}, {v.montaz === 'povrchova' ? 'povrchová' : 'zápustná'} montáž</div>
+        <div>
+          Sání větru: plocha <b>{num(r.vitr.wEdPlocha)} kN/m²</b>, okraj <b>{num(r.vitr.wEdOkraj)} kN/m²</b> (šířka okraje {num(r.vitr.sirkaOkraje, 1)} m)
+        </div>
+      </div>
+
+      {hlavni ? (
+        <>
+          <h2>Doporučená kotva</h2>
+          <Karta d={hlavni} hlavni />
+          {alternativy.length > 0 && <h2>Alternativy</h2>}
+          {alternativy.slice(0, 3).map((d) => <Karta key={d.rodina.id} d={d} />)}
+        </>
+      ) : (
+        <div className="prazdne">Pro zadané vstupy nevyhovuje žádná kotva s doplněnými údaji. Důvody jsou níže.</div>
+      )}
+
+      {r.vyrazene.length > 0 && (
+        <details>
+          <summary>Nevyhovující kotvy ({r.vyrazene.length})</summary>
+          <ul>
+            {r.vyrazene.map((x) => (
+              <li key={x.rodina.id}><b>{x.rodina.nazev}</b>: {x.duvod}</li>
+            ))}
+          </ul>
+        </details>
+      )}
+
+      <p className="pravni">
+        Orientační návrh podle ČSN 73 2902, ČSN EN 1991-1-4 a údajů výrobce. Nenahrazuje projekt kotvení ani výtažné
+        zkoušky. Ceny jsou doporučené ceny bez DPH z ceníku 11/2026.
+      </p>
+    </section>
+  );
+}
+
+function Karta({ d, hlavni }: { d: Doporuceni; hlavni?: boolean }) {
+  return (
+    <article className={hlavni ? 'karta hlavni' : 'karta'}>
+      <div className="hlava">
+        <h3>{d.varianta.nazev}</h3>
+        <span className="cislo">obj. č. {d.varianta.cislo}</span>
+      </div>
+      <p className="popis">{d.rodina.popis}</p>
+      <div className="mrizka">
+        <Udaj n="Plocha" h={`${d.nPlocha} ks/m²`} />
+        <Udaj n="Okraj" h={`${d.nOkraj} ks/m²`} />
+        <Udaj n="Cena plocha" h={kc(d.cenaM2Plocha) + '/m²'} />
+        <Udaj n="Cena okraj" h={kc(d.cenaM2Okraj) + '/m²'} />
+      </div>
+      <p className="detail">
+        NRk {num(d.nrk)} kN ({d.nrkZdroj === 'zkouska' ? 'zkouška' : d.rodina.eta}) → NRd {num(d.nrd)} kN; rozhoduje{' '}
+        {d.rozhoduje === 'kotva' ? 'únosnost kotvy' : 'protlačení izolantu'} ({num(d.rd)} kN/ks). Talíř Ø {d.rodina.prumerTalire} mm.
+        {d.polozka?.cenaBezDph != null && ` Cena ${kc(d.polozka.cenaBezDph)}/ks, balení ${d.polozka.baleni} ks.`}
+      </p>
+      {d.prislusenstvi.length > 0 && (
+        <ul className="pris">
+          {d.prislusenstvi.map((p) => (
+            <li key={p.polozka.cislo}>
+              + {p.polozka.nazev} ({p.polozka.cislo}) {p.mnozstvi === 'kotva' ? '– 1 ks na kotvu' : '– nástroj'}
+              {p.poznamka && <em> · {p.poznamka}</em>}
+            </li>
+          ))}
+        </ul>
+      )}
+      {d.upozorneni.map((u) => <p key={u} className="varovani">{u}</p>)}
+    </article>
+  );
+}
+
+const Udaj = ({ n, h }: { n: string; h: string }) => (
+  <div className="udaj"><span>{n}</span><b>{h}</b></div>
+);
+
+function Pole({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="pole">
+      <span className="label">{label}</span>
+      {children}
+    </div>
+  );
+}
+
+function Cislo(p: {
+  label: string;
+  jednotka: string;
+  value: number;
+  onChange: (x: number) => void;
+  krok?: number;
+  napoveda?: string;
+}) {
+  return (
+    <label className="pole">
+      <span className="label">{p.label}</span>
+      <span className="vstup">
+        <input
+          type="number"
+          inputMode="decimal"
+          step={p.krok ?? 1}
+          min={0}
+          value={Number.isFinite(p.value) ? p.value : ''}
+          onChange={(e) => p.onChange(e.target.value === '' ? 0 : Number(e.target.value))}
+        />
+        <span>{p.jednotka}</span>
+      </span>
+      {p.napoveda && <small>{p.napoveda}</small>}
+    </label>
+  );
+}
