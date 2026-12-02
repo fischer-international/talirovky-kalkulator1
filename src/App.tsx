@@ -5,13 +5,13 @@ import { klicNrk, navrhni } from './engine/navrh';
 import { VyberObce } from './VyberObce';
 import { KartaOblasti } from './KartaOblasti';
 import logo from './assets/logo-fischer.png';
-import type { Doporuceni, Izolant, Teren, Vstupy } from './engine/typy';
+import type { BarvaEps, Doporuceni, Izolant, Teren, Vstupy } from './engine/typy';
 import type { Protokol } from './pdf';
 
 /** Výchozí návrhová odolnost proti protlačení talíře (kN/kotvu). Odhad, upravit podle ETA systému ETICS. */
 const RD_IZOLACE: Record<Izolant, number> = { eps: 0.4, 'mw-deska': 0.3, 'mw-lamela': 0.2 };
 const IZOLANTY: Record<Izolant, string> = {
-  eps: 'EPS (polystyren)',
+  eps: 'EPS 70F/100F',
   'mw-deska': 'Minerální vata – desky',
   'mw-lamela': 'Minerální vata – lamely',
 };
@@ -66,7 +66,7 @@ function protokol(v: Vstupy, r: ReturnType<typeof navrhni>): Protokol {
   if (v.obec) zadani.push(['Místo stavby', `${v.obec.nazev}, okres ${v.obec.okres}, PSČ ${v.obec.psc}`]);
   zadani.push(
     ['Nosný podklad', materialPodleId(v.materialId)?.nazev ?? v.materialId],
-    ['Izolant', `${IZOLANTY[v.izolant]}${v.izolant === 'eps' ? (v.barvaEps === 'seda' ? ', šedý' : ', bílý') : ''}, ${v.tlIzolace} mm`],
+    ['Izolant', `${IZOLANTY[v.izolant]}${v.izolant === 'eps' ? (v.barvaEps === 'seda' ? ' šedý' : ' bílý') : ''}, ${v.tlIzolace} mm`],
     ['Lepidlo / stará omítka', `${v.tlLepidla} mm / ${v.tlOmitky} mm`],
     ['Montáž', v.montaz === 'povrchova' ? 'povrchová' : 'zápustná'],
     ['Budova (výška × délka × šířka)', `${num(v.vyska, 1)} × ${num(v.delka, 1)} × ${num(v.sirka, 1)} m`],
@@ -219,15 +219,17 @@ export default function App() {
           <section>
             <Pole label="Typ izolantu">
               <select
-                value={v.izolant}
+                value={v.izolant === 'eps' ? `eps-${v.barvaEps}` : v.izolant}
                 onChange={(e) => {
-                  const iz = e.target.value as Izolant;
-                  set('izolant', iz);
+                  const x = e.target.value;
+                  if (x.startsWith('eps-')) setV((p) => ({ ...p, izolant: 'eps', barvaEps: x.slice(4) as BarvaEps }));
+                  else set('izolant', x as Izolant);
                 }}
               >
-                {Object.entries(IZOLANTY).map(([k, n]) => (
-                  <option key={k} value={k}>{n}</option>
-                ))}
+                <option value="eps-bila">EPS 70F/100F bílý</option>
+                <option value="eps-seda">EPS 70F/100F šedý</option>
+                <option value="mw-deska">{IZOLANTY['mw-deska']}</option>
+                <option value="mw-lamela">{IZOLANTY['mw-lamela']}</option>
               </select>
             </Pole>
             <Cislo label="Tloušťka izolantu" jednotka="mm" value={v.tlIzolace} onChange={(x) => set('tlIzolace', x)} />
@@ -238,14 +240,6 @@ export default function App() {
                 <button className={v.montaz === 'zapustna' ? 'on' : ''} onClick={() => set('montaz', 'zapustna')}>Zápustná</button>
               </div>
             </Pole>
-            {v.montaz === 'zapustna' && v.izolant === 'eps' && (
-              <Pole label="Barva EPS (kvůli zátkám)">
-                <div className="prepinac">
-                  <button className={v.barvaEps === 'bila' ? 'on' : ''} onClick={() => set('barvaEps', 'bila')}>Bílý</button>
-                  <button className={v.barvaEps === 'seda' ? 'on' : ''} onClick={() => set('barvaEps', 'seda')}>Šedý</button>
-                </div>
-              </Pole>
-            )}
           </section>
         )}
 
@@ -333,7 +327,7 @@ function Vysledek({ v, r, setNrk }: { v: Vstupy; r: ReturnType<typeof navrhni>; 
       <div className="souhrn">
         {v.obec && <div>Místo stavby: <b>{v.obec.nazev}</b>, okres {v.obec.okres}</div>}
         <div><b>{materialPodleId(v.materialId)?.nazev}</b></div>
-        <div>{IZOLANTY[v.izolant]} {v.tlIzolace} mm, lepidlo {v.tlLepidla} mm{v.tlOmitky ? `, omítka ${v.tlOmitky} mm` : ''}, {v.montaz === 'povrchova' ? 'povrchová' : 'zápustná'} montáž</div>
+        <div>{IZOLANTY[v.izolant]}{v.izolant === 'eps' ? (v.barvaEps === 'seda' ? ' šedý' : ' bílý') : ''} {v.tlIzolace} mm, lepidlo {v.tlLepidla} mm{v.tlOmitky ? `, omítka ${v.tlOmitky} mm` : ''}, {v.montaz === 'povrchova' ? 'povrchová' : 'zápustná'} montáž</div>
         <div>
           Sání větru: plocha <b>{num(r.vitr.wEdPlocha)} kN/m²</b>, okraj <b>{num(r.vitr.wEdOkraj)} kN/m²</b> (šířka okraje {num(r.vitr.sirkaOkraje, 1)} m)
         </div>
