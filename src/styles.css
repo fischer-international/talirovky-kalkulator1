@@ -1,7 +1,7 @@
 :root {
   /* Barevně inspirováno webem fischer-cz.cz: červená, tmavě šedá, bílá */
   --modra: #2b2b2b;
-  --zluta: #e30613;
+  --zluta: #e40615;
   --pozadi: #f3f3f3;
   --karta: #fff;
   --text: #1c2430;
@@ -15,6 +15,7 @@
 body { margin: 0; }
 .app { max-width: 720px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
 header { background: #fff; color: var(--modra); padding: 18px 16px 14px; padding-top: max(18px, env(safe-area-inset-top)); border-top: 6px solid var(--zluta); }
+header .logo { display: block; height: 52px; width: auto; margin: 0 0 10px -4px; }
 header h1 { margin: 0; font-size: 1.3rem; font-weight: 800; }
 .sub { margin: 4px 0 0; color: var(--seda); font-size: .9rem; }
 .kroky { display: flex; background: #fff; border-bottom: 1px solid var(--okraj); position: sticky; top: 0; z-index: 2; }

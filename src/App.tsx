@@ -3,6 +3,7 @@ import { MATERIALY, materialPodleId } from './data/materialy';
 import { KOTVY, polozka } from './data/kotvy';
 import { klicNrk, navrhni } from './engine/navrh';
 import { TEREN, VB0 } from './engine/vitr';
+import logo from './assets/logo-fischer.png';
 import type { Doporuceni, Izolant, Teren, Vstupy } from './engine/typy';
 
 /** Výchozí návrhová odolnost proti protlačení talíře (kN/kotvu). Odhad, upravit podle ETA systému ETICS. */
@@ -76,6 +77,7 @@ export default function App() {
   return (
     <div className="app">
       <header>
+        <img className="logo" src={logo} alt="fischer innovative solutions" />
         <h1>Návrh talířových hmoždinek</h1>
         <p className="sub">ETICS s EPS nebo minerální vatou</p>
       </header>
