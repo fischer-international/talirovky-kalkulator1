@@ -50,6 +50,7 @@ select, input[type=number] { font: inherit; font-size: 1rem; padding: 11px 12px;
 .souhrn { background: #fff; border: 1px solid var(--okraj); border-radius: 12px; padding: 12px 14px; font-size: .9rem; display: flex; flex-direction: column; gap: 4px; }
 .vysledek h2 { font-size: 1rem; margin: 8px 0 0; }
 .karta { background: var(--karta); border: 1px solid var(--okraj); border-radius: 12px; padding: 14px; }
+.foto-kotvy { display: block; width: 100%; max-width: 320px; max-height: 160px; object-fit: contain; margin: 4px auto 8px; }
 .karta.hlavni { border: 2px solid var(--zluta); }
 .hlava { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .hlava h3 { margin: 0; font-size: 1.1rem; }

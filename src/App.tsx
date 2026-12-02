@@ -7,6 +7,7 @@ import { KartaOblasti } from './KartaOblasti';
 import logo from './assets/logo-fischer.png';
 import type { BarvaEps, Doporuceni, Izolant, Teren, Vstupy } from './engine/typy';
 import type { Protokol } from './pdf';
+import { obrazekKotvy } from './data/obrazky';
 
 /** Výchozí návrhová odolnost proti protlačení talíře (kN/kotvu). Odhad, upravit podle ETA systému ETICS. */
 const RD_IZOLACE: Record<Izolant, number> = { eps: 0.4, 'mw-deska': 0.3, 'mw-lamela': 0.2 };
@@ -90,6 +91,26 @@ function protokol(v: Vstupy, r: ReturnType<typeof navrhni>): Protokol {
   };
 }
 
+/** Obrázek jako JPEG data URL na bílém pozadí, s rozměry (pro vložení do PDF). */
+function nactiObrazek(url: string): Promise<{ data: string; w: number; h: number }> {
+  return new Promise((ok, chyba) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      c.width = img.naturalWidth;
+      c.height = img.naturalHeight;
+      const g = c.getContext('2d');
+      if (!g) return chyba(new Error('canvas'));
+      g.fillStyle = '#fff';
+      g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(img, 0, 0);
+      ok({ data: c.toDataURL('image/jpeg', 0.9), w: c.width, h: c.height });
+    };
+    img.onerror = chyba;
+    img.src = url;
+  });
+}
+
 const PRAVNI =
   'Orientační návrh podle ČSN 73 2902, ČSN EN 1991-1-4 a údajů výrobce. Nenahrazuje projekt kotvení ani výtažné ' +
   'zkoušky. Ceny jsou doporučené ceny bez DPH z ceníku 11/2026.';
@@ -123,7 +144,10 @@ export default function App() {
     setPdf((p) => ({ ...p, pracuje: true, zprava: undefined }));
     try {
       const { vytvorPdf } = await import('./pdf');
-      const data = vytvorPdf(protokol(v, vysledek));
+      const pr = protokol(v, vysledek);
+      const url0 = vysledek.doporuceni[0] && obrazekKotvy(vysledek.doporuceni[0].rodina.id);
+      if (url0) pr.obrazek = await nactiObrazek(url0).catch(() => undefined);
+      const data = vytvorPdf(pr);
       const dnes = new Date().toISOString().slice(0, 10);
       const misto = v.obec ? '-' + normalizujNazev(v.obec.nazev) : '';
       const filename = `navrh-kotveni${misto}-${dnes}.pdf`;
@@ -380,6 +404,7 @@ function Karta({ d, hlavni, setNrk }: { d: Doporuceni; hlavni?: boolean; setNrk:
         <h3>{d.varianta.nazev}</h3>
         <span className="cislo">obj. č. {d.varianta.cislo}</span>
       </div>
+      {obrazekKotvy(d.rodina.id) && <img className="foto-kotvy" src={obrazekKotvy(d.rodina.id)} alt={d.rodina.nazev} />}
       <p className="popis">{d.rodina.popis}</p>
       <div className="mrizka">
         <Udaj n="Plocha" h={`${d.nPlocha} ks/m²`} />

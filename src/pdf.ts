@@ -15,6 +15,8 @@ export interface Protokol {
   /** Kotvy, pro které chybí únosnost (nebyly posouzeny). */
   neposouzene: string[];
   pravni: string;
+  /** Obrázek doporučené kotvy (JPEG data URL). */
+  obrazek?: { data: string; w: number; h: number };
 }
 
 const CERVENA: [number, number, number] = [228, 6, 21];
@@ -120,6 +122,14 @@ export function vytvorPdf(p: Protokol, datum = new Date()): Blob {
     y += 5;
     odstavec(hlavni.rodina.popis, 9, 'normal', SEDA);
     y += 2;
+    if (p.obrazek) {
+      const sirka = 80;
+      const vyska = Math.min(45, (sirka * p.obrazek.h) / p.obrazek.w);
+      const w2 = (vyska * p.obrazek.w) / p.obrazek.h;
+      misto(vyska + 3);
+      doc.addImage(p.obrazek.data, 'JPEG', L + (SIRKA - w2) / 2, y, w2, vyska);
+      y += vyska + 3;
+    }
 
     // Rámeček s počty a cenami
     const boxy: [string, string][] = [
