@@ -161,10 +161,10 @@ export default function App() {
 
         {krok === 2 && (
           <section>
-            <Cislo label="Výška budovy" jednotka="m" krok={0.5} value={v.vyska} onChange={(x) => set('vyska', x)} />
-            <div className="dva">
-              <Cislo label="Délka půdorysu" jednotka="m" value={v.delka} onChange={(x) => set('delka', x)} />
-              <Cislo label="Šířka půdorysu" jednotka="m" value={v.sirka} onChange={(x) => set('sirka', x)} />
+            <div className="tri">
+              <Cislo kompakt label="Výška" jednotka="m" krok={0.5} value={v.vyska} onChange={(x) => set('vyska', x)} />
+              <Cislo kompakt label="Délka" jednotka="m" value={v.delka} onChange={(x) => set('delka', x)} />
+              <Cislo kompakt label="Šířka" jednotka="m" value={v.sirka} onChange={(x) => set('sirka', x)} />
             </div>
             <Pole label="Větrná oblast">
               <select value={v.vetrnaOblast} onChange={(e) => set('vetrnaOblast', Number(e.target.value) as Vstupy['vetrnaOblast'])}>
@@ -364,10 +364,15 @@ function Cislo(p: {
   onChange: (x: number) => void;
   krok?: number;
   napoveda?: string;
+  /** Jednotka v popisku místo vedle pole (pro řádek více polí). */
+  kompakt?: boolean;
 }) {
   return (
     <label className="pole">
-      <span className="label">{p.label}</span>
+      <span className="label">
+        {p.label}
+        {p.kompakt && ` (${p.jednotka})`}
+      </span>
       <span className="vstup">
         <input
           type="number"
@@ -377,7 +382,7 @@ function Cislo(p: {
           value={Number.isFinite(p.value) ? p.value : ''}
           onChange={(e) => p.onChange(e.target.value === '' ? 0 : Number(e.target.value))}
         />
-        <span>{p.jednotka}</span>
+        {!p.kompakt && <span>{p.jednotka}</span>}
       </span>
       {p.napoveda && <small>{p.napoveda}</small>}
     </label>

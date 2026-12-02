@@ -33,7 +33,9 @@ section { display: flex; flex-direction: column; gap: 14px; }
 select, input[type=number] { font: inherit; font-size: 1rem; padding: 11px 12px; border: 1px solid var(--okraj); border-radius: 10px; background: #fff; width: 100%; }
 .vstup { display: flex; align-items: center; gap: 8px; }
 .vstup span { color: var(--seda); min-width: 3.5em; }
-.vstup input[type=number] { width: 50%; min-width: 0; flex: none; }
+.vstup input[type=number] { width: 110px; min-width: 0; flex: none; }
+.tri { display: grid; grid-template-columns: repeat(3, minmax(0, 110px)); gap: 14px; }
+.tri .vstup input[type=number] { width: 100%; }
 .dva { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .check { display: flex; gap: 10px; align-items: center; font-size: .95rem; }
 .check input { width: 20px; height: 20px; }
