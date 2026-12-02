@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { hledej, nactiObce, nejblizsi, oblastObce, RIMSKE, vyssiOblastVOkoli, type Obec } from './data/obce';
+import { hledej, nactiObce, nejblizsi, oblastObce, type Obec } from './data/obce';
 import type { Vstupy } from './engine/typy';
 
 type Vybrana = NonNullable<Vstupy['obec']>;
@@ -13,6 +13,7 @@ export function VyberObce(p: {
   const [chyba, setChyba] = useState('');
   const [dotaz, setDotaz] = useState('');
   const [otevreno, setOtevreno] = useState(false);
+  const [pise, setPise] = useState(false);
   const [hledamPolohu, setHledamPolohu] = useState(false);
   const [info, setInfo] = useState('');
 
@@ -32,6 +33,7 @@ export function VyberObce(p: {
     p.onVyber({ kod: o.kod, nazev: o.nazev, okres: o.okres, psc: o.psc }, oblastObce(o.kod));
     setDotaz('');
     setOtevreno(false);
+    setPise(false);
     setInfo(poznamka);
   };
 
@@ -68,8 +70,7 @@ export function VyberObce(p: {
   };
 
   const navrhy = obce && otevreno ? hledej(obce, dotaz) : [];
-  const oblast = p.obec ? oblastObce(p.obec.kod) : undefined;
-  const vyssi = p.obec ? vyssiOblastVOkoli(p.obec.kod) : undefined;
+  const popisObce = p.obec?.nazev ?? '';
 
   return (
     <div className="pole obec">
@@ -79,14 +80,25 @@ export function VyberObce(p: {
           <input
             type="search"
             placeholder={obce ? 'Obec nebo PSČ' : 'Načítám obce…'}
-            value={dotaz}
+            className={p.obec && !pise ? 'vybrano' : ''}
+            value={pise ? dotaz : popisObce}
             autoComplete="off"
             onChange={(e) => {
               setDotaz(e.target.value);
               setOtevreno(true);
             }}
-            onFocus={() => setOtevreno(true)}
-            onBlur={() => setTimeout(() => setOtevreno(false), 150)}
+            onFocus={(e) => {
+              setPise(true);
+              setDotaz('');
+              setOtevreno(true);
+              e.target.select();
+            }}
+            onBlur={() =>
+              setTimeout(() => {
+                setOtevreno(false);
+                setPise(false);
+              }, 150)
+            }
             onKeyDown={(e) => {
               if (e.key === 'Enter' && navrhy[0]) vyber(navrhy[0]);
               if (e.key === 'Escape') setOtevreno(false);
@@ -109,22 +121,6 @@ export function VyberObce(p: {
           {hledamPolohu ? 'Hledám…' : 'Moje poloha'}
         </button>
       </div>
-      {p.obec && (
-        <div className="vybrana">
-          <b>{p.obec.nazev}</b>, okres {p.obec.okres}
-          <small>
-            {oblast
-              ? ` · větrná oblast ${RIMSKE[oblast - 1]} podle mapy ČSN EN 1991-1-4`
-              : ' · větrnou oblast pro tuto obec neznáme, vyberte ji níže'}
-          </small>
-          {vyssi && (
-            <small className="pozor">
-              Do 3 km od obce začíná oblast {RIMSKE[vyssi - 1]}. U budovy na kopci, na okraji obce nebo v exponované poloze
-              zvolte vyšší oblast.
-            </small>
-          )}
-        </div>
-      )}
       {info && <small>{info}</small>}
       {chyba && <small className="chyba">{chyba}</small>}
     </div>

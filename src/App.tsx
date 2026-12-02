@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { MATERIALY, materialPodleId } from './data/materialy';
 import { KOTVY, polozka } from './data/kotvy';
 import { klicNrk, navrhni } from './engine/navrh';
-import { VB0 } from './engine/vitr';
 import { VyberObce } from './VyberObce';
+import { KartaOblasti } from './KartaOblasti';
 import logo from './assets/logo-fischer.png';
 import type { Doporuceni, Izolant, Teren, Vstupy } from './engine/typy';
 
@@ -178,20 +178,7 @@ export default function App() {
               <Cislo kompakt label="Délka" jednotka="m" value={v.delka} onChange={(x) => set('delka', x)} />
               <Cislo kompakt label="Šířka" jednotka="m" value={v.sirka} onChange={(x) => set('sirka', x)} />
             </div>
-            <Pole label="Větrná oblast">
-              <select value={v.vetrnaOblast} onChange={(e) => set('vetrnaOblast', Number(e.target.value) as Vstupy['vetrnaOblast'])}>
-                {([1, 2, 3, 4, 5] as const).map((o) => (
-                  <option key={o} value={o}>
-                    {['I', 'II', 'III', 'IV', 'V'][o - 1]} – {num(VB0[o], 1)} m/s
-                  </option>
-                ))}
-              </select>
-              {v.vetrnaOblast === 5 && (
-                <small className="pozor">
-                  Oblast V: charakteristickou hodnotu rychlosti větru určí příslušná pobočka ČHMÚ. Výpočet počítá s 36 m/s.
-                </small>
-              )}
-            </Pole>
+            <KartaOblasti v={v} setOblast={(o) => set('vetrnaOblast', o)} />
             <Pole label="Okolí budovy">
               <div className="teren">
                 {TERENY.map((t) => (

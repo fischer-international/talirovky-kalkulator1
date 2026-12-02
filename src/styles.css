@@ -86,6 +86,16 @@ details ul { padding-left: 18px; }
 .vybrana { font-size: .9rem; }
 .vybrana small { color: var(--seda); }
 .chyba { color: #b42318 !important; }
+.hledani input.vybrano { font-weight: 700; border-color: var(--modra); }
+.karta-oblasti { border: 2px solid rgba(0,0,0,.15); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.ko-hlava { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.ko-nadpis { font-size: 1.15rem; font-weight: 800; }
+.ko-rychlost { font-size: .9rem; opacity: .85; }
+.ko-zmenit { flex: none; font: inherit; font-size: .85rem; font-weight: 600; padding: 8px 12px; border-radius: 8px; border: 1px solid currentColor; background: rgba(255,255,255,.7); color: #2b2b2b; cursor: pointer; }
+.ko-zdroj { font-size: .82rem; }
+.ko-odkaz { font: inherit; font-weight: 700; background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; cursor: pointer; }
+.ko-vyber select { margin-top: 2px; }
+.ko-pozor { font-size: .8rem; background: rgba(255,255,255,.85); color: #6b3d00; padding: 6px 8px; border-radius: 6px; }
 .pozor { display: block; margin-top: 4px; color: #8a5300 !important; background: #fff4dc; padding: 6px 8px; border-radius: 6px; font-size: .8rem; }
 .teren { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .teren button { display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 10px; border: 1px solid var(--okraj); border-radius: 10px; background: #fff; font: inherit; cursor: pointer; }
