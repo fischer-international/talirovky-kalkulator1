@@ -31,6 +31,15 @@ const VYCHOZI: Vstupy = {
   nMin: 4,
 };
 
+/** Stránka běží vložená v jiné stránce (náhled), kde tisk nefunguje. */
+const VLOZENO = (() => {
+  try {
+    return window.self !== window.top;
+  } catch {
+    return true;
+  }
+})();
+
 const KROKY = ['Podklad', 'Izolace', 'Budova', 'Výsledek'];
 const KLIC = 'talirovky-vstupy-v1';
 const kc = (x?: number) =>
@@ -52,7 +61,13 @@ export default function App() {
   const [zkouska, setZkouska] = useState(v.nrkZkouska !== undefined);
   const set = <K extends keyof Vstupy>(k: K, x: Vstupy[K]) => setV((p) => ({ ...p, [k]: x }));
 
-  useEffect(() => localStorage.setItem(KLIC, JSON.stringify(v)), [v]);
+  useEffect(() => {
+    try {
+      localStorage.setItem(KLIC, JSON.stringify(v));
+    } catch {
+      /* úložiště nemusí být k dispozici */
+    }
+  }, [v]);
   const vysledek = useMemo(
     () => navrhni({ ...v, nrkZkouska: zkouska ? v.nrkZkouska : undefined }, { kotvy: KOTVY, polozka }),
     [v, zkouska],
@@ -198,7 +213,7 @@ export default function App() {
         {krok < 3 ? (
           <button className="hlavni" onClick={() => setKrok(krok + 1)}>Dál</button>
         ) : (
-          <button className="hlavni" onClick={() => window.print()}>Uložit PDF</button>
+          VLOZENO ? null : <button className="hlavni" onClick={() => window.print()}>Uložit PDF</button>
         )}
       </footer>
     </div>
