@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/KartaOblasti.tsx","./src/VyberObce.tsx","./src/main.tsx","./src/pdf.ts","./src/data/izolanty.ts","./src/data/kotvy.ts","./src/data/materialy.ts","./src/data/obce.ts","./src/data/obrazky.ts","./src/engine/navrh.ts","./src/engine/norma.ts","./src/engine/typy.ts","./src/engine/vitr.ts","./vite.config.ts"],"version":"5.9.3"}

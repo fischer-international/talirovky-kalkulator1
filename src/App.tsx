@@ -65,7 +65,7 @@ function protokol(v: Vstupy, r: ReturnType<typeof navrhni>): Protokol {
   if (v.obec) zadani.push(['Místo stavby', `${v.obec.nazev}, okres ${v.obec.okres}, PSČ ${v.obec.psc}`]);
   zadani.push(
     ['Nosný podklad', materialPodleId(v.materialId)?.nazev ?? v.materialId],
-    ['Izolant', `${zkousenyIzolant(v.mwTyp) && v.izolant === 'mw-deska' ? zkousenyIzolant(v.mwTyp)!.nazev : IZOLANTY[v.izolant]}${v.izolant === 'eps' ? (v.barvaEps === 'seda' ? ' šedý' : ' bílý') : ''}, ${v.tlIzolace} mm`],
+    ['Izolant', `${zkousenyIzolant(v.mwTyp) && v.izolant !== 'eps' ? zkousenyIzolant(v.mwTyp)!.nazev : IZOLANTY[v.izolant]}${v.izolant === 'eps' ? (v.barvaEps === 'seda' ? ' šedý' : ' bílý') : ''}, ${v.tlIzolace} mm`],
     ['Lepidlo / stará omítka', `${v.tlLepidla} mm / ${v.tlOmitky} mm`],
     ['Montáž', v.montaz === 'povrchova' ? 'povrchová' : 'zápustná'],
     ['Budova (výška × délka × šířka)', `${num(v.vyska, 1)} × ${num(v.delka, 1)} × ${num(v.sirka, 1)} m`],
@@ -266,10 +266,11 @@ export default function App() {
               ) : (
                 <Pole label="Druh minerální vaty">
                   <select
-                    value={v.izolant === 'mw-deska' && zkousenyIzolant(v.mwTyp) ? `typ:${v.mwTyp}` : v.izolant}
+                    value={zkousenyIzolant(v.mwTyp) ? `typ:${v.mwTyp}` : v.izolant}
                     onChange={(e) => {
                       const x = e.target.value;
-                      if (x.startsWith('typ:')) setV((p) => ({ ...p, izolant: 'mw-deska', mwTyp: x.slice(4) }));
+                      if (x.startsWith('typ:'))
+                        setV((p) => ({ ...p, izolant: zkousenyIzolant(x.slice(4))?.druh ?? 'mw-deska', mwTyp: x.slice(4) }));
                       else setV((p) => ({ ...p, izolant: x as Izolant, mwTyp: undefined }));
                     }}
                   >
@@ -377,7 +378,7 @@ function Vysledek({ v, r, setNrk }: { v: Vstupy; r: ReturnType<typeof navrhni>; 
       <div className="souhrn">
         {v.obec && <div>Místo stavby: <b>{v.obec.nazev}</b>, okres {v.obec.okres}</div>}
         <div><b>{materialPodleId(v.materialId)?.nazev}</b></div>
-        <div>{zkousenyIzolant(v.mwTyp) && v.izolant === 'mw-deska' ? zkousenyIzolant(v.mwTyp)!.nazev : IZOLANTY[v.izolant]}{v.izolant === 'eps' ? (v.barvaEps === 'seda' ? ' šedý' : ' bílý') : ''} {v.tlIzolace} mm, lepidlo {v.tlLepidla} mm{v.tlOmitky ? `, omítka ${v.tlOmitky} mm` : ''}, {v.montaz === 'povrchova' ? 'povrchová' : 'zápustná'} montáž</div>
+        <div>{zkousenyIzolant(v.mwTyp) && v.izolant !== 'eps' ? zkousenyIzolant(v.mwTyp)!.nazev : IZOLANTY[v.izolant]}{v.izolant === 'eps' ? (v.barvaEps === 'seda' ? ' šedý' : ' bílý') : ''} {v.tlIzolace} mm, lepidlo {v.tlLepidla} mm{v.tlOmitky ? `, omítka ${v.tlOmitky} mm` : ''}, {v.montaz === 'povrchova' ? 'povrchová' : 'zápustná'} montáž</div>
         <div>
           Sání větru: plocha <b>{num(r.vitr.wEdPlocha)} kN/m²</b>, okraj <b>{num(r.vitr.wEdOkraj)} kN/m²</b> (šířka okraje {num(r.vitr.sirkaOkraje, 1)} m)
         </div>

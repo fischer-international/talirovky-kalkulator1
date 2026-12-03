@@ -29,7 +29,9 @@ export function odolnostProtazeni(
   const eps = v.izolant === 'eps';
   const eta = eps && v.barvaEps === 'seda' ? ETA_EPS_G : 1;
   const sEta = eta < 1 ? ' × 0,9 (šedý EPS)' : '';
-  const typ = eps ? { nazev: '', ...EPS_ZKOUSENY } : v.izolant === 'mw-deska' ? zkousenyIzolant(v.mwTyp) : undefined;
+  const mw = eps ? undefined : zkousenyIzolant(v.mwTyp);
+  const typ = eps ? { nazev: '', ...EPS_ZKOUSENY } : mw && (mw.druh ?? 'mw-deska') === v.izolant ? mw : undefined;
+  const sm = eps ? SMERNE.eps : SMERNE.mw;
   const popis = (t: { nazev: string; zdroj: string }) => (t.nazev ? `${t.nazev}, ${t.zdroj}` : t.zdroj);
   // Zkoušené hodnoty platí pro talíř Ø 60 mm, s jiným talířem jen pro zkoušenou kotvu (ČSN 73 2902, 5.4.2.4).
   const zdrojTyp = typ?.kotvy?.[rodina.id]
@@ -38,19 +40,23 @@ export function odolnostProtazeni(
       ? typ
       : undefined;
   if (typ && zdrojTyp) {
-    if (v.montaz === 'povrchova' && zdrojTyp.povrchova) {
-      const psi = eps || v.tlIzolace >= typ.tlZkousky ? 1 : psiTloustkaMw(v.tlIzolace);
+    const h = v.montaz === 'povrchova' ? zdrojTyp.povrchova : zdrojTyp.zapustna;
+    const tlZk = ('tlZkousky' in zdrojTyp && zdrojTyp.tlZkousky) || typ.tlZkousky;
+    const plati = h && (v.montaz === 'povrchova' || v.tlIzolace >= tlZk);
+    if (h && plati) {
+      const psi = v.montaz === 'zapustna' || eps || v.tlIzolace >= tlZk ? 1 : psiTloustkaMw(v.tlIzolace);
+      const zdroj = h.zdroj ?? popis(zdrojTyp);
       return {
-        panel: zdrojTyp.povrchova.panel * psi * eta,
-        joint: zdrojTyp.povrchova.joint * psi * eta,
-        zdroj: popis(zdrojTyp) + (psi < 1 ? ', redukce na tloušťku × 0,9' : '') + sEta,
+        panel: h.panel * psi * eta,
+        joint: (h.joint ?? sm.joint) * psi * eta,
+        zdroj:
+          zdroj +
+          (h.joint === undefined ? ', ve spáře směrná hodnota' : '') +
+          (psi < 1 ? ', redukce na tloušťku × 0,9' : '') +
+          sEta,
       };
     }
-    if (v.montaz === 'zapustna' && zdrojTyp.zapustna && v.tlIzolace >= typ.tlZkousky) {
-      return { panel: zdrojTyp.zapustna.panel * eta, joint: zdrojTyp.zapustna.joint * eta, zdroj: popis(zdrojTyp) + sEta };
-    }
   }
-  const sm = eps ? SMERNE.eps : SMERNE.mw;
   return {
     panel: sm.panel * eta,
     joint: sm.joint * eta,

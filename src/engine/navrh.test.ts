@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { dynamickyTlak, navrhoveSani } from './vitr';
-import { navrhni, sudyPocet, vyberVariantu } from './navrh';
+import { navrhni, odolnostProtazeni, sudyPocet, vyberVariantu } from './navrh';
 import { KOTVY, polozka } from '../data/kotvy';
 import type { Vstupy } from './typy';
 
@@ -62,12 +62,11 @@ describe('výběr délky', () => {
 });
 
 describe('návrh', () => {
-  it('beton, EPS 160 se směrnými hodnotami: plocha 6, okraj 10 ks/m², rozhoduje protažení', () => {
+  it('beton, EPS 160 se zkoušenými hodnotami: normové minimum 6 ks/m²', () => {
     const r = navrhni(zaklad, katalog);
     const cs = r.doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!;
-    expect(cs.rozhoduje).toBe('izolant');
     expect(cs.nPlocha).toBe(6);
-    expect(cs.nOkraj).toBe(10);
+    expect(cs.nOkraj).toBe(6);
     expect(cs.gammaMb).toBe(1.2);
     expect(cs.gammaMc).toBe(1.2);
   });
@@ -106,9 +105,10 @@ describe('návrh', () => {
     expect(r.doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii-dt110')!.rpanel).toBeCloseTo(0.845);
     expect(r.doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!.rpanel).toBeCloseTo(0.22);
   });
-  it('šedý EPS: směrné hodnoty × 0,9', () => {
+  it('EPS povrchově: zkoušené hodnoty EPS 70F pro talíř 60 mm, šedý × 0,9', () => {
     const cs = navrhni({ ...zaklad, barvaEps: 'seda' }, katalog).doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!;
-    expect(cs.rpanel).toBeCloseTo(0.225);
+    expect(cs.rpanel).toBeCloseTo(0.816 * 0.9);
+    expect(cs.rjoint).toBeCloseTo(0.695 * 0.9);
   });
   it('kotvy bez NRk se vyřadí s důvodem', () => {
     const r = navrhni(zaklad, katalog);
@@ -172,5 +172,21 @@ describe('počet kotev', () => {
       expect(d.nOkraj).toBeLessThanOrEqual(16);
     }
     expect(r.vyrazene.some((x) => /víc než 16/.test(x.duvod))).toBe(true);
+  });
+});
+
+describe('protokoly 060-042108 a 060-036632', () => {
+  const dt = { id: 'termoz-cs-ii-dt110', prumerTalire: 110 };
+  const sv = { id: 'termoz-sv-ii', prumerTalire: 66 };
+  const mw = (mwTyp: string) => ({ izolant: 'mw-deska' as const, montaz: 'zapustna' as const, tlIzolace: 100, mwTyp });
+  it('DT 110 V v Knauf FKD S a Isover TF Profi', () => {
+    expect(odolnostProtazeni(dt, mw('knauf-fkd-s'))).toMatchObject({ panel: 0.874, joint: 0.745 });
+    expect(odolnostProtazeni(dt, mw('isover-tf-profi'))).toMatchObject({ panel: 0.785, joint: 0.701 });
+  });
+  it('SV II v EPS platí od 120 mm, šedý × 0,9, pod 120 mm směrné', () => {
+    const e = { izolant: 'eps' as const, montaz: 'zapustna' as const, barvaEps: 'bila' as const, tlIzolace: 120 };
+    expect(odolnostProtazeni(sv, e)).toMatchObject({ panel: 0.536, joint: 0.483 });
+    expect(odolnostProtazeni(sv, { ...e, barvaEps: 'seda' }).panel).toBeCloseTo(0.536 * 0.9);
+    expect(odolnostProtazeni(sv, { ...e, tlIzolace: 100 }).panel).toBe(0.25);
   });
 });
