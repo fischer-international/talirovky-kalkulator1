@@ -95,7 +95,7 @@ export function vytvorPdf(p: Protokol, datum = new Date()): Blob {
   };
 
   // Hlavička
-  doc.addImage(logo, 'PNG', P - 42, 12, 42, (42 * 136) / 480);
+  doc.addImage(logo, 'PNG', P - 50, 13, 50, (50 * 121) / 768);
   pismo(18, 'bold');
   doc.text('Návrh talířových hmoždinek', L, 20);
   pismo(9.5, 'normal', SEDA);
