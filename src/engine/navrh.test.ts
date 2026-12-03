@@ -19,7 +19,6 @@ const zaklad: Vstupy = {
   vetrnaOblast: 2,
   teren: 'III',
   ocelovyTrn: false,
-  rdIzolace: 0.4,
   nMin: 6,
 };
 const rodina = (id: string) => KOTVY.find((k) => k.id === id)!;
@@ -63,12 +62,34 @@ describe('výběr délky', () => {
 });
 
 describe('návrh', () => {
-  it('beton, EPS 160, 10 m: rozhoduje izolant, normové minimum 6 ks/m² v ploše i okraji', () => {
+  it('beton, EPS 160 se směrnými hodnotami: plocha 6, okraj 10 ks/m², rozhoduje protažení', () => {
     const r = navrhni(zaklad, katalog);
     const cs = r.doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!;
     expect(cs.rozhoduje).toBe('izolant');
     expect(cs.nPlocha).toBe(6);
-    expect(cs.nOkraj).toBe(6);
+    expect(cs.nOkraj).toBe(10);
+    expect(cs.gammaMb).toBe(1.2);
+    expect(cs.gammaMc).toBe(1.2);
+  });
+  it('Frontrock S povrchově: zkoušené hodnoty stačí na normové minimum', () => {
+    const r = navrhni({ ...zaklad, izolant: 'mw-deska', mwTyp: 'frontrock-s' }, katalog);
+    const cs = r.doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!;
+    expect(cs.rpanel).toBeCloseTo(0.743);
+    expect(cs.rjoint).toBeCloseTo(0.588);
+    expect([cs.nPlocha, cs.nOkraj, cs.rozhoduje]).toEqual([6, 6, 'minimum']);
+  });
+  it('Frontrock zápustně pod 100 mm a talíř 110 mm berou směrné hodnoty', () => {
+    const r = navrhni({ ...zaklad, izolant: 'mw-deska', mwTyp: 'frontrock-35', montaz: 'zapustna', tlIzolace: 80 }, katalog);
+    const cs = r.doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!;
+    expect(cs.rpanel).toBeCloseTo(0.22);
+    expect(cs.gammaMb).toBe(1.5);
+    const r2 = navrhni({ ...zaklad, izolant: 'mw-deska', mwTyp: 'frontrock-35', montaz: 'zapustna' }, katalog);
+    expect(r2.doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii-dt110')!.rpanel).toBeCloseTo(0.22);
+    expect(r2.doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!.rpanel).toBeCloseTo(0.423);
+  });
+  it('šedý EPS: směrné hodnoty × 0,9', () => {
+    const cs = navrhni({ ...zaklad, barvaEps: 'seda' }, katalog).doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!;
+    expect(cs.rpanel).toBeCloseTo(0.225);
   });
   it('kotvy bez NRk se vyřadí s důvodem', () => {
     const r = navrhni(zaklad, katalog);
@@ -78,14 +99,14 @@ describe('návrh', () => {
     const r = navrhni({ ...zaklad, nrkZkouska: 0.6 }, katalog);
     const pn = r.doporuceni.find((d) => d.rodina.id === 'termofix-pn')!;
     expect(pn.nrkZdroj).toBe('zkouska');
-    expect(pn.nrd).toBeCloseTo(0.3);
+    expect(pn.nrd).toBeCloseTo(0.6 / 1.8); // zatloukací v betonu γMc 1,8
   });
   it('požadavek na ocelový trn vyřadí plastové trny', () => {
     const r = navrhni({ ...zaklad, ocelovyTrn: true, nrkZkouska: 0.6 }, katalog);
     expect(r.doporuceni.some((d) => d.rodina.trn === 'plast')).toBe(false);
   });
   it('vysoká budova v oblasti V potřebuje víc kotev v okraji', () => {
-    const r = navrhni({ ...zaklad, vyska: 40, vetrnaOblast: 5, teren: 'II' }, katalog);
+    const r = navrhni({ ...zaklad, vyska: 40, vetrnaOblast: 5, teren: 'II', izolant: 'mw-deska', mwTyp: 'frontrock-s' }, katalog);
     const cs = r.doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!;
     expect(cs.nOkraj).toBeGreaterThan(cs.nPlocha);
   });
@@ -110,7 +131,7 @@ describe('ručně zadaná únosnost', () => {
     const v = { ...zaklad, nrkRucne: { 'fif-cn:beton': 0.9 } };
     const fif = navrhni(v, katalog).doporuceni.find((d) => d.rodina.id === 'fif-cn')!;
     expect(fif.nrkZdroj).toBe('rucne');
-    expect(fif.nrd).toBeCloseTo(0.45);
+    expect(fif.nrd).toBeCloseTo(0.9 / 1.8);
     expect(navrhni({ ...v, materialId: 'hlz' }, katalog).doporuceni.some((d) => d.rodina.id === 'fif-cn')).toBe(false);
   });
 });

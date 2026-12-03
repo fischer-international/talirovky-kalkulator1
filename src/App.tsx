@@ -8,9 +8,8 @@ import logo from './assets/logo-fischer.png';
 import type { BarvaEps, Doporuceni, Izolant, Teren, Vstupy } from './engine/typy';
 import type { Protokol } from './pdf';
 import { obrazekKotvy } from './data/obrazky';
+import { MW_ZKOUSENE, zkousenyIzolant } from './data/izolanty';
 
-/** Výchozí návrhová odolnost proti protlačení talíře (kN/kotvu). Odhad, upravit podle ETA systému ETICS. */
-const RD_IZOLACE: Record<Izolant, number> = { eps: 0.4, 'mw-deska': 0.3, 'mw-lamela': 0.2 };
 const IZOLANTY: Record<Izolant, string> = {
   eps: 'EPS 70F/100F',
   'mw-deska': 'Minerální vata – desky',
@@ -31,7 +30,6 @@ const VYCHOZI: Vstupy = {
   vetrnaOblast: 2,
   teren: 'III',
   ocelovyTrn: false,
-  rdIzolace: RD_IZOLACE.eps,
   nMin: 6,
 };
 
@@ -67,7 +65,7 @@ function protokol(v: Vstupy, r: ReturnType<typeof navrhni>): Protokol {
   if (v.obec) zadani.push(['Místo stavby', `${v.obec.nazev}, okres ${v.obec.okres}, PSČ ${v.obec.psc}`]);
   zadani.push(
     ['Nosný podklad', materialPodleId(v.materialId)?.nazev ?? v.materialId],
-    ['Izolant', `${IZOLANTY[v.izolant]}${v.izolant === 'eps' ? (v.barvaEps === 'seda' ? ' šedý' : ' bílý') : ''}, ${v.tlIzolace} mm`],
+    ['Izolant', `${zkousenyIzolant(v.mwTyp) && v.izolant === 'mw-deska' ? zkousenyIzolant(v.mwTyp)!.nazev : IZOLANTY[v.izolant]}${v.izolant === 'eps' ? (v.barvaEps === 'seda' ? ' šedý' : ' bílý') : ''}, ${v.tlIzolace} mm`],
     ['Lepidlo / stará omítka', `${v.tlLepidla} mm / ${v.tlOmitky} mm`],
     ['Montáž', v.montaz === 'povrchova' ? 'povrchová' : 'zápustná'],
     ['Budova (výška × délka × šířka)', `${num(v.vyska, 1)} × ${num(v.delka, 1)} × ${num(v.sirka, 1)} m`],
@@ -190,7 +188,7 @@ export default function App() {
   }, [v]);
   const vysledek = useMemo(
     () => navrhni(
-      { ...v, rdIzolace: RD_IZOLACE[v.izolant], nrkZkouska: zkouska ? v.nrkZkouska : undefined },
+      { ...v, nrkZkouska: zkouska ? v.nrkZkouska : undefined },
       { kotvy: KOTVY, polozka },
     ),
     [v, zkouska],
@@ -267,9 +265,19 @@ export default function App() {
                 </Pole>
               ) : (
                 <Pole label="Druh minerální vaty">
-                  <select value={v.izolant} onChange={(e) => set('izolant', e.target.value as Izolant)}>
-                    <option value="mw-deska">Minerální vata – desky</option>
-                    <option value="mw-lamela">Minerální vata – lamely</option>
+                  <select
+                    value={v.izolant === 'mw-deska' && zkousenyIzolant(v.mwTyp) ? `typ:${v.mwTyp}` : v.izolant}
+                    onChange={(e) => {
+                      const x = e.target.value;
+                      if (x.startsWith('typ:')) setV((p) => ({ ...p, izolant: 'mw-deska', mwTyp: x.slice(4) }));
+                      else setV((p) => ({ ...p, izolant: x as Izolant, mwTyp: undefined }));
+                    }}
+                  >
+                    <option value="mw-deska">Minerální vata – desky (typ neznám)</option>
+                    <option value="mw-lamela">Minerální vata – lamely (typ neznám)</option>
+                    {MW_ZKOUSENE.map((m) => (
+                      <option key={m.id} value={`typ:${m.id}`}>{m.nazev}</option>
+                    ))}
                   </select>
                 </Pole>
               )}
@@ -369,7 +377,7 @@ function Vysledek({ v, r, setNrk }: { v: Vstupy; r: ReturnType<typeof navrhni>; 
       <div className="souhrn">
         {v.obec && <div>Místo stavby: <b>{v.obec.nazev}</b>, okres {v.obec.okres}</div>}
         <div><b>{materialPodleId(v.materialId)?.nazev}</b></div>
-        <div>{IZOLANTY[v.izolant]}{v.izolant === 'eps' ? (v.barvaEps === 'seda' ? ' šedý' : ' bílý') : ''} {v.tlIzolace} mm, lepidlo {v.tlLepidla} mm{v.tlOmitky ? `, omítka ${v.tlOmitky} mm` : ''}, {v.montaz === 'povrchova' ? 'povrchová' : 'zápustná'} montáž</div>
+        <div>{zkousenyIzolant(v.mwTyp) && v.izolant === 'mw-deska' ? zkousenyIzolant(v.mwTyp)!.nazev : IZOLANTY[v.izolant]}{v.izolant === 'eps' ? (v.barvaEps === 'seda' ? ' šedý' : ' bílý') : ''} {v.tlIzolace} mm, lepidlo {v.tlLepidla} mm{v.tlOmitky ? `, omítka ${v.tlOmitky} mm` : ''}, {v.montaz === 'povrchova' ? 'povrchová' : 'zápustná'} montáž</div>
         <div>
           Sání větru: plocha <b>{num(r.vitr.wEdPlocha)} kN/m²</b>, okraj <b>{num(r.vitr.wEdOkraj)} kN/m²</b> (šířka okraje {num(r.vitr.sirkaOkraje, 1)} m)
         </div>
@@ -431,8 +439,9 @@ function Karta({ d, hlavni, setNrk }: { d: Doporuceni; hlavni?: boolean; setNrk:
         <Udaj n="Cena okraj" h={kc(d.cenaM2Okraj) + '/m²'} />
       </div>
       <p className="detail">
-        NRk {num(d.nrk)} kN ({d.nrkZdroj === 'zkouska' ? 'zkouška' : d.nrkZdroj === 'rucne' ? 'zadáno ručně' : d.rodina.eta}) → NRd {num(d.nrd)} kN; rozhoduje{' '}
-        {d.rozhoduje === 'kotva' ? 'únosnost kotvy' : 'protlačení izolantu'} ({num(d.rd)} kN/ks). Talíř Ø {d.rodina.prumerTalire} mm.
+        NRk {num(d.nrk)} kN ({d.nrkZdroj === 'zkouska' ? 'zkouška' : d.nrkZdroj === 'rucne' ? 'zadáno ručně' : d.rodina.eta}), γMc {num(d.gammaMc, 1)} → NRd {num(d.nrd)} kN/ks.
+        Protažení Rpanel {num(d.rpanel, 3)} / Rjoint {num(d.rjoint, 3)} kN ({d.zdrojProtazeni}), kk 0,8, γMb {num(d.gammaMb, 1)}.
+        Rozhoduje {d.rozhoduje === 'kotva' ? 'únosnost kotvy' : d.rozhoduje === 'izolant' ? 'protažení izolantem' : 'minimální počet kotev'}. Talíř Ø {d.rodina.prumerTalire} mm.
         {d.polozka?.cenaBezDph != null && ` Cena ${kc(d.polozka.cenaBezDph)}/ks, balení ${d.polozka.baleni} ks.`}
       </p>
       {d.prislusenstvi.length > 0 && (

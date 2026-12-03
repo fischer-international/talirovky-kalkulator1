@@ -31,6 +31,8 @@ export interface RodinaKotvy {
   popis: string;
   eta: string;
   trn: Trn;
+  /** Šroubovací hmoždinka (ČSN 73 2902 tab. 4, způsob a); jinak zatloukací (b). */
+  sroubovaci: boolean;
   izolanty: Izolant[];
   montaze: Montaz[];
   prumerTalire: number;
@@ -86,8 +88,10 @@ export interface Vstupy {
   vetrnaOblast: 1 | 2 | 3 | 4 | 5;
   teren: Teren;
   ocelovyTrn: boolean;
-  /** Návrhová odolnost izolantu proti protlačení talíře, kN na kotvu. */
-  rdIzolace: number;
+  /** Konkrétní zkoušený typ minerální vaty (id z MW_ZKOUSENE); bez něj směrné hodnoty. */
+  mwTyp?: string;
+  /** Zastaralé, nepoužívá se (dříve odhad odolnosti izolantu). */
+  rdIzolace?: number;
   /** Minimální počet kotev na m². */
   nMin: number;
 }
@@ -113,9 +117,16 @@ export interface Doporuceni {
   polozka?: Polozka;
   nrk: number;
   nrkZdroj: 'eta' | 'zkouska' | 'rucne';
+  /** NRk / γMc na jednu kotvu (kN). */
   nrd: number;
-  rd: number;
-  rozhoduje: 'kotva' | 'izolant';
+  gammaMc: number;
+  gammaMb: number;
+  /** Odvozené průměrné odolnosti proti protažení (kN), už včetně redukcí. */
+  rpanel: number;
+  rjoint: number;
+  zdrojProtazeni: string;
+  /** Co rozhoduje o počtu v okraji. */
+  rozhoduje: 'kotva' | 'izolant' | 'minimum';
   nPlocha: number;
   nOkraj: number;
   cenaM2Plocha?: number;

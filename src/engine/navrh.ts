@@ -8,6 +8,8 @@ import type {
   VysledekNavrhu,
 } from './typy';
 import { navrhoveSani } from './vitr';
+import { ETA_EPS_G, GAMMA_MB, KK, SMERNE, gammaMc, psiTloustkaMw, veSparach } from './norma';
+import { zkousenyIzolant } from '../data/izolanty';
 
 /** Normové minimum a největší prakticky použitelný počet kotev (ks/m²). */
 export const N_MIN_NORMA = 6;
@@ -19,8 +21,35 @@ export const sudyPocet = (n: number, nMin = N_MIN_NORMA) => {
   return x % 2 === 0 ? x : x + 1;
 };
 
-/** Dílčí součinitel spolehlivosti plastových kotev (EAD 330196). */
-export const GAMMA_M = 2.0;
+/** Odvozené odolnosti proti protažení Rpanel / Rjoint (kN) pro kotvu a izolant podle ČSN 73 2902. */
+export function odolnostProtazeni(
+  rodina: Pick<RodinaKotvy, 'prumerTalire'>,
+  v: Pick<Vstupy, 'izolant' | 'barvaEps' | 'montaz' | 'tlIzolace' | 'mwTyp'>,
+): { panel: number; joint: number; zdroj: string } {
+  if (v.izolant === 'eps') {
+    const eta = v.barvaEps === 'seda' ? ETA_EPS_G : 1;
+    return {
+      panel: SMERNE.eps.panel * eta,
+      joint: SMERNE.eps.joint * eta,
+      zdroj: v.barvaEps === 'seda' ? 'směrné hodnoty pro EPS × 0,9 (šedý EPS)' : 'směrné hodnoty pro EPS',
+    };
+  }
+  const typ = v.izolant === 'mw-deska' ? zkousenyIzolant(v.mwTyp) : undefined;
+  if (typ && rodina.prumerTalire === 60) {
+    if (v.montaz === 'povrchova') {
+      const psi = v.tlIzolace >= typ.tlZkousky ? 1 : psiTloustkaMw(v.tlIzolace);
+      return {
+        panel: typ.povrchova.panel * psi,
+        joint: typ.povrchova.joint * psi,
+        zdroj: `${typ.nazev}, ${typ.zdroj}${psi < 1 ? ', redukce na tloušťku × 0,9' : ''}`,
+      };
+    }
+    if (typ.zapustna && v.tlIzolace >= typ.tlZkousky) {
+      return { ...typ.zapustna, zdroj: `${typ.nazev}, ${typ.zdroj}` };
+    }
+  }
+  return { ...SMERNE.mw, zdroj: 'směrné hodnoty pro minerální vatu' };
+}
 
 type Katalog = {
   kotvy: RodinaKotvy[];
@@ -126,15 +155,27 @@ export function navrhni(v: Vstupy, katalog: Katalog): VysledekNavrhu {
       vyrad(rodina, duvod!);
       continue;
     }
-    const nrd = nrk / GAMMA_M;
-    const rd = Math.min(nrd, v.rdIzolace);
-    const pocet = (w: number) => sudyPocet(w / rd, v.nMin);
+    const gMc = gammaMc(v.materialId, rodina.sroubovaci);
+    const gMb = GAMMA_MB[v.izolant][v.montaz];
+    const prot = odolnostProtazeni(rodina, v);
+    const nrd = nrk / gMc;
+    /** Návrhové odolnosti na m² podle vztahů (2) a (3) při n kotvách na m². */
+    const rdIzolant = (n: number) => ((prot.panel * (n - veSparach(n)) + prot.joint * veSparach(n)) * KK) / gMb;
+    const rdKotva = (n: number) => n * nrd;
+    const nMin = sudyPocet(0, v.nMin);
+    const pocet = (w: number) => {
+      for (let n = nMin; n <= N_MAX; n += 2) if (rdIzolant(n) >= w - 1e-9 && rdKotva(n) >= w - 1e-9) return n;
+      return undefined;
+    };
     const nPlocha = pocet(vitr.wEdPlocha);
     const nOkraj = pocet(vitr.wEdOkraj);
-    if (nOkraj > N_MAX) {
-      vyrad(rodina, `potřebuje ${nOkraj} ks/m² v okraji, víc než ${N_MAX} ks/m²`);
+    if (nPlocha === undefined || nOkraj === undefined) {
+      vyrad(rodina, `potřebuje víc než ${N_MAX} ks/m² v okraji`);
       continue;
     }
+    const nKotva = sudyPocet(vitr.wEdOkraj / nrd, v.nMin);
+    let nIzol = nMin;
+    while (nIzol <= N_MAX && rdIzolant(nIzol) < vitr.wEdOkraj - 1e-9) nIzol += 2;
     const pol = katalog.polozka(varianta.cislo);
     const pris = prislusenstvi(rodina, v, katalog);
     const cenaKs =
@@ -153,8 +194,12 @@ export function navrhni(v: Vstupy, katalog: Katalog): VysledekNavrhu {
       nrk,
       nrkZdroj: zdroj,
       nrd,
-      rd,
-      rozhoduje: nrd <= v.rdIzolace ? 'kotva' : 'izolant',
+      gammaMc: gMc,
+      gammaMb: gMb,
+      rpanel: prot.panel,
+      rjoint: prot.joint,
+      zdrojProtazeni: prot.zdroj,
+      rozhoduje: nOkraj === nMin ? 'minimum' : nKotva >= nIzol ? 'kotva' : 'izolant',
       nPlocha,
       nOkraj,
       cenaM2Plocha: pol?.cenaBezDph != null ? cenaKs * nPlocha : undefined,

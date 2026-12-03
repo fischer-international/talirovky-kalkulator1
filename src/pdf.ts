@@ -155,9 +155,9 @@ export function vytvorPdf(p: Protokol, datum = new Date()): Blob {
 
     const zdroj = d.nrkZdroj === 'zkouska' ? 'výtažná zkouška' : d.nrkZdroj === 'rucne' ? 'zadáno ručně' : d.rodina.eta;
     odstavec(
-      `NRk ${num(d.nrk)} kN (${zdroj}) → NRd ${num(d.nrd)} kN; rozhoduje ${
-        d.rozhoduje === 'kotva' ? 'únosnost kotvy' : 'protlačení izolantu'
-      } (${num(d.rd)} kN/ks). Talíř Ø ${d.rodina.prumerTalire} mm, délka ${d.varianta.delka} mm.` +
+      `NRk ${num(d.nrk)} kN (${zdroj}), γMc ${num(d.gammaMc, 1)} → NRd ${num(d.nrd)} kN/ks. ` +
+        `Protažení Rpanel ${num(d.rpanel, 3)} / Rjoint ${num(d.rjoint, 3)} kN (${d.zdrojProtazeni}), kk 0,8, γMb ${num(d.gammaMb, 1)}. ` +
+        `Rozhoduje ${d.rozhoduje === 'kotva' ? 'únosnost kotvy' : d.rozhoduje === 'izolant' ? 'protažení izolantem' : 'minimální počet kotev'}. Talíř Ø ${d.rodina.prumerTalire} mm, délka ${d.varianta.delka} mm.` +
         (d.polozka?.cenaBezDph != null ? ` Cena ${kc(d.polozka.cenaBezDph)}/ks, balení ${d.polozka.baleni} ks.` : ''),
     );
     if (d.prislusenstvi.length > 0) {
