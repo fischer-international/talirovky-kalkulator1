@@ -9,6 +9,8 @@ export interface IzolantZkouseny {
   tlZkousky: number;
   povrchova?: { panel: number; joint: number };
   zapustna?: { panel: number; joint: number };
+  /** Hodnoty platí jen pro tyto kotvy (zkoušeno s talířem jiným než Ø 60 mm). Jinak pro talíř Ø 60 mm. */
+  jenKotvy?: string[];
 }
 
 export const MW_ZKOUSENE: IzolantZkouseny[] = [
@@ -48,6 +50,14 @@ export const MW_ZKOUSENE: IzolantZkouseny[] = [
     zdroj: 'protokol TZÚS 020-038780 (Termoz CS 8, zápustně)',
     tlZkousky: 100,
     zapustna: { panel: 0.485, joint: 0.395 },
+  },
+  {
+    id: 'frontrock-max-e',
+    nazev: 'Rockwool Frontrock MAX E',
+    zdroj: 'protokol TZÚS A020-032723 (Termoz CS 8/150 DT 110 V)',
+    tlZkousky: 100,
+    zapustna: { panel: 0.845, joint: 0.727 },
+    jenKotvy: ['termoz-cs-ii-dt110'],
   },
 ];
 

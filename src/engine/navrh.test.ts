@@ -101,6 +101,11 @@ describe('návrh', () => {
     expect(navrhni({ ...z, montaz: 'zapustna' }, katalog).doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!.rpanel).toBeCloseTo(0.682);
     expect(navrhni(z, katalog).doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!.rpanel).toBeCloseTo(0.22);
   });
+  it('Frontrock MAX E: zkoušené hodnoty jen pro DT 110 V', () => {
+    const r = navrhni({ ...zaklad, izolant: 'mw-deska', mwTyp: 'frontrock-max-e', montaz: 'zapustna' }, katalog);
+    expect(r.doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii-dt110')!.rpanel).toBeCloseTo(0.845);
+    expect(r.doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!.rpanel).toBeCloseTo(0.22);
+  });
   it('šedý EPS: směrné hodnoty × 0,9', () => {
     const cs = navrhni({ ...zaklad, barvaEps: 'seda' }, katalog).doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!;
     expect(cs.rpanel).toBeCloseTo(0.225);

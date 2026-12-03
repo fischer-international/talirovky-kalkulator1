@@ -23,7 +23,7 @@ export const sudyPocet = (n: number, nMin = N_MIN_NORMA) => {
 
 /** Odvozené odolnosti proti protažení Rpanel / Rjoint (kN) pro kotvu a izolant podle ČSN 73 2902. */
 export function odolnostProtazeni(
-  rodina: Pick<RodinaKotvy, 'prumerTalire'>,
+  rodina: Pick<RodinaKotvy, 'id' | 'prumerTalire'>,
   v: Pick<Vstupy, 'izolant' | 'barvaEps' | 'montaz' | 'tlIzolace' | 'mwTyp'>,
 ): { panel: number; joint: number; zdroj: string } {
   const eps = v.izolant === 'eps';
@@ -31,8 +31,9 @@ export function odolnostProtazeni(
   const sEta = eta < 1 ? ' × 0,9 (šedý EPS)' : '';
   const typ = eps ? { nazev: '', ...EPS_ZKOUSENY } : v.izolant === 'mw-deska' ? zkousenyIzolant(v.mwTyp) : undefined;
   const popis = (t: { nazev: string; zdroj: string }) => (t.nazev ? `${t.nazev}, ${t.zdroj}` : t.zdroj);
-  // Zkoušené hodnoty platí pro talíř Ø 60 mm (ČSN 73 2902, 5.4.2.4).
-  if (typ && rodina.prumerTalire === 60) {
+  // Zkoušené hodnoty platí pro talíř Ø 60 mm, s jiným talířem jen pro zkoušenou kotvu (ČSN 73 2902, 5.4.2.4).
+  const plati = typ && (typ.jenKotvy ? typ.jenKotvy.includes(rodina.id) : rodina.prumerTalire === 60);
+  if (typ && plati) {
     if (v.montaz === 'povrchova' && typ.povrchova) {
       const psi = eps || v.tlIzolace >= typ.tlZkousky ? 1 : psiTloustkaMw(v.tlIzolace);
       return {
