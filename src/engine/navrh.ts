@@ -9,7 +9,7 @@ import type {
 } from './typy';
 import { navrhoveSani } from './vitr';
 import { ETA_EPS_G, GAMMA_MB, KK, SMERNE, gammaMc, psiTloustkaMw, veSparach } from './norma';
-import { zkousenyIzolant } from '../data/izolanty';
+import { EPS_ZKOUSENY, zkousenyIzolant } from '../data/izolanty';
 
 /** Normové minimum a největší prakticky použitelný počet kotev (ks/m²). */
 export const N_MIN_NORMA = 6;
@@ -26,29 +26,31 @@ export function odolnostProtazeni(
   rodina: Pick<RodinaKotvy, 'prumerTalire'>,
   v: Pick<Vstupy, 'izolant' | 'barvaEps' | 'montaz' | 'tlIzolace' | 'mwTyp'>,
 ): { panel: number; joint: number; zdroj: string } {
-  if (v.izolant === 'eps') {
-    const eta = v.barvaEps === 'seda' ? ETA_EPS_G : 1;
-    return {
-      panel: SMERNE.eps.panel * eta,
-      joint: SMERNE.eps.joint * eta,
-      zdroj: v.barvaEps === 'seda' ? 'směrné hodnoty pro EPS × 0,9 (šedý EPS)' : 'směrné hodnoty pro EPS',
-    };
-  }
-  const typ = v.izolant === 'mw-deska' ? zkousenyIzolant(v.mwTyp) : undefined;
+  const eps = v.izolant === 'eps';
+  const eta = eps && v.barvaEps === 'seda' ? ETA_EPS_G : 1;
+  const sEta = eta < 1 ? ' × 0,9 (šedý EPS)' : '';
+  const typ = eps ? { nazev: '', ...EPS_ZKOUSENY } : v.izolant === 'mw-deska' ? zkousenyIzolant(v.mwTyp) : undefined;
+  const popis = (t: { nazev: string; zdroj: string }) => (t.nazev ? `${t.nazev}, ${t.zdroj}` : t.zdroj);
+  // Zkoušené hodnoty platí pro talíř Ø 60 mm (ČSN 73 2902, 5.4.2.4).
   if (typ && rodina.prumerTalire === 60) {
-    if (v.montaz === 'povrchova') {
-      const psi = v.tlIzolace >= typ.tlZkousky ? 1 : psiTloustkaMw(v.tlIzolace);
+    if (v.montaz === 'povrchova' && typ.povrchova) {
+      const psi = eps || v.tlIzolace >= typ.tlZkousky ? 1 : psiTloustkaMw(v.tlIzolace);
       return {
-        panel: typ.povrchova.panel * psi,
-        joint: typ.povrchova.joint * psi,
-        zdroj: `${typ.nazev}, ${typ.zdroj}${psi < 1 ? ', redukce na tloušťku × 0,9' : ''}`,
+        panel: typ.povrchova.panel * psi * eta,
+        joint: typ.povrchova.joint * psi * eta,
+        zdroj: popis(typ) + (psi < 1 ? ', redukce na tloušťku × 0,9' : '') + sEta,
       };
     }
-    if (typ.zapustna && v.tlIzolace >= typ.tlZkousky) {
-      return { ...typ.zapustna, zdroj: `${typ.nazev}, ${typ.zdroj}` };
+    if (v.montaz === 'zapustna' && typ.zapustna && v.tlIzolace >= typ.tlZkousky) {
+      return { panel: typ.zapustna.panel * eta, joint: typ.zapustna.joint * eta, zdroj: popis(typ) + sEta };
     }
   }
-  return { ...SMERNE.mw, zdroj: 'směrné hodnoty pro minerální vatu' };
+  const sm = eps ? SMERNE.eps : SMERNE.mw;
+  return {
+    panel: sm.panel * eta,
+    joint: sm.joint * eta,
+    zdroj: (eps ? 'směrné hodnoty pro EPS' : 'směrné hodnoty pro minerální vatu') + sEta,
+  };
 }
 
 type Katalog = {

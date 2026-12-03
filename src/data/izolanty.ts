@@ -7,7 +7,7 @@ export interface IzolantZkouseny {
   nazev: string;
   zdroj: string;
   tlZkousky: number;
-  povrchova: { panel: number; joint: number };
+  povrchova?: { panel: number; joint: number };
   zapustna?: { panel: number; joint: number };
 }
 
@@ -28,6 +28,34 @@ export const MW_ZKOUSENE: IzolantZkouseny[] = [
     povrchova: { panel: 0.441, joint: 0.368 },
     zapustna: { panel: 0.423, joint: 0.345 },
   },
+  {
+    id: 'knauf-fkd',
+    nazev: 'Knauf FKD (TR15)',
+    zdroj: 'protokol TZÚS 020-038780 (Termoz CS 8, zápustně)',
+    tlZkousky: 100,
+    zapustna: { panel: 0.682, joint: 0.603 },
+  },
+  {
+    id: 'knauf-fkd-s',
+    nazev: 'Knauf FKD S (TR10)',
+    zdroj: 'protokol TZÚS 020-038780 (Termoz CS 8, zápustně)',
+    tlZkousky: 100,
+    zapustna: { panel: 0.459, joint: 0.338 },
+  },
+  {
+    id: 'isover-tf-profi',
+    nazev: 'Isover TF Profi (TR10)',
+    zdroj: 'protokol TZÚS 020-038780 (Termoz CS 8, zápustně)',
+    tlZkousky: 100,
+    zapustna: { panel: 0.485, joint: 0.395 },
+  },
 ];
+
+/** EPS 70F (TR100), platí i pro EPS 100F; pro šedý EPS se násobí 0,9 (ČSN 73 2902, příloha G). */
+export const EPS_ZKOUSENY: Omit<IzolantZkouseny, 'id' | 'nazev'> = {
+  zdroj: 'EPS 70F, protokol TZÚS 020-038780 (Termoz CS 8, zápustně)',
+  tlZkousky: 100,
+  zapustna: { panel: 0.804, joint: 0.697 },
+};
 
 export const zkousenyIzolant = (id?: string) => MW_ZKOUSENE.find((x) => x.id === id);

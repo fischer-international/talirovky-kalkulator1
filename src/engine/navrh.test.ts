@@ -87,6 +87,20 @@ describe('návrh', () => {
     expect(r2.doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii-dt110')!.rpanel).toBeCloseTo(0.22);
     expect(r2.doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!.rpanel).toBeCloseTo(0.423);
   });
+  it('EPS zápustně od 100 mm: zkoušené hodnoty EPS 70F, šedý × 0,9', () => {
+    const z = { ...zaklad, montaz: 'zapustna' as const };
+    const cs = navrhni(z, katalog).doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!;
+    expect([cs.rpanel, cs.rjoint]).toEqual([0.804, 0.697]);
+    const sedy = navrhni({ ...z, barvaEps: 'seda' }, katalog).doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!;
+    expect(sedy.rpanel).toBeCloseTo(0.7236);
+    const sv = navrhni(z, katalog).doporuceni.find((d) => d.rodina.id === 'termoz-sv-ii');
+    if (sv) expect(sv.rpanel).toBeCloseTo(0.25); // talíř 66 mm → směrné
+  });
+  it('Knauf FKD jen zápustně, povrchově směrné hodnoty', () => {
+    const z = { ...zaklad, izolant: 'mw-deska' as const, mwTyp: 'knauf-fkd' };
+    expect(navrhni({ ...z, montaz: 'zapustna' }, katalog).doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!.rpanel).toBeCloseTo(0.682);
+    expect(navrhni(z, katalog).doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!.rpanel).toBeCloseTo(0.22);
+  });
   it('šedý EPS: směrné hodnoty × 0,9', () => {
     const cs = navrhni({ ...zaklad, barvaEps: 'seda' }, katalog).doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!;
     expect(cs.rpanel).toBeCloseTo(0.225);
