@@ -5,7 +5,7 @@ import { klicNrk, navrhni } from './engine/navrh';
 import { VyberObce } from './VyberObce';
 import { KartaOblasti } from './KartaOblasti';
 import logo from './assets/logo-fischer.png';
-import type { Doporuceni, Izolant, Teren, Vstupy } from './engine/typy';
+import type { BarvaEps, Doporuceni, Izolant, Teren, Vstupy } from './engine/typy';
 import type { Protokol } from './pdf';
 import { obrazekKotvy } from './data/obrazky';
 
@@ -260,25 +260,17 @@ export default function App() {
             <div className="podokno">
               {v.izolant === 'eps' ? (
                 <Pole label="Druh EPS">
-                  <div className="prepinac">
-                    <button className={v.barvaEps === 'bila' ? 'on' : ''} onClick={() => set('barvaEps', 'bila')}>
-                      EPS 70F/100F bílý
-                    </button>
-                    <button className={v.barvaEps === 'seda' ? 'on' : ''} onClick={() => set('barvaEps', 'seda')}>
-                      EPS 70F/100F šedý
-                    </button>
-                  </div>
+                  <select value={v.barvaEps} onChange={(e) => set('barvaEps', e.target.value as BarvaEps)}>
+                    <option value="bila">EPS 70F/100F bílý</option>
+                    <option value="seda">EPS 70F/100F šedý</option>
+                  </select>
                 </Pole>
               ) : (
                 <Pole label="Druh minerální vaty">
-                  <div className="prepinac">
-                    <button className={v.izolant === 'mw-deska' ? 'on' : ''} onClick={() => set('izolant', 'mw-deska')}>
-                      Desky
-                    </button>
-                    <button className={v.izolant === 'mw-lamela' ? 'on' : ''} onClick={() => set('izolant', 'mw-lamela')}>
-                      Lamely
-                    </button>
-                  </div>
+                  <select value={v.izolant} onChange={(e) => set('izolant', e.target.value as Izolant)}>
+                    <option value="mw-deska">Minerální vata – desky</option>
+                    <option value="mw-lamela">Minerální vata – lamely</option>
+                  </select>
                 </Pole>
               )}
             </div>
