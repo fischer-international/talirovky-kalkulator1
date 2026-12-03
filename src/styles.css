@@ -42,6 +42,8 @@ select, input[type=number] { font: inherit; font-size: 1rem; padding: 11px 12px;
 .prepinac { display: flex; border: 1px solid var(--okraj); border-radius: 10px; overflow: hidden; }
 .prepinac button { flex: 1; padding: 11px; border: 0; background: #fff; font: inherit; cursor: pointer; }
 .prepinac button.on { background: var(--zluta); color: #fff; }
+.podokno { margin: -6px 0 16px; padding: 12px 14px 2px; background: #fafafa; border: 1px solid var(--okraj); border-left: 3px solid var(--zluta); border-radius: 10px; }
+.podokno .pole { margin-bottom: 10px; }
 .ovladani { position: sticky; bottom: 0; display: flex; gap: 12px; padding: 12px 16px; padding-bottom: max(12px, env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--okraj); }
 .ovladani button { flex: 1; padding: 13px; font: inherit; font-weight: 600; border-radius: 10px; border: 1px solid var(--okraj); background: #fff; cursor: pointer; }
 .ovladani button.hlavni { background: var(--zluta); border-color: var(--zluta); color: #fff; }

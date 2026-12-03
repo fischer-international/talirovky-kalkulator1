@@ -5,7 +5,7 @@ import { klicNrk, navrhni } from './engine/navrh';
 import { VyberObce } from './VyberObce';
 import { KartaOblasti } from './KartaOblasti';
 import logo from './assets/logo-fischer.png';
-import type { BarvaEps, Doporuceni, Izolant, Teren, Vstupy } from './engine/typy';
+import type { Doporuceni, Izolant, Teren, Vstupy } from './engine/typy';
 import type { Protokol } from './pdf';
 import { obrazekKotvy } from './data/obrazky';
 
@@ -247,20 +247,41 @@ export default function App() {
         {krok === 1 && (
           <section>
             <Pole label="Typ izolantu">
-              <select
-                value={v.izolant === 'eps' ? `eps-${v.barvaEps}` : v.izolant}
-                onChange={(e) => {
-                  const x = e.target.value;
-                  if (x.startsWith('eps-')) setV((p) => ({ ...p, izolant: 'eps', barvaEps: x.slice(4) as BarvaEps }));
-                  else set('izolant', x as Izolant);
-                }}
-              >
-                <option value="eps-bila">EPS 70F/100F bílý</option>
-                <option value="eps-seda">EPS 70F/100F šedý</option>
-                <option value="mw-deska">{IZOLANTY['mw-deska']}</option>
-                <option value="mw-lamela">{IZOLANTY['mw-lamela']}</option>
-              </select>
+              <div className="prepinac">
+                <button className={v.izolant === 'eps' ? 'on' : ''} onClick={() => set('izolant', 'eps')}>EPS</button>
+                <button
+                  className={v.izolant !== 'eps' ? 'on' : ''}
+                  onClick={() => v.izolant === 'eps' && set('izolant', 'mw-deska')}
+                >
+                  MW minerální vata
+                </button>
+              </div>
             </Pole>
+            <div className="podokno">
+              {v.izolant === 'eps' ? (
+                <Pole label="Druh EPS">
+                  <div className="prepinac">
+                    <button className={v.barvaEps === 'bila' ? 'on' : ''} onClick={() => set('barvaEps', 'bila')}>
+                      EPS 70F/100F bílý
+                    </button>
+                    <button className={v.barvaEps === 'seda' ? 'on' : ''} onClick={() => set('barvaEps', 'seda')}>
+                      EPS 70F/100F šedý
+                    </button>
+                  </div>
+                </Pole>
+              ) : (
+                <Pole label="Druh minerální vaty">
+                  <div className="prepinac">
+                    <button className={v.izolant === 'mw-deska' ? 'on' : ''} onClick={() => set('izolant', 'mw-deska')}>
+                      Desky
+                    </button>
+                    <button className={v.izolant === 'mw-lamela' ? 'on' : ''} onClick={() => set('izolant', 'mw-lamela')}>
+                      Lamely
+                    </button>
+                  </div>
+                </Pole>
+              )}
+            </div>
             <Cislo label="Tloušťka izolantu" jednotka="mm" value={v.tlIzolace} onChange={(x) => set('tlIzolace', x)} />
             <Cislo label="Tloušťka lepicí hmoty" jednotka="mm" value={v.tlLepidla} onChange={(x) => set('tlLepidla', x)} />
             <Pole label="Způsob montáže">
