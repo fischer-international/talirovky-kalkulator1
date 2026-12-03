@@ -7,11 +7,13 @@ export interface IzolantZkouseny {
   nazev: string;
   zdroj: string;
   tlZkousky: number;
-  povrchova?: { panel: number; joint: number };
-  zapustna?: { panel: number; joint: number };
-  /** Hodnoty platí jen pro tyto kotvy (zkoušeno s talířem jiným než Ø 60 mm). Jinak pro talíř Ø 60 mm. */
-  jenKotvy?: string[];
+  povrchova?: Hodnoty;
+  zapustna?: Hodnoty;
+  /** Hodnoty pro konkrétní kotvu s talířem jiným než Ø 60 mm (platí jen pro ni). */
+  kotvy?: Record<string, { zdroj: string; povrchova?: Hodnoty; zapustna?: Hodnoty }>;
 }
+
+type Hodnoty = { panel: number; joint: number };
 
 export const MW_ZKOUSENE: IzolantZkouseny[] = [
   {
@@ -21,6 +23,12 @@ export const MW_ZKOUSENE: IzolantZkouseny[] = [
     tlZkousky: 100,
     povrchova: { panel: 0.743, joint: 0.588 },
     zapustna: { panel: 0.561, joint: 0.494 },
+    kotvy: {
+      'termoz-cs-ii-dt110': {
+        zdroj: 'protokol TZÚS 020-037338 (Termoz CS 8/150 + DT 110 V, zápustně)',
+        zapustna: { panel: 1.147, joint: 0.901 },
+      },
+    },
   },
   {
     id: 'frontrock-35',
@@ -29,6 +37,12 @@ export const MW_ZKOUSENE: IzolantZkouseny[] = [
     tlZkousky: 100,
     povrchova: { panel: 0.441, joint: 0.368 },
     zapustna: { panel: 0.423, joint: 0.345 },
+    kotvy: {
+      'termoz-cs-ii-dt110': {
+        zdroj: 'protokol TZÚS 020-037338 (Termoz CS 8/150 + DT 110 V, zápustně)',
+        zapustna: { panel: 0.750, joint: 0.678 },
+      },
+    },
   },
   {
     id: 'knauf-fkd',
@@ -54,10 +68,14 @@ export const MW_ZKOUSENE: IzolantZkouseny[] = [
   {
     id: 'frontrock-max-e',
     nazev: 'Rockwool Frontrock MAX E',
-    zdroj: 'protokol TZÚS A020-032723 (Termoz CS 8/150 DT 110 V)',
+    zdroj: 'bez zkoušky pro talíř Ø 60 mm',
     tlZkousky: 100,
-    zapustna: { panel: 0.845, joint: 0.727 },
-    jenKotvy: ['termoz-cs-ii-dt110'],
+    kotvy: {
+      'termoz-cs-ii-dt110': {
+        zdroj: 'protokol TZÚS A020-032723 (Termoz CS 8/150 DT 110 V)',
+        zapustna: { panel: 0.845, joint: 0.727 },
+      },
+    },
   },
 ];
 

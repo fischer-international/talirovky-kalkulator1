@@ -78,13 +78,13 @@ describe('návrh', () => {
     expect(cs.rjoint).toBeCloseTo(0.588);
     expect([cs.nPlocha, cs.nOkraj, cs.rozhoduje]).toEqual([6, 6, 'minimum']);
   });
-  it('Frontrock zápustně pod 100 mm a talíř 110 mm berou směrné hodnoty', () => {
+  it('Frontrock zápustně: pod 100 mm směrné, DT 110 V vlastní hodnoty ze zkoušky', () => {
     const r = navrhni({ ...zaklad, izolant: 'mw-deska', mwTyp: 'frontrock-35', montaz: 'zapustna', tlIzolace: 80 }, katalog);
     const cs = r.doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!;
     expect(cs.rpanel).toBeCloseTo(0.22);
     expect(cs.gammaMb).toBe(1.5);
     const r2 = navrhni({ ...zaklad, izolant: 'mw-deska', mwTyp: 'frontrock-35', montaz: 'zapustna' }, katalog);
-    expect(r2.doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii-dt110')!.rpanel).toBeCloseTo(0.22);
+    expect(r2.doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii-dt110')!.rpanel).toBeCloseTo(0.75);
     expect(r2.doporuceni.find((d) => d.rodina.id === 'termoz-cs-ii')!.rpanel).toBeCloseTo(0.423);
   });
   it('EPS zápustně od 100 mm: zkoušené hodnoty EPS 70F, šedý × 0,9', () => {

@@ -32,18 +32,22 @@ export function odolnostProtazeni(
   const typ = eps ? { nazev: '', ...EPS_ZKOUSENY } : v.izolant === 'mw-deska' ? zkousenyIzolant(v.mwTyp) : undefined;
   const popis = (t: { nazev: string; zdroj: string }) => (t.nazev ? `${t.nazev}, ${t.zdroj}` : t.zdroj);
   // Zkoušené hodnoty platí pro talíř Ø 60 mm, s jiným talířem jen pro zkoušenou kotvu (ČSN 73 2902, 5.4.2.4).
-  const plati = typ && (typ.jenKotvy ? typ.jenKotvy.includes(rodina.id) : rodina.prumerTalire === 60);
-  if (typ && plati) {
-    if (v.montaz === 'povrchova' && typ.povrchova) {
+  const zdrojTyp = typ?.kotvy?.[rodina.id]
+    ? { nazev: typ.nazev, ...typ.kotvy[rodina.id] }
+    : typ && rodina.prumerTalire === 60
+      ? typ
+      : undefined;
+  if (typ && zdrojTyp) {
+    if (v.montaz === 'povrchova' && zdrojTyp.povrchova) {
       const psi = eps || v.tlIzolace >= typ.tlZkousky ? 1 : psiTloustkaMw(v.tlIzolace);
       return {
-        panel: typ.povrchova.panel * psi * eta,
-        joint: typ.povrchova.joint * psi * eta,
-        zdroj: popis(typ) + (psi < 1 ? ', redukce na tloušťku × 0,9' : '') + sEta,
+        panel: zdrojTyp.povrchova.panel * psi * eta,
+        joint: zdrojTyp.povrchova.joint * psi * eta,
+        zdroj: popis(zdrojTyp) + (psi < 1 ? ', redukce na tloušťku × 0,9' : '') + sEta,
       };
     }
-    if (v.montaz === 'zapustna' && typ.zapustna && v.tlIzolace >= typ.tlZkousky) {
-      return { panel: typ.zapustna.panel * eta, joint: typ.zapustna.joint * eta, zdroj: popis(typ) + sEta };
+    if (v.montaz === 'zapustna' && zdrojTyp.zapustna && v.tlIzolace >= typ.tlZkousky) {
+      return { panel: zdrojTyp.zapustna.panel * eta, joint: zdrojTyp.zapustna.joint * eta, zdroj: popis(zdrojTyp) + sEta };
     }
   }
   const sm = eps ? SMERNE.eps : SMERNE.mw;
