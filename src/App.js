@@ -180,7 +180,7 @@ export default function App() {
                             else
                                 delete nrkRucne[k];
                             return { ...p, nrkRucne };
-                        }) }))] }), _jsxs("footer", { className: "ovladani", children: [_jsx("button", { disabled: krok === 0, onClick: () => setKrok(krok - 1), children: "Zp\u011Bt" }), krok < 3 ? (_jsx("button", { className: "hlavni", onClick: () => setKrok(krok + 1), children: "D\u00E1l" })) : (_jsxs(_Fragment, { children: [!VLOZENO && _jsx("button", { onClick: () => window.print(), children: "Tisk" }), pdf.moznost && (_jsx("button", { className: "hlavni", disabled: pdf.pracuje, onClick: ulozPdf, children: pdf.pracuje ? 'Připravuji PDF…' : 'Stáhnout PDF' }))] }))] }), pdf.zprava && _jsx("p", { className: "zprava-pdf", children: pdf.zprava })] }));
+                        }) }))] }), _jsxs("footer", { className: "ovladani", children: [_jsx("button", { disabled: krok === 0, onClick: () => setKrok(krok - 1), children: "Zp\u011Bt" }), krok < 3 ? (_jsx("button", { className: "hlavni", onClick: () => setKrok(krok + 1), children: "Dal\u0161\u00ED" })) : (_jsxs(_Fragment, { children: [!VLOZENO && _jsx("button", { onClick: () => window.print(), children: "Tisk" }), pdf.moznost && (_jsx("button", { className: "hlavni", disabled: pdf.pracuje, onClick: ulozPdf, children: pdf.pracuje ? 'Připravuji PDF…' : 'Stáhnout PDF' }))] }))] }), pdf.zprava && _jsx("p", { className: "zprava-pdf", children: pdf.zprava })] }));
 }
 function Vysledek({ v, r, setNrk }) {
     const [hlavni, ...alternativy] = r.doporuceni;

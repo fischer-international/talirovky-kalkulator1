@@ -350,7 +350,7 @@ export default function App() {
       <footer className="ovladani">
         <button disabled={krok === 0} onClick={() => setKrok(krok - 1)}>Zpět</button>
         {krok < 3 ? (
-          <button className="hlavni" onClick={() => setKrok(krok + 1)}>Dál</button>
+          <button className="hlavni" onClick={() => setKrok(krok + 1)}>Další</button>
         ) : (
           <>
             {!VLOZENO && <button onClick={() => window.print()}>Tisk</button>}
