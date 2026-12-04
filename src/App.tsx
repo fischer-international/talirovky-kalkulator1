@@ -59,6 +59,16 @@ const stahovani: Promise<Stahovani | null> = (() => {
   return c.use('downloads').then((d) => (d as Stahovani | null) ?? null, () => null);
 })();
 
+/** Umí prohlížeč sdílet soubor PDF (Android, iOS, část desktopů)? */
+function muzeSdilet(): boolean {
+  try {
+    return !!navigator.canShare?.({ files: [new File(['%PDF'], 'a.pdf', { type: 'application/pdf' })] });
+  } catch {
+    return false;
+  }
+}
+const SDILENI = muzeSdilet() && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+
 function protokol(v: Vstupy, r: ReturnType<typeof navrhni>): Protokol {
   const teren = TERENY.find((t) => t.id === v.teren);
   const zadani: [string, string][] = [];
@@ -135,11 +145,8 @@ export default function App() {
   const [v, setV] = useState<Vstupy>(nacti);
   const [krok, setKrok] = useState(() => Math.min(3, Number(new URLSearchParams(location.hash.slice(1)).get('krok')) || 0));
   const [zkouska, setZkouska] = useState(v.nrkZkouska !== undefined);
-  const [pdf, setPdf] = useState<{ moznost: boolean; zprava?: string; pracuje?: boolean }>({ moznost: !VLOZENO });
-  useEffect(() => {
-    stahovani.then((d) => d && setPdf((p) => ({ ...p, moznost: true })));
-  }, []);
-  const ulozPdf = async () => {
+  const [pdf, setPdf] = useState<{ zprava?: string; pracuje?: boolean }>({});
+  const ulozPdf = async (zpusob: 'stahnout' | 'sdilet') => {
     setPdf((p) => ({ ...p, pracuje: true, zprava: undefined }));
     try {
       const { vytvorPdf } = await import('./pdf');
@@ -154,9 +161,15 @@ export default function App() {
       const dnes = new Date().toISOString().slice(0, 10);
       const misto = v.obec ? '-' + normalizujNazev(v.obec.nazev) : '';
       const filename = `navrh-kotveni${misto}-${dnes}.pdf`;
-      const d = await stahovani;
+      const soubor = new File([data], filename, { type: 'application/pdf' });
+      const d = zpusob === 'stahnout' ? await stahovani : null;
       if (d) {
         await d.save({ filename, data });
+      } else if (zpusob === 'sdilet' || (VLOZENO && muzeSdilet())) {
+        // Systémová nabídka sdílení: v telefonu umí PDF uložit, poslat i vytisknout.
+        await navigator.share({ files: [soubor], title: 'Návrh kotvení ETICS' });
+      } else if (VLOZENO) {
+        throw { code: 'host_unavailable' };
       } else {
         const url = URL.createObjectURL(data);
         const a = document.createElement('a');
@@ -165,15 +178,15 @@ export default function App() {
         document.body.appendChild(a);
         a.click();
         a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
       }
       setPdf((p) => ({ ...p, pracuje: false }));
     } catch (e) {
-      const kod = (e as { code?: string })?.code;
+      const kod = (e as { code?: string; name?: string })?.code ?? (e as { name?: string })?.name;
       setPdf((p) => ({
         ...p,
         pracuje: false,
-        zprava: kod === 'declined' ? undefined : kod === 'host_unavailable' ? 'V této aplikaci nelze soubor uložit, otevřete stránku v prohlížeči.' : 'PDF se nepodařilo uložit.',
+        zprava: kod === 'declined' || kod === 'AbortError' ? undefined : kod === 'host_unavailable' || kod === 'NotAllowedError' ? 'Tady se soubor uložit nedá. Otevřete stránku v Chrome nebo Safari a zkuste to znovu.' : 'PDF se nepodařilo uložit.',
       }));
     }
   };
@@ -354,11 +367,12 @@ export default function App() {
         ) : (
           <>
             {!VLOZENO && <button onClick={() => window.print()}>Tisk</button>}
-            {pdf.moznost && (
-              <button className="hlavni" disabled={pdf.pracuje} onClick={ulozPdf}>
-                {pdf.pracuje ? 'Připravuji PDF…' : 'Stáhnout PDF'}
-              </button>
+            {SDILENI && (
+              <button disabled={pdf.pracuje} onClick={() => ulozPdf('sdilet')}>Sdílet / tisk</button>
             )}
+            <button className="hlavni" disabled={pdf.pracuje} onClick={() => ulozPdf('stahnout')}>
+              {pdf.pracuje ? 'Připravuji PDF…' : 'Stáhnout PDF'}
+            </button>
           </>
         )}
       </footer>

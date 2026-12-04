@@ -51,6 +51,16 @@ const stahovani = (() => {
         return Promise.resolve(null);
     return c.use('downloads').then((d) => d ?? null, () => null);
 })();
+/** Umí prohlížeč sdílet soubor PDF (Android, iOS, část desktopů)? */
+function muzeSdilet() {
+    try {
+        return !!navigator.canShare?.({ files: [new File(['%PDF'], 'a.pdf', { type: 'application/pdf' })] });
+    }
+    catch {
+        return false;
+    }
+}
+const SDILENI = muzeSdilet() && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
 function protokol(v, r) {
     const teren = TERENY.find((t) => t.id === v.teren);
     const zadani = [];
@@ -114,11 +124,8 @@ export default function App() {
     const [v, setV] = useState(nacti);
     const [krok, setKrok] = useState(() => Math.min(3, Number(new URLSearchParams(location.hash.slice(1)).get('krok')) || 0));
     const [zkouska, setZkouska] = useState(v.nrkZkouska !== undefined);
-    const [pdf, setPdf] = useState({ moznost: !VLOZENO });
-    useEffect(() => {
-        stahovani.then((d) => d && setPdf((p) => ({ ...p, moznost: true })));
-    }, []);
-    const ulozPdf = async () => {
+    const [pdf, setPdf] = useState({});
+    const ulozPdf = async (zpusob) => {
         setPdf((p) => ({ ...p, pracuje: true, zprava: undefined }));
         try {
             const { vytvorPdf } = await import('./pdf');
@@ -131,9 +138,17 @@ export default function App() {
             const dnes = new Date().toISOString().slice(0, 10);
             const misto = v.obec ? '-' + normalizujNazev(v.obec.nazev) : '';
             const filename = `navrh-kotveni${misto}-${dnes}.pdf`;
-            const d = await stahovani;
+            const soubor = new File([data], filename, { type: 'application/pdf' });
+            const d = zpusob === 'stahnout' ? await stahovani : null;
             if (d) {
                 await d.save({ filename, data });
+            }
+            else if (zpusob === 'sdilet' || (VLOZENO && muzeSdilet())) {
+                // Systémová nabídka sdílení: v telefonu umí PDF uložit, poslat i vytisknout.
+                await navigator.share({ files: [soubor], title: 'Návrh kotvení ETICS' });
+            }
+            else if (VLOZENO) {
+                throw { code: 'host_unavailable' };
             }
             else {
                 const url = URL.createObjectURL(data);
@@ -143,16 +158,16 @@ export default function App() {
                 document.body.appendChild(a);
                 a.click();
                 a.remove();
-                setTimeout(() => URL.revokeObjectURL(url), 10000);
+                setTimeout(() => URL.revokeObjectURL(url), 60000);
             }
             setPdf((p) => ({ ...p, pracuje: false }));
         }
         catch (e) {
-            const kod = e?.code;
+            const kod = e?.code ?? e?.name;
             setPdf((p) => ({
                 ...p,
                 pracuje: false,
-                zprava: kod === 'declined' ? undefined : kod === 'host_unavailable' ? 'V této aplikaci nelze soubor uložit, otevřete stránku v prohlížeči.' : 'PDF se nepodařilo uložit.',
+                zprava: kod === 'declined' || kod === 'AbortError' ? undefined : kod === 'host_unavailable' ? 'Tady se soubor uložit nedá. Otevřete stránku v Chrome nebo Safari a zkuste to znovu.' : 'PDF se nepodařilo uložit.',
             }));
         }
     };
@@ -180,7 +195,7 @@ export default function App() {
                             else
                                 delete nrkRucne[k];
                             return { ...p, nrkRucne };
-                        }) }))] }), _jsxs("footer", { className: "ovladani", children: [_jsx("button", { disabled: krok === 0, onClick: () => setKrok(krok - 1), children: "Zp\u011Bt" }), krok < 3 ? (_jsx("button", { className: "hlavni", onClick: () => setKrok(krok + 1), children: "Dal\u0161\u00ED" })) : (_jsxs(_Fragment, { children: [!VLOZENO && _jsx("button", { onClick: () => window.print(), children: "Tisk" }), pdf.moznost && (_jsx("button", { className: "hlavni", disabled: pdf.pracuje, onClick: ulozPdf, children: pdf.pracuje ? 'Připravuji PDF…' : 'Stáhnout PDF' }))] }))] }), pdf.zprava && _jsx("p", { className: "zprava-pdf", children: pdf.zprava })] }));
+                        }) }))] }), _jsxs("footer", { className: "ovladani", children: [_jsx("button", { disabled: krok === 0, onClick: () => setKrok(krok - 1), children: "Zp\u011Bt" }), krok < 3 ? (_jsx("button", { className: "hlavni", onClick: () => setKrok(krok + 1), children: "Dal\u0161\u00ED" })) : (_jsxs(_Fragment, { children: [!VLOZENO && _jsx("button", { onClick: () => window.print(), children: "Tisk" }), SDILENI && (_jsx("button", { disabled: pdf.pracuje, onClick: () => ulozPdf('sdilet'), children: "Sd\u00EDlet / tisk" })), _jsx("button", { className: "hlavni", disabled: pdf.pracuje, onClick: () => ulozPdf('stahnout'), children: pdf.pracuje ? 'Připravuji PDF…' : 'Stáhnout PDF' })] }))] }), pdf.zprava && _jsx("p", { className: "zprava-pdf", children: pdf.zprava })] }));
 }
 function Vysledek({ v, r, setNrk }) {
     const [hlavni, ...alternativy] = r.doporuceni;
