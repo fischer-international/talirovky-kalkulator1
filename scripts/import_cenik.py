@@ -23,8 +23,6 @@ def main(src: str, dst: str) -> None:
                 "cislo": int(a),
                 "nazev": " ".join(str(b).split()),
                 "baleni": int(pack) if pack else None,
-                "cenaBezDph": round(float(price), 2) if price is not None else None,
-                "cenaSDph": round(float(price_vat), 2) if price_vat is not None else None,
                 "ean": str(ean) if ean else None,
                 "skupina": group,
                 "popis": subgroup,

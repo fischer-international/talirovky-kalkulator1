@@ -9,7 +9,6 @@ import logo from './assets/logo-fischer.png?inline';
 const CERVENA = [228, 6, 21];
 const SEDA = [110, 110, 110];
 const TMAVA = [43, 43, 43];
-const kc = (x) => x === undefined ? '–' : x.toLocaleString('cs-CZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Kč';
 const num = (x, d = 2) => x.toLocaleString('cs-CZ', { maximumFractionDigits: d });
 const base64 = (dataUrl) => dataUrl.slice(dataUrl.indexOf(',') + 1);
 export function vytvorPdf(p, datum = new Date()) {
@@ -100,15 +99,13 @@ export function vytvorPdf(p, datum = new Date()) {
             doc.addImage(obr.data, 'JPEG', L + (SIRKA - w2) / 2, y, w2, vyska);
             y += vyska + 3;
         }
-        // Rámeček s počty a cenami
+        // Rámeček s počty kotev
         const boxy = [
             ['Plocha', `${d.nPlocha} ks/m²`],
             ['Okraj', `${d.nOkraj} ks/m²`],
-            ['Cena plocha', `${kc(d.cenaM2Plocha)}/m²`],
-            ['Cena okraj', `${kc(d.cenaM2Okraj)}/m²`],
         ];
         misto(16);
-        const w = SIRKA / 4;
+        const w = SIRKA / 2;
         boxy.forEach(([n, h], i) => {
             const x = L + i * w;
             doc.setFillColor(i < 2 ? 253 : 245, i < 2 ? 236 : 245, i < 2 ? 237 : 245);
@@ -123,7 +120,7 @@ export function vytvorPdf(p, datum = new Date()) {
         odstavec(`NRk ${num(d.nrk)} kN (${zdroj}), γMc ${num(d.gammaMc, 1)} → NRd ${num(d.nrd)} kN/ks. ` +
             `Protažení Rpanel ${num(d.rpanel, 3)} / Rjoint ${num(d.rjoint, 3)} kN (${d.zdrojProtazeni}), kk 0,8, γMb ${num(d.gammaMb, 1)}. ` +
             `Rozhoduje ${d.rozhoduje === 'kotva' ? 'únosnost kotvy' : d.rozhoduje === 'izolant' ? 'protažení izolantem' : 'minimální počet kotev'}. Talíř Ø ${d.rodina.prumerTalire} mm, délka ${d.varianta.delka} mm.` +
-            (d.polozka?.cenaBezDph != null ? ` Cena ${kc(d.polozka.cenaBezDph)}/ks, balení ${d.polozka.baleni} ks.` : ''));
+            (d.polozka ? ` Balení ${d.polozka.baleni} ks.` : ''));
         if (d.prislusenstvi.length > 0) {
             y += 2;
             odstavec('Příslušenství', 9.5, 'bold');

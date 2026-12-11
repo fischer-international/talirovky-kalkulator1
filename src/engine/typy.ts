@@ -60,8 +60,6 @@ export interface Polozka {
   cislo: number;
   nazev: string;
   baleni: number | null;
-  cenaBezDph: number | null;
-  cenaSDph: number | null;
   ean: string | null;
 }
 
@@ -129,8 +127,6 @@ export interface Doporuceni {
   rozhoduje: 'kotva' | 'izolant' | 'minimum';
   nPlocha: number;
   nOkraj: number;
-  cenaM2Plocha?: number;
-  cenaM2Okraj?: number;
   prislusenstvi: Prislusenstvi[];
   upozorneni: string[];
 }

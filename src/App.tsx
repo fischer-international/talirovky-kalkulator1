@@ -122,12 +122,10 @@ function nactiObrazek(url: string): Promise<{ data: string; w: number; h: number
 
 const PRAVNI =
   'Orientační návrh podle ČSN 73 2902, ČSN EN 1991-1-4 a údajů výrobce. Nenahrazuje projekt kotvení ani výtažné ' +
-  'zkoušky. Ceny jsou doporučené ceny bez DPH z ceníku 11/2026.';
+  'zkoušky.';
 
 const KROKY = ['Podklad', 'Izolace', 'Budova', 'Výsledek'];
 const KLIC = 'talirovky-vstupy-v1';
-const kc = (x?: number) =>
-  x === undefined ? '–' : x.toLocaleString('cs-CZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Kč';
 const normalizujNazev = (t: string) =>
   t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const num = (x: number, d = 2) => x.toLocaleString('cs-CZ', { maximumFractionDigits: d });
@@ -450,14 +448,12 @@ function Karta({ d, hlavni, setNrk }: { d: Doporuceni; hlavni?: boolean; setNrk:
       <div className="mrizka">
         <Udaj n="Plocha" h={`${d.nPlocha} ks/m²`} />
         <Udaj n="Okraj" h={`${d.nOkraj} ks/m²`} />
-        <Udaj n="Cena plocha" h={kc(d.cenaM2Plocha) + '/m²'} />
-        <Udaj n="Cena okraj" h={kc(d.cenaM2Okraj) + '/m²'} />
       </div>
       <p className="detail">
         NRk {num(d.nrk)} kN ({d.nrkZdroj === 'zkouska' ? 'zkouška' : d.nrkZdroj === 'rucne' ? 'zadáno ručně' : d.rodina.eta}), γMc {num(d.gammaMc, 1)} → NRd {num(d.nrd)} kN/ks.
         Protažení Rpanel {num(d.rpanel, 3)} / Rjoint {num(d.rjoint, 3)} kN ({d.zdrojProtazeni}), kk 0,8, γMb {num(d.gammaMb, 1)}.
         Rozhoduje {d.rozhoduje === 'kotva' ? 'únosnost kotvy' : d.rozhoduje === 'izolant' ? 'protažení izolantem' : 'minimální počet kotev'}. Talíř Ø {d.rodina.prumerTalire} mm.
-        {d.polozka?.cenaBezDph != null && ` Cena ${kc(d.polozka.cenaBezDph)}/ks, balení ${d.polozka.baleni} ks.`}
+        {d.polozka && ` Balení ${d.polozka.baleni} ks.`}
       </p>
       {d.prislusenstvi.length > 0 && (
         <ul className="pris">

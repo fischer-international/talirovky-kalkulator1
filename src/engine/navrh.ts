@@ -191,11 +191,6 @@ export function navrhni(v: Vstupy, katalog: Katalog): VysledekNavrhu {
     while (nIzol <= N_MAX && rdIzolant(nIzol) < vitr.wEdOkraj - 1e-9) nIzol += 2;
     const pol = katalog.polozka(varianta.cislo);
     const pris = prislusenstvi(rodina, v, katalog);
-    const cenaKs =
-      (pol?.cenaBezDph ?? 0) +
-      pris
-        .filter((x) => x.mnozstvi === 'kotva')
-        .reduce((s, x) => s + (('cenaBezDph' in x.polozka && x.polozka.cenaBezDph) || 0), 0);
     const upozorneni: string[] = [];
     if (!rodina.overeno) upozorneni.push('Technické údaje kotvy zatím nebyly ověřeny.');
     if (zdroj === 'zkouska') upozorneni.push('Použita únosnost z výtažné zkoušky.');
@@ -215,17 +210,12 @@ export function navrhni(v: Vstupy, katalog: Katalog): VysledekNavrhu {
       rozhoduje: nOkraj === nMin ? 'minimum' : nKotva >= nIzol ? 'kotva' : 'izolant',
       nPlocha,
       nOkraj,
-      cenaM2Plocha: pol?.cenaBezDph != null ? cenaKs * nPlocha : undefined,
-      cenaM2Okraj: pol?.cenaBezDph != null ? cenaKs * nOkraj : undefined,
       prislusenstvi: pris,
       upozorneni,
     });
   }
 
-  doporuceni.sort(
-    (a, b) =>
-      a.nPlocha - b.nPlocha ||
-      (a.cenaM2Plocha ?? Infinity) - (b.cenaM2Plocha ?? Infinity),
-  );
+  // Nejméně kotev napřed, při shodě pořadí katalogu.
+  doporuceni.sort((a, b) => a.nPlocha - b.nPlocha || a.nOkraj - b.nOkraj);
   return { vitr, tfixPotrebna: potrebnaTfix(v), doporuceni, vyrazene };
 }
