@@ -1,6 +1,6 @@
 # Větrné oblasti z mapy
 
-Mapa: `data/mapa-vetrnych-oblasti-csn-en-1991-1-4.png` (ČSN EN 1991-1-4:2007, ČHMÚ 2006), použito se svolením.
+Mapa: `data/mapa-vetrnych-oblasti-csn-en-1991-1-4.png` (ČSN EN 1991-1-4:2007, ČHMÚ 2006) není v repozitáři. Před spuštěním skriptů ji vložte do složky `data/` (nenahrávat).
 
 1. `body.py` najde tečky měst v mapě (pomocné body), `fit2.py` k nim přidá ručně odečtené body a spočítá
    kvadratickou transformaci zeměpisné souřadnice → pixel (medián chyby ≈ 1 px ≈ 0,3 km; kontrola:
