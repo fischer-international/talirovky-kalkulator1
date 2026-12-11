@@ -87,9 +87,9 @@ function protokol(v: Vstupy, r: ReturnType<typeof navrhni>): Protokol {
   return {
     zadani,
     vitr: [
-      ['Maximální dynamický tlak qp', `${num(r.vitr.qp)} kN/m²`],
-      ['Návrhové sání – plocha', `${num(r.vitr.wEdPlocha)} kN/m²`],
-      ['Návrhové sání – okraj', `${num(r.vitr.wEdOkraj)} kN/m²`],
+      ['Maximální dynamický tlak qp', pa(r.vitr.qp)],
+      ['Návrhové sání – plocha', pa(r.vitr.wEdPlocha)],
+      ['Návrhové sání – okraj', pa(r.vitr.wEdOkraj)],
       ['Šířka okrajové oblasti', `${num(r.vitr.sirkaOkraje, 1)} m`],
       ['Upevňovaná tloušťka', `${r.tfixPotrebna} mm`],
     ],
@@ -129,6 +129,8 @@ const KLIC = 'talirovky-vstupy-v1';
 const normalizujNazev = (t: string) =>
   t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const num = (x: number, d = 2) => x.toLocaleString('cs-CZ', { maximumFractionDigits: d });
+/** kN/m² → Pa, celé číslo s běžnou mezerou mezi tisíci (písmo v PDF nemá pevnou mezeru). */
+const pa = (x: number) => Math.round(x * 1000).toLocaleString('cs-CZ').replace(/\s/g, ' ') + ' Pa';
 
 function nacti(): Vstupy {
   try {
@@ -392,7 +394,7 @@ function Vysledek({ v, r, setNrk }: { v: Vstupy; r: ReturnType<typeof navrhni>; 
         <div><b>{materialPodleId(v.materialId)?.nazev}</b></div>
         <div>{zkousenyIzolant(v.mwTyp) && v.izolant !== 'eps' ? zkousenyIzolant(v.mwTyp)!.nazev : IZOLANTY[v.izolant]}{v.izolant === 'eps' ? (v.barvaEps === 'seda' ? ' šedý' : ' bílý') : ''} {v.tlIzolace} mm, lepidlo {v.tlLepidla} mm{v.tlOmitky ? `, omítka ${v.tlOmitky} mm` : ''}, {v.montaz === 'povrchova' ? 'povrchová' : 'zápustná'} montáž</div>
         <div>
-          Sání větru: plocha <b>{num(r.vitr.wEdPlocha)} kN/m²</b>, okraj <b>{num(r.vitr.wEdOkraj)} kN/m²</b> (šířka okraje {num(r.vitr.sirkaOkraje, 1)} m)
+          Sání větru: plocha <b>{pa(r.vitr.wEdPlocha)}</b>, okraj <b>{pa(r.vitr.wEdOkraj)}</b> (šířka okraje {num(r.vitr.sirkaOkraje, 1)} m)
         </div>
       </div>
 
