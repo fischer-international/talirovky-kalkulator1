@@ -1,6 +1,7 @@
 """Převede ceník (xlsx) na src/data/cenik.json.
 
-Použití: python3 -I scripts/import_cenik.py data/cenik-talirovky-11-2026.xlsx src/data/cenik.json
+Použití: python3 -I scripts/import_cenik.py cesta/k/ceniku.xlsx src/data/cenik.json
+Ceny se nepřevádějí.
 Každý řádek s objednacím číslem se uloží i se skupinou (nadpis nad ním).
 """
 import json
