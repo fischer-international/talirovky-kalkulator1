@@ -1,6 +1,6 @@
 # Návrh talířových hmoždinek
 
-Webový kalkulátor pro orientační návrh kotvení ETICS s EPS nebo minerální vatou.
+Webový kalkulátor pro orientační návrh kotvení ETICS s EPS nebo minerální vlnou.
 Uživatel zadá podklad, izolaci a budovu; aplikace spočítá sání větru, vybere
 délku kotvy a počet ks/m² pro plochu i okraj a doporučí kotvy z ceníku.
 

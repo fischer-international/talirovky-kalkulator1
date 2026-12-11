@@ -12,8 +12,8 @@ import { MW_ZKOUSENE, zkousenyIzolant } from './data/izolanty';
 
 const IZOLANTY: Record<Izolant, string> = {
   eps: 'EPS 70F/100F',
-  'mw-deska': 'Minerální vata – desky',
-  'mw-lamela': 'Minerální vata – lamely',
+  'mw-deska': 'Minerální vlna – desky',
+  'mw-lamela': 'Minerální vlna – lamely',
 };
 
 const VYCHOZI: Vstupy = {
@@ -212,7 +212,7 @@ export default function App() {
       <header>
         <div>
           <h1>Návrh talířových hmoždinek</h1>
-          <p className="sub">ETICS s EPS nebo minerální vatou</p>
+          <p className="sub">ETICS s EPS nebo minerální vlnou</p>
         </div>
         <img className="logo" src={logo} alt="fischer innovative solutions" />
       </header>
@@ -264,7 +264,7 @@ export default function App() {
                   className={v.izolant !== 'eps' ? 'on' : ''}
                   onClick={() => v.izolant === 'eps' && set('izolant', 'mw-deska')}
                 >
-                  MW minerální vata
+                  MW minerální vlna
                 </button>
               </div>
             </Pole>
@@ -277,7 +277,7 @@ export default function App() {
                   </select>
                 </Pole>
               ) : (
-                <Pole label="Druh minerální vaty">
+                <Pole label="Druh minerální vlny">
                   <select
                     value={zkousenyIzolant(v.mwTyp) ? `typ:${v.mwTyp}` : v.izolant}
                     onChange={(e) => {
@@ -287,8 +287,8 @@ export default function App() {
                       else setV((p) => ({ ...p, izolant: x as Izolant, mwTyp: undefined }));
                     }}
                   >
-                    <option value="mw-deska">Minerální vata – desky (typ neznám)</option>
-                    <option value="mw-lamela">Minerální vata – lamely (typ neznám)</option>
+                    <option value="mw-deska">Minerální vlna – desky (typ neznám)</option>
+                    <option value="mw-lamela">Minerální vlna – lamely (typ neznám)</option>
                     {MW_ZKOUSENE.map((m) => (
                       <option key={m.id} value={`typ:${m.id}`}>{m.nazev}</option>
                     ))}

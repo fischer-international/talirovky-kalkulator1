@@ -60,7 +60,7 @@ export function odolnostProtazeni(
   return {
     panel: sm.panel * eta,
     joint: sm.joint * eta,
-    zdroj: (eps ? 'směrné hodnoty pro EPS' : 'směrné hodnoty pro minerální vatu') + sEta,
+    zdroj: (eps ? 'směrné hodnoty pro EPS' : 'směrné hodnoty pro minerální vlnu') + sEta,
   };
 }
 

@@ -44,7 +44,7 @@ export function odolnostProtazeni(rodina, v) {
     return {
         panel: sm.panel * eta,
         joint: sm.joint * eta,
-        zdroj: (eps ? 'směrné hodnoty pro EPS' : 'směrné hodnoty pro minerální vatu') + sEta,
+        zdroj: (eps ? 'směrné hodnoty pro EPS' : 'směrné hodnoty pro minerální vlnu') + sEta,
     };
 }
 export const klicNrk = (idKotvy, idMaterialu) => `${idKotvy}:${idMaterialu}`;

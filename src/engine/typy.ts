@@ -88,7 +88,7 @@ export interface Vstupy {
   vetrnaOblast: 1 | 2 | 3 | 4 | 5;
   teren: Teren;
   ocelovyTrn: boolean;
-  /** Konkrétní zkoušený typ minerální vaty (id z MW_ZKOUSENE); bez něj směrné hodnoty. */
+  /** Konkrétní zkoušený typ minerální vlny (id z MW_ZKOUSENE); bez něj směrné hodnoty. */
   mwTyp?: string;
   /** Zastaralé, nepoužívá se (dříve odhad odolnosti izolantu). */
   rdIzolace?: number;
