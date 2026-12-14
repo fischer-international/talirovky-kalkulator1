@@ -169,18 +169,14 @@ export function vytvorPdf(p: Protokol, datum = new Date()): Blob {
         doc.setDrawColor(140, 140, 140);
         doc.setLineWidth(0.3);
         for (const [a, b, c, e] of s.spary) doc.line(x0 + a * k, y + b * k, x0 + c * k, y + e * k);
-        doc.setDrawColor(...CERVENA);
-        doc.setFillColor(255, 255, 255);
-        doc.setLineWidth(0.35);
-        for (const b of s.vPloše) doc.circle(x0 + b.x * k, y + b.y * k, 0.9, 'FD');
         doc.setFillColor(...CERVENA);
-        for (const b of s.vSpare) doc.circle(x0 + b.x * k, y + b.y * k, 0.9, 'F');
+        for (const b of [...s.vPloše, ...s.vSpare]) doc.circle(x0 + b.x * k, y + b.y * k, 0.9, 'F');
         pismo(8, 'normal', SEDA);
         doc.text(`${popis}: ${n} ks/m²`, x0 + sw / 2, y + sh + 4, { align: 'center' });
       });
       y += sh + 8.5;
       pismo(7.5, 'normal', SEDA);
-      doc.text('Desky 500 × 1000 mm na vazbu. Plný bod: hmoždinka ve spáře, prázdný: v ploše desky.', L, y + 1);
+      doc.text('Desky 500 × 1000 mm na vazbu, body = hmoždinky.', L, y + 1);
       y += 5;
     } else {
       pismo(8, 'normal', SEDA);

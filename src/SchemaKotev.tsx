@@ -1,6 +1,6 @@
 import { kotevniSchema, SCHEMA_SIRKA, SCHEMA_VYSKA } from './engine/schema';
 
-/** Kotevní schéma: spáry desek, hmoždinky ve spárách (plné) a v ploše (prázdné). */
+/** Kotevní schéma: spáry desek, hmoždinky ve spárách i v ploše. */
 export function SchemaKotev({ n, popis }: { n: number; popis: string }) {
   const s = kotevniSchema(n);
   const r = 34;
@@ -12,7 +12,7 @@ export function SchemaKotev({ n, popis }: { n: number; popis: string }) {
           <line key={i} x1={a} y1={b} x2={c} y2={d} stroke="#888" strokeWidth={8} />
         ))}
         {s.vPloše.map((b, i) => (
-          <circle key={`p${i}`} cx={b.x} cy={b.y} r={r} fill="#fff" stroke="#e40615" strokeWidth={12} />
+          <circle key={`p${i}`} cx={b.x} cy={b.y} r={r} fill="#e40615" />
         ))}
         {s.vSpare.map((b, i) => (
           <circle key={`s${i}`} cx={b.x} cy={b.y} r={r} fill="#e40615" />

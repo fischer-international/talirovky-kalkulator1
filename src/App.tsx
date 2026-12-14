@@ -460,7 +460,7 @@ function Karta({ d, hlavni, setNrk }: { d: Doporuceni; hlavni?: boolean; setNrk:
             <SchemaKotev n={d.nPlocha} popis="Plocha" />
             <SchemaKotev n={d.nOkraj} popis="Okraj" />
           </div>
-          <p className="schema-legenda">Desky 500 × 1000 mm na vazbu. ● hmoždinka ve spáře, ○ v ploše desky.</p>
+          <p className="schema-legenda">Desky 500 × 1000 mm na vazbu, body = hmoždinky.</p>
         </>
       )}
       <p className="detail">
