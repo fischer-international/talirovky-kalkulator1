@@ -8,6 +8,7 @@ import type {
   VysledekNavrhu,
 } from './typy';
 import { navrhoveSani } from './vitr';
+import { ECOTWIST_MAX } from './schema';
 import { ETA_EPS_G, GAMMA_MB, KK, SMERNE, gammaMc, psiTloustkaMw, veSparach } from './norma';
 import { EPS_ZKOUSENY, zkousenyIzolant } from '../data/izolanty';
 
@@ -179,23 +180,25 @@ export function navrhni(v: Vstupy, katalog: Katalog): VysledekNavrhu {
     const nrd = nrk / gMc;
     /** Návrhové odolnosti na m² podle vztahů (2) a (3) při n kotvách na m². */
     // Ecotwist se podle kotevního plánu výrobce kotví jen v ploše desky (žádné hmoždinky ve spárách).
+    // Kotevní plán ecotwistu končí na 12 ks/m², víc se nenabízí.
+    const nMax = rodina.id === ECOTWIST ? ECOTWIST_MAX : N_MAX;
     const spar = (n: number) => (rodina.id === ECOTWIST ? 0 : veSparach(n));
     const rdIzolant = (n: number) => ((prot.panel * (n - spar(n)) + prot.joint * spar(n)) * KK) / gMb;
     const rdKotva = (n: number) => n * nrd;
     const nMin = sudyPocet(0, v.nMin);
     const pocet = (w: number) => {
-      for (let n = nMin; n <= N_MAX; n += 2) if (rdIzolant(n) >= w - 1e-9 && rdKotva(n) >= w - 1e-9) return n;
+      for (let n = nMin; n <= nMax; n += 2) if (rdIzolant(n) >= w - 1e-9 && rdKotva(n) >= w - 1e-9) return n;
       return undefined;
     };
     const nPlocha = pocet(vitr.wEdPlocha);
     const nOkraj = pocet(vitr.wEdOkraj);
     if (nPlocha === undefined || nOkraj === undefined) {
-      vyrad(rodina, `potřebuje víc než ${N_MAX} ks/m² v okraji`);
+      vyrad(rodina, `potřebuje víc než ${nMax} ks/m² v okraji` + (nMax < N_MAX ? ' (kotevní plán výrobce)' : ''));
       continue;
     }
     const nKotva = sudyPocet(vitr.wEdOkraj / nrd, v.nMin);
     let nIzol = nMin;
-    while (nIzol <= N_MAX && rdIzolant(nIzol) < vitr.wEdOkraj - 1e-9) nIzol += 2;
+    while (nIzol <= nMax && rdIzolant(nIzol) < vitr.wEdOkraj - 1e-9) nIzol += 2;
     const pol = katalog.polozka(varianta.cislo);
     const pris = prislusenstvi(rodina, v, katalog);
     const upozorneni: string[] = [];

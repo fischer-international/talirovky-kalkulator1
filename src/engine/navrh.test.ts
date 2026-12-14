@@ -228,3 +228,12 @@ describe('ecotwist', () => {
     }
   });
 });
+
+describe('ecotwist nad 12 ks/m²', () => {
+  it('se vyřadí, ostatní kotvy jdou do 16', () => {
+    const r = navrhni({ ...zaklad, izolant: 'eps', montaz: 'zapustna', vyska: 60, vetrnaOblast: 5, teren: 'II' }, katalog);
+    const sv = r.doporuceni.find((d) => d.rodina.id === 'termoz-sv-ii');
+    if (sv) expect(sv.nOkraj).toBeLessThanOrEqual(12);
+    for (const d of r.doporuceni) expect(d.nOkraj).toBeLessThanOrEqual(16);
+  });
+});
