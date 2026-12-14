@@ -190,3 +190,17 @@ describe('protokoly 060-042108 a 060-036632', () => {
     expect(odolnostProtazeni(sv, { ...e, tlIzolace: 100 }).panel).toBe(0.25);
   });
 });
+
+describe('DT 110 V bez vlastního protokolu', () => {
+  const dt = { id: 'termoz-cs-ii-dt110', prumerTalire: 110 };
+  const v = { izolant: 'mw-deska' as const, montaz: 'zapustna' as const, tlIzolace: 200, mwTyp: 'knauf-fkd' };
+  it('bere hodnoty talíře Ø 60, takže nevyjde hůř než CS II', () => {
+    expect(odolnostProtazeni(dt, v)).toMatchObject({ panel: 0.682, joint: 0.603 });
+    const r = navrhni({ ...zaklad, izolant: 'mw-deska', mwTyp: 'knauf-fkd', montaz: 'zapustna', tlIzolace: 200 }, katalog);
+    const n = (id: string) => r.doporuceni.find((d) => d.rodina.id === id)?.nOkraj;
+    expect(n('termoz-cs-ii-dt110')!).toBeLessThanOrEqual(n('termoz-cs-ii')!);
+  });
+  it('vlastní protokol má přednost', () => {
+    expect(odolnostProtazeni(dt, { ...v, mwTyp: 'knauf-fkd-s' })).toMatchObject({ panel: 0.874 });
+  });
+});

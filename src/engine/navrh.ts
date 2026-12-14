@@ -22,6 +22,9 @@ export const sudyPocet = (n: number, nMin = N_MIN_NORMA) => {
 };
 
 /** Odvozené odolnosti proti protažení Rpanel / Rjoint (kN) pro kotvu a izolant podle ČSN 73 2902. */
+const DT110 = 'termoz-cs-ii-dt110';
+type Hodnoty = { panel: number; joint?: number; zdroj?: string };
+
 export function odolnostProtazeni(
   rodina: Pick<RodinaKotvy, 'id' | 'prumerTalire'>,
   v: Pick<Vstupy, 'izolant' | 'barvaEps' | 'montaz' | 'tlIzolace' | 'mwTyp'>,
@@ -34,18 +37,19 @@ export function odolnostProtazeni(
   const sm = eps ? SMERNE.eps : SMERNE.mw;
   const popis = (t: { nazev: string; zdroj: string }) => (t.nazev ? `${t.nazev}, ${t.zdroj}` : t.zdroj);
   // Zkoušené hodnoty platí pro talíř Ø 60 mm, s jiným talířem jen pro zkoušenou kotvu (ČSN 73 2902, 5.4.2.4).
-  const zdrojTyp = typ?.kotvy?.[rodina.id]
-    ? { nazev: typ.nazev, ...typ.kotvy[rodina.id] }
-    : typ && rodina.prumerTalire === 60
-      ? typ
-      : undefined;
-  if (typ && zdrojTyp) {
+  // Výjimka: DT 110 V je kotva CS 8 s rozšiřujícím talířem, bez vlastního protokolu bere hodnoty talíře Ø 60
+  // (rozhodnutí fischer, větší talíř protažení nezhoršuje).
+  const kandidati: { nazev: string; zdroj: string; tlZkousky?: number; povrchova?: Hodnoty; zapustna?: Hodnoty; pozn?: string }[] = [];
+  if (typ?.kotvy?.[rodina.id]) kandidati.push({ nazev: typ.nazev, ...typ.kotvy[rodina.id] });
+  if (typ && rodina.prumerTalire === 60) kandidati.push(typ);
+  if (typ && rodina.id === DT110) kandidati.push({ ...typ, pozn: ', hodnoty pro talíř Ø 60 (bez zkoušky s DT 110 V)' });
+  for (const zdrojTyp of kandidati) {
     const h = v.montaz === 'povrchova' ? zdrojTyp.povrchova : zdrojTyp.zapustna;
-    const tlZk = ('tlZkousky' in zdrojTyp && zdrojTyp.tlZkousky) || typ.tlZkousky;
+    const tlZk = zdrojTyp.tlZkousky ?? typ!.tlZkousky;
     const plati = h && (v.montaz === 'povrchova' || v.tlIzolace >= tlZk);
     if (h && plati) {
       const psi = v.montaz === 'zapustna' || eps || v.tlIzolace >= tlZk ? 1 : psiTloustkaMw(v.tlIzolace);
-      const zdroj = h.zdroj ?? popis(zdrojTyp);
+      const zdroj = (h.zdroj ?? popis(zdrojTyp)) + (zdrojTyp.pozn ?? '');
       return {
         panel: h.panel * psi * eta,
         joint: (h.joint ?? sm.joint) * psi * eta,

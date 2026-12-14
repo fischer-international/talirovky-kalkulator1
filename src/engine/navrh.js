@@ -10,6 +10,7 @@ export const sudyPocet = (n, nMin = N_MIN_NORMA) => {
     return x % 2 === 0 ? x : x + 1;
 };
 /** Odvozené odolnosti proti protažení Rpanel / Rjoint (kN) pro kotvu a izolant podle ČSN 73 2902. */
+const DT110 = 'termoz-cs-ii-dt110';
 export function odolnostProtazeni(rodina, v) {
     const eps = v.izolant === 'eps';
     const eta = eps && v.barvaEps === 'seda' ? ETA_EPS_G : 1;
@@ -19,18 +20,22 @@ export function odolnostProtazeni(rodina, v) {
     const sm = eps ? SMERNE.eps : SMERNE.mw;
     const popis = (t) => (t.nazev ? `${t.nazev}, ${t.zdroj}` : t.zdroj);
     // Zkoušené hodnoty platí pro talíř Ø 60 mm, s jiným talířem jen pro zkoušenou kotvu (ČSN 73 2902, 5.4.2.4).
-    const zdrojTyp = typ?.kotvy?.[rodina.id]
-        ? { nazev: typ.nazev, ...typ.kotvy[rodina.id] }
-        : typ && rodina.prumerTalire === 60
-            ? typ
-            : undefined;
-    if (typ && zdrojTyp) {
+    // Výjimka: DT 110 V je kotva CS 8 s rozšiřujícím talířem, bez vlastního protokolu bere hodnoty talíře Ø 60
+    // (rozhodnutí fischer, větší talíř protažení nezhoršuje).
+    const kandidati = [];
+    if (typ?.kotvy?.[rodina.id])
+        kandidati.push({ nazev: typ.nazev, ...typ.kotvy[rodina.id] });
+    if (typ && rodina.prumerTalire === 60)
+        kandidati.push(typ);
+    if (typ && rodina.id === DT110)
+        kandidati.push({ ...typ, pozn: ', hodnoty pro talíř Ø 60 (bez zkoušky s DT 110 V)' });
+    for (const zdrojTyp of kandidati) {
         const h = v.montaz === 'povrchova' ? zdrojTyp.povrchova : zdrojTyp.zapustna;
-        const tlZk = ('tlZkousky' in zdrojTyp && zdrojTyp.tlZkousky) || typ.tlZkousky;
+        const tlZk = zdrojTyp.tlZkousky ?? typ.tlZkousky;
         const plati = h && (v.montaz === 'povrchova' || v.tlIzolace >= tlZk);
         if (h && plati) {
             const psi = v.montaz === 'zapustna' || eps || v.tlIzolace >= tlZk ? 1 : psiTloustkaMw(v.tlIzolace);
-            const zdroj = h.zdroj ?? popis(zdrojTyp);
+            const zdroj = (h.zdroj ?? popis(zdrojTyp)) + (zdrojTyp.pozn ?? '');
             return {
                 panel: h.panel * psi * eta,
                 joint: (h.joint ?? sm.joint) * psi * eta,
