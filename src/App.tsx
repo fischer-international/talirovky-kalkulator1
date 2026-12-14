@@ -73,6 +73,7 @@ const SDILENI = muzeSdilet() && /Android|iPhone|iPad|Mobile/i.test(navigator.use
 function protokol(v: Vstupy, r: ReturnType<typeof navrhni>): Protokol {
   const teren = TERENY.find((t) => t.id === v.teren);
   const zadani: [string, string][] = [];
+  if (v.nazevAkce?.trim()) zadani.push(['Název akce', v.nazevAkce.trim()]);
   if (v.obec) zadani.push(['Místo stavby', `${v.obec.nazev}, okres ${v.obec.okres}, PSČ ${v.obec.psc}`]);
   zadani.push(
     ['Nosný podklad', materialPodleId(v.materialId)?.nazev ?? v.materialId],
@@ -310,6 +311,16 @@ export default function App() {
 
         {krok === 2 && (
           <section>
+            <Pole label="Název akce">
+              <input
+                type="text"
+                className="text"
+                value={v.nazevAkce ?? ''}
+                maxLength={120}
+                placeholder="např. Zateplení RD Novákovi"
+                onChange={(e) => set('nazevAkce', e.target.value)}
+              />
+            </Pole>
             <VyberObce
               obec={v.obec}
               onVyber={(obec, oblast) => setV((p) => ({ ...p, obec, ...(oblast ? { vetrnaOblast: oblast } : {}) }))}
@@ -391,6 +402,7 @@ function Vysledek({ v, r, setNrk }: { v: Vstupy; r: ReturnType<typeof navrhni>; 
   return (
     <section className="vysledek">
       <div className="souhrn">
+        {v.nazevAkce?.trim() && <div>Název akce: <b>{v.nazevAkce.trim()}</b></div>}
         {v.obec && <div>Místo stavby: <b>{v.obec.nazev}</b>, okres {v.obec.okres}</div>}
         <div><b>{materialPodleId(v.materialId)?.nazev}</b></div>
         <div>{zkousenyIzolant(v.mwTyp) && v.izolant !== 'eps' ? zkousenyIzolant(v.mwTyp)!.nazev : IZOLANTY[v.izolant]}{v.izolant === 'eps' ? (v.barvaEps === 'seda' ? ' šedý' : ' bílý') : ''} {v.tlIzolace} mm, lepidlo {v.tlLepidla} mm{v.tlOmitky ? `, omítka ${v.tlOmitky} mm` : ''}, {v.montaz === 'povrchova' ? 'povrchová' : 'zápustná'} montáž</div>

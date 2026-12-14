@@ -65,6 +65,8 @@ export interface Polozka {
 
 export interface Vstupy {
   /** Místo stavby (jen pro zobrazení a doplnění větrné oblasti). */
+  /** Název akce (stavby) pro protokol. */
+  nazevAkce?: string;
   obec?: { kod: number; nazev: string; okres: string; psc: string };
   materialId: string;
   /** NRk z výtažné zkoušky na stavbě (kN); přepíše hodnotu z ETA. */
