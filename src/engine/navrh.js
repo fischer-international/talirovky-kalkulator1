@@ -11,6 +11,7 @@ export const sudyPocet = (n, nMin = N_MIN_NORMA) => {
 };
 /** Odvozené odolnosti proti protažení Rpanel / Rjoint (kN) pro kotvu a izolant podle ČSN 73 2902. */
 const DT110 = 'termoz-cs-ii-dt110';
+export const ECOTWIST = 'termoz-sv-ii';
 export function odolnostProtazeni(rodina, v) {
     const eps = v.izolant === 'eps';
     const eta = eps && v.barvaEps === 'seda' ? ETA_EPS_G : 1;
@@ -146,7 +147,9 @@ export function navrhni(v, katalog) {
         const prot = odolnostProtazeni(rodina, v);
         const nrd = nrk / gMc;
         /** Návrhové odolnosti na m² podle vztahů (2) a (3) při n kotvách na m². */
-        const rdIzolant = (n) => ((prot.panel * (n - veSparach(n)) + prot.joint * veSparach(n)) * KK) / gMb;
+        // Ecotwist se podle kotevního plánu výrobce kotví jen v ploše desky (žádné hmoždinky ve spárách).
+        const spar = (n) => (rodina.id === ECOTWIST ? 0 : veSparach(n));
+        const rdIzolant = (n) => ((prot.panel * (n - spar(n)) + prot.joint * spar(n)) * KK) / gMb;
         const rdKotva = (n) => n * nrd;
         const nMin = sudyPocet(0, v.nMin);
         const pocet = (w) => {

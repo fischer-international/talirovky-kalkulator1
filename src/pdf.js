@@ -6,7 +6,7 @@ import { jsPDF } from 'jspdf';
 import pismoRegular from './assets/pisma/LiberationSans-Regular.ttf?inline';
 import pismoBold from './assets/pisma/LiberationSans-Bold.ttf?inline';
 import logo from './assets/logo-fischer.png?inline';
-import { kotevniSchema, SCHEMA_SIRKA, SCHEMA_VYSKA } from './engine/schema';
+import { ECOTWIST_MAX, kotevniSchema, SCHEMA_SIRKA, SCHEMA_VYSKA } from './engine/schema';
 const CERVENA = [228, 6, 21];
 const SEDA = [110, 110, 110];
 const TMAVA = [43, 43, 43];
@@ -117,7 +117,8 @@ export function vytvorPdf(p, datum = new Date()) {
             doc.text(h, x + 3, y + 11);
         });
         y += 19;
-        if (d.rodina.id !== 'termoz-sv-ii') {
+        {
+            const eco = d.rodina.id === 'termoz-sv-ii';
             // Kotevní schémata pro plochu a okraj vedle sebe
             const sw = 62;
             const sh = (sw * SCHEMA_VYSKA) / SCHEMA_SIRKA;
@@ -128,7 +129,12 @@ export function vytvorPdf(p, datum = new Date()) {
             ].forEach(([popis, n], i) => {
                 const x0 = L + i * (SIRKA / 2) + (SIRKA / 2 - sw) / 2;
                 const k = sw / SCHEMA_SIRKA;
-                const s = kotevniSchema(n);
+                if (eco && n > ECOTWIST_MAX) {
+                    pismo(8, 'normal', SEDA);
+                    doc.text(`${popis}: ${n} ks/m², plán výrobce jen do ${ECOTWIST_MAX} ks/m²`, x0 + sw / 2, y + sh / 2, { align: 'center' });
+                    return;
+                }
+                const s = kotevniSchema(n, eco);
                 doc.setFillColor(250, 250, 250);
                 doc.setDrawColor(190, 190, 190);
                 doc.setLineWidth(0.2);
@@ -145,13 +151,10 @@ export function vytvorPdf(p, datum = new Date()) {
             });
             y += sh + 8.5;
             pismo(7.5, 'normal', SEDA);
-            doc.text('Desky 500 × 1000 mm na vazbu, body = hmoždinky.', L, y + 1);
-            y += 5;
-        }
-        else {
-            pismo(8, 'normal', SEDA);
-            doc.text('Kotevní schéma pro ecotwist doplníme.', L, y + 1);
-            y += 5;
+            const leg = doc.splitTextToSize('Desky 500 × 1000 mm na vazbu, body = hmoždinky.' +
+                (eco ? ' Ecotwist podle kotevního plánu výrobce: jen v ploše desky, u okraje 100 mm od spár.' : ''), SIRKA);
+            doc.text(leg, L, y + 1);
+            y += 2 + leg.length * 3.2;
         }
         const zdroj = d.nrkZdroj === 'zkouska' ? 'výtažná zkouška' : d.nrkZdroj === 'rucne' ? 'zadáno ručně' : d.rodina.eta;
         odstavec(`NRk ${num(d.nrk)} kN (${zdroj}), γMc ${num(d.gammaMc, 1)} → NRd ${num(d.nrd)} kN/ks. ` +

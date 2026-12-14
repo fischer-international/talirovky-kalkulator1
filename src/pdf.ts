@@ -7,7 +7,7 @@ import pismoRegular from './assets/pisma/LiberationSans-Regular.ttf?inline';
 import pismoBold from './assets/pisma/LiberationSans-Bold.ttf?inline';
 import logo from './assets/logo-fischer.png?inline';
 import type { Doporuceni } from './engine/typy';
-import { kotevniSchema, SCHEMA_SIRKA, SCHEMA_VYSKA } from './engine/schema';
+import { ECOTWIST_MAX, kotevniSchema, SCHEMA_SIRKA, SCHEMA_VYSKA } from './engine/schema';
 
 export interface Protokol {
   zadani: [string, string][];
@@ -150,7 +150,8 @@ export function vytvorPdf(p: Protokol, datum = new Date()): Blob {
     });
     y += 19;
 
-    if (d.rodina.id !== 'termoz-sv-ii') {
+    {
+      const eco = d.rodina.id === 'termoz-sv-ii';
       // Kotevní schémata pro plochu a okraj vedle sebe
       const sw = 62;
       const sh = (sw * SCHEMA_VYSKA) / SCHEMA_SIRKA;
@@ -161,7 +162,12 @@ export function vytvorPdf(p: Protokol, datum = new Date()): Blob {
       ].forEach(([popis, n], i) => {
         const x0 = L + i * (SIRKA / 2) + (SIRKA / 2 - sw) / 2;
         const k = sw / SCHEMA_SIRKA;
-        const s = kotevniSchema(n as number);
+        if (eco && (n as number) > ECOTWIST_MAX) {
+          pismo(8, 'normal', SEDA);
+          doc.text(`${popis}: ${n} ks/m², plán výrobce jen do ${ECOTWIST_MAX} ks/m²`, x0 + sw / 2, y + sh / 2, { align: 'center' });
+          return;
+        }
+        const s = kotevniSchema(n as number, eco);
         doc.setFillColor(250, 250, 250);
         doc.setDrawColor(190, 190, 190);
         doc.setLineWidth(0.2);
@@ -176,12 +182,13 @@ export function vytvorPdf(p: Protokol, datum = new Date()): Blob {
       });
       y += sh + 8.5;
       pismo(7.5, 'normal', SEDA);
-      doc.text('Desky 500 × 1000 mm na vazbu, body = hmoždinky.', L, y + 1);
-      y += 5;
-    } else {
-      pismo(8, 'normal', SEDA);
-      doc.text('Kotevní schéma pro ecotwist doplníme.', L, y + 1);
-      y += 5;
+      const leg = doc.splitTextToSize(
+        'Desky 500 × 1000 mm na vazbu, body = hmoždinky.' +
+          (eco ? ' Ecotwist podle kotevního plánu výrobce: jen v ploše desky, u okraje 100 mm od spár.' : ''),
+        SIRKA,
+      );
+      doc.text(leg, L, y + 1);
+      y += 2 + leg.length * 3.2;
     }
 
     const zdroj = d.nrkZdroj === 'zkouska' ? 'výtažná zkouška' : d.nrkZdroj === 'rucne' ? 'zadáno ručně' : d.rodina.eta;

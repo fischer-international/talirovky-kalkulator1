@@ -29,11 +29,36 @@ function plocha(n) {
             return radek(n);
     }
 }
-/** Schéma pro sudý počet 6–16 ks/m². */
-export function kotevniSchema(nM2) {
-    const n = Math.min(16, Math.max(6, nM2 + (nM2 % 2)));
-    const naDesku = (n - veSparach(n)) / 2;
-    const stredSvislych = veSparach(n) > 4;
+/**
+ * Termoz SV II ecotwist: kotevní plán výrobce (technický list), všechny hmoždinky v ploše desky,
+ * u okraje desky 100 mm od spár. Plán je pro 4–12 ks/m².
+ */
+export const ECOTWIST_MAX = 12;
+function ecotwist(n) {
+    const rohy = [
+        { x: 100, y: 100 },
+        { x: 900, y: 100 },
+        { x: 100, y: 400 },
+        { x: 900, y: 400 },
+    ];
+    switch (n) {
+        case 4:
+            return [{ x: 200, y: 250 }, { x: 800, y: 250 }];
+        case 6:
+            return [{ x: 200, y: 250 }, { x: 500, y: 250 }, { x: 800, y: 250 }];
+        case 8:
+            return rohy;
+        case 10:
+            return [...rohy, { x: 500, y: 250 }];
+        default:
+            return [...rohy, { x: 250, y: 250 }, { x: 750, y: 250 }];
+    }
+}
+/** Schéma pro sudý počet 6–16 ks/m² (ecotwist 4–12 ks/m²). */
+export function kotevniSchema(nM2, ecotwistPlan = false) {
+    const n = Math.min(ecotwistPlan ? ECOTWIST_MAX : 16, Math.max(ecotwistPlan ? 4 : 6, nM2 + (nM2 % 2)));
+    const naDesku = ecotwistPlan ? 0 : (n - veSparach(n)) / 2;
+    const stredSvislych = !ecotwistPlan && veSparach(n) > 4;
     const spary = [];
     const vSpare = [];
     const vPloše = [];
@@ -47,13 +72,14 @@ export function kotevniSchema(nM2) {
             if (x0 > 0) {
                 spary.push([x0, y0, x0, y0 + DESKA_Y]);
                 // T-spáry: konce svislé spáry na vodorovných
-                for (const b of [{ x: x0, y: y0 }, { x: x0, y: y0 + DESKA_Y }])
-                    if (uvnitr(b))
-                        vSpare.push(b);
+                if (!ecotwistPlan)
+                    for (const b of [{ x: x0, y: y0 }, { x: x0, y: y0 + DESKA_Y }])
+                        if (uvnitr(b))
+                            vSpare.push(b);
                 if (stredSvislych)
                     vSpare.push({ x: x0, y: y0 + DESKA_Y / 2 });
             }
-            for (const b of plocha(naDesku)) {
+            for (const b of ecotwistPlan ? ecotwist(n) : plocha(naDesku)) {
                 const g = { x: x0 + b.x, y: y0 + b.y };
                 if (g.x > 0 && g.x < SCHEMA_SIRKA)
                     vPloše.push(g);

@@ -216,3 +216,15 @@ describe('kotevní schéma', () => {
     }
   });
 });
+
+describe('ecotwist', () => {
+  it('kotevní plán výrobce: jen v ploše, hustota sedí', async () => {
+    const { kotevniSchema } = await import('./schema');
+    for (const n of [6, 8, 10, 12]) {
+      const s = kotevniSchema(n, true);
+      expect(s.vSpare).toHaveLength(0);
+      const v = s.vPloše.filter((b) => b.x >= 500 && b.x < 1500 && b.y >= 250 && b.y < 1250);
+      expect(v.length).toBe(n);
+    }
+  });
+});

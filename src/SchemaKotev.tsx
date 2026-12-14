@@ -1,8 +1,16 @@
-import { kotevniSchema, SCHEMA_SIRKA, SCHEMA_VYSKA } from './engine/schema';
+import { ECOTWIST_MAX, kotevniSchema, SCHEMA_SIRKA, SCHEMA_VYSKA } from './engine/schema';
 
 /** Kotevní schéma: spáry desek, hmoždinky ve spárách i v ploše. */
-export function SchemaKotev({ n, popis }: { n: number; popis: string }) {
-  const s = kotevniSchema(n);
+export function SchemaKotev({ n, popis, ecotwist }: { n: number; popis: string; ecotwist?: boolean }) {
+  if (ecotwist && n > ECOTWIST_MAX)
+    return (
+      <figure className="schema">
+        <figcaption>
+          {popis}: {n} ks/m², kotevní plán výrobce je jen do {ECOTWIST_MAX} ks/m²
+        </figcaption>
+      </figure>
+    );
+  const s = kotevniSchema(n, ecotwist);
   const r = 34;
   return (
     <figure className="schema">

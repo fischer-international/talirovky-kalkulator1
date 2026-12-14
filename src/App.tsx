@@ -452,17 +452,14 @@ function Karta({ d, hlavni, setNrk }: { d: Doporuceni; hlavni?: boolean; setNrk:
         <Udaj n="Plocha" h={`${d.nPlocha} ks/m²`} />
         <Udaj n="Okraj" h={`${d.nOkraj} ks/m²`} />
       </div>
-      {d.rodina.id === 'termoz-sv-ii' ? (
-        <p className="schema-legenda">Kotevní schéma pro ecotwist doplníme.</p>
-      ) : (
-        <>
-          <div className="schemata">
-            <SchemaKotev n={d.nPlocha} popis="Plocha" />
-            <SchemaKotev n={d.nOkraj} popis="Okraj" />
-          </div>
-          <p className="schema-legenda">Desky 500 × 1000 mm na vazbu, body = hmoždinky.</p>
-        </>
-      )}
+      <div className="schemata">
+        <SchemaKotev n={d.nPlocha} popis="Plocha" ecotwist={d.rodina.id === 'termoz-sv-ii'} />
+        <SchemaKotev n={d.nOkraj} popis="Okraj" ecotwist={d.rodina.id === 'termoz-sv-ii'} />
+      </div>
+      <p className="schema-legenda">
+        Desky 500 × 1000 mm na vazbu, body = hmoždinky.
+        {d.rodina.id === 'termoz-sv-ii' && ' Ecotwist podle kotevního plánu výrobce: jen v ploše desky, u okraje 100 mm od spár.'}
+      </p>
       <p className="detail">
         NRk {num(d.nrk)} kN ({d.nrkZdroj === 'zkouska' ? 'zkouška' : d.nrkZdroj === 'rucne' ? 'zadáno ručně' : d.rodina.eta}), γMc {num(d.gammaMc, 1)} → NRd {num(d.nrd)} kN/ks.
         Protažení Rpanel {num(d.rpanel, 3)} / Rjoint {num(d.rjoint, 3)} kN ({d.zdrojProtazeni}), kk 0,8, γMb {num(d.gammaMb, 1)}.
