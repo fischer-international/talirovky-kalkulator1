@@ -204,3 +204,15 @@ describe('DT 110 V bez vlastního protokolu', () => {
     expect(odolnostProtazeni(dt, { ...v, mwTyp: 'knauf-fkd-s' })).toMatchObject({ panel: 0.874 });
   });
 });
+
+describe('kotevní schéma', () => {
+  it('hustota hmoždinek odpovídá ks/m² (střed výřezu, 1 m² = 2 desky)', async () => {
+    const { kotevniSchema } = await import('./schema');
+    for (const n of [6, 8, 10, 12, 14, 16]) {
+      const s = kotevniSchema(n);
+      // okno 1000 × 1000 mm uprostřed, body na hranici počítáme z poloviny
+      const v = [...s.vSpare, ...s.vPloše].filter((b) => b.x >= 500 && b.x < 1500 && b.y >= 250 && b.y < 1250);
+      expect(v.length).toBe(n);
+    }
+  });
+});

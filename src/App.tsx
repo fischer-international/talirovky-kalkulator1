@@ -1,3 +1,4 @@
+import { SchemaKotev } from './SchemaKotev';
 import { useEffect, useMemo, useState } from 'react';
 import { MATERIALY, materialPodleId } from './data/materialy';
 import { KOTVY, polozka } from './data/kotvy';
@@ -451,6 +452,17 @@ function Karta({ d, hlavni, setNrk }: { d: Doporuceni; hlavni?: boolean; setNrk:
         <Udaj n="Plocha" h={`${d.nPlocha} ks/m²`} />
         <Udaj n="Okraj" h={`${d.nOkraj} ks/m²`} />
       </div>
+      {d.rodina.id === 'termoz-sv-ii' ? (
+        <p className="schema-legenda">Kotevní schéma pro ecotwist doplníme.</p>
+      ) : (
+        <>
+          <div className="schemata">
+            <SchemaKotev n={d.nPlocha} popis="Plocha" />
+            <SchemaKotev n={d.nOkraj} popis="Okraj" />
+          </div>
+          <p className="schema-legenda">Desky 500 × 1000 mm na vazbu. ● hmoždinka ve spáře, ○ v ploše desky.</p>
+        </>
+      )}
       <p className="detail">
         NRk {num(d.nrk)} kN ({d.nrkZdroj === 'zkouska' ? 'zkouška' : d.nrkZdroj === 'rucne' ? 'zadáno ručně' : d.rodina.eta}), γMc {num(d.gammaMc, 1)} → NRd {num(d.nrd)} kN/ks.
         Protažení Rpanel {num(d.rpanel, 3)} / Rjoint {num(d.rjoint, 3)} kN ({d.zdrojProtazeni}), kk 0,8, γMb {num(d.gammaMb, 1)}.

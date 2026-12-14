@@ -115,3 +115,8 @@ details ul { padding-left: 18px; }
   .bez-nrk input { border: 0; }
   .karta { break-inside: avoid; }
 }
+.schemata { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.schema { margin: 0; }
+.schema svg { display: block; width: 100%; height: auto; }
+.schema figcaption { font-size: .8rem; color: #555; text-align: center; margin-top: 2px; }
+.schema-legenda { font-size: .75rem; color: #666; margin: 0 0 6px; }

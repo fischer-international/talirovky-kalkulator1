@@ -7,6 +7,7 @@ import pismoRegular from './assets/pisma/LiberationSans-Regular.ttf?inline';
 import pismoBold from './assets/pisma/LiberationSans-Bold.ttf?inline';
 import logo from './assets/logo-fischer.png?inline';
 import type { Doporuceni } from './engine/typy';
+import { kotevniSchema, SCHEMA_SIRKA, SCHEMA_VYSKA } from './engine/schema';
 
 export interface Protokol {
   zadani: [string, string][];
@@ -148,6 +149,44 @@ export function vytvorPdf(p: Protokol, datum = new Date()): Blob {
       doc.text(h, x + 3, y + 11);
     });
     y += 19;
+
+    if (d.rodina.id !== 'termoz-sv-ii') {
+      // Kotevní schémata pro plochu a okraj vedle sebe
+      const sw = 62;
+      const sh = (sw * SCHEMA_VYSKA) / SCHEMA_SIRKA;
+      misto(sh + 12);
+      [
+        ['Plocha', d.nPlocha],
+        ['Okraj', d.nOkraj],
+      ].forEach(([popis, n], i) => {
+        const x0 = L + i * (SIRKA / 2) + (SIRKA / 2 - sw) / 2;
+        const k = sw / SCHEMA_SIRKA;
+        const s = kotevniSchema(n as number);
+        doc.setFillColor(250, 250, 250);
+        doc.setDrawColor(190, 190, 190);
+        doc.setLineWidth(0.2);
+        doc.rect(x0, y, sw, sh, 'FD');
+        doc.setDrawColor(140, 140, 140);
+        doc.setLineWidth(0.3);
+        for (const [a, b, c, e] of s.spary) doc.line(x0 + a * k, y + b * k, x0 + c * k, y + e * k);
+        doc.setDrawColor(...CERVENA);
+        doc.setFillColor(255, 255, 255);
+        doc.setLineWidth(0.35);
+        for (const b of s.vPloše) doc.circle(x0 + b.x * k, y + b.y * k, 0.9, 'FD');
+        doc.setFillColor(...CERVENA);
+        for (const b of s.vSpare) doc.circle(x0 + b.x * k, y + b.y * k, 0.9, 'F');
+        pismo(8, 'normal', SEDA);
+        doc.text(`${popis}: ${n} ks/m²`, x0 + sw / 2, y + sh + 4, { align: 'center' });
+      });
+      y += sh + 8.5;
+      pismo(7.5, 'normal', SEDA);
+      doc.text('Desky 500 × 1000 mm na vazbu. Plný bod: hmoždinka ve spáře, prázdný: v ploše desky.', L, y + 1);
+      y += 5;
+    } else {
+      pismo(8, 'normal', SEDA);
+      doc.text('Kotevní schéma pro ecotwist doplníme.', L, y + 1);
+      y += 5;
+    }
 
     const zdroj = d.nrkZdroj === 'zkouska' ? 'výtažná zkouška' : d.nrkZdroj === 'rucne' ? 'zadáno ručně' : d.rodina.eta;
     odstavec(
